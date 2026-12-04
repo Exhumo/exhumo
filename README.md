@@ -12,6 +12,8 @@ account, no service, nothing uploaded.
 [Try it in 30 seconds](#try-it-in-30-seconds) · [What it catches](#what-it-catches) ·
 [What it does not do](#what-it-does-not-do)
 
+[![The same grpc-go crash, replayed bit for bit: seed 138 fails with hash 860a2ea8aa97; the fixed version passes with 200ebbec5256](assets/readme-replay.png)](https://exhumo.github.io/exhumo/demo/grpc-go-6854/)
+
 ## Try it in 30 seconds
 
 You need Node.js 24 or later. With an older `node`, Exhumo finds a Node.js 24 on the machine or offers to download
