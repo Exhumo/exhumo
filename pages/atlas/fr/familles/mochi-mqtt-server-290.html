@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr" data-mode="site"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mochi-mqtt/server #290: a QoS 2 (or 1) publish denied by OnACLCheck gets no PUBREC/PUBACK and no disconnect: the client  | Exhumo Crash Atlas</title>
+<meta name="description" content="Une publication QoS 1/2 refusée par le contrôle d&#39;accès ne reçoit ni accusé de réception ni déconnexion : le client attend indéfiniment.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20width%3D%2216%22%20height%3D%2216%22%20role%3D%22img%22%20aria-label%3D%22Exhumo%22%3E%0A%20%20%3Ctitle%3EExhumo%3C%2Ftitle%3E%0A%20%20%0A%20%20%3Cg%20fill%3D%22%2310131A%22%3E%0A%20%20%20%20%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2228%22%20height%3D%224%22%20rx%3D%221.4%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%228%22%20height%3D%224%22%20rx%3D%221.4%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2210%22%20width%3D%228%22%20height%3D%224%22%20rx%3D%221.4%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%222%22%20y%3D%2218%22%20width%3D%226%22%20height%3D%224%22%20rx%3D%221.4%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2224%22%20y%3D%2218%22%20width%3D%226%22%20height%3D%224%22%20rx%3D%221.4%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%222%22%20y%3D%2226%22%20width%3D%2228%22%20height%3D%224%22%20rx%3D%221.4%22%20fill%3D%22%230B4F8A%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%23C1121F%22%2F%3E%0A%3C%2Fsvg%3E%0A">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"mochi-mqtt/server #290: a QoS 2 (or 1) publish denied by OnACLCheck gets no PUBREC/PUBACK and no disconnect: the client ","description":"Une publication QoS 1/2 refusée par le contrôle d'accès ne reçoit ni accusé de réception ni déconnexion : le client attend indéfiniment.","inLanguage":"fr","about":"github.com/mochi-mqtt/server","isPartOf":{"@type":"WebSite","name":"Exhumo Crash Atlas"}}</script>
+<style>/* VOICE work tool for developers in a hurry: calm, exact, plain words, one verdict that is unmistakable
+   IDEA an excavation log: the pasted stack is a section of strata, the matched family is the find
+   PICTURE the result card: your stack drawn as strata bars, the frames the family shares in prussian blue, the
+           crash frame as the carmine find; a confidence rule beneath
+   COLOUR white ground, ink #10131A, prussian #0B4F8A leads (known), carmine #C1121F marks a new find, stone greys
+   TYPE Literata (brand) for titles and verdicts, system sans for text, system mono for traces and commands
+   LAYOUT laptop: paste column left, result card right, same height; phone: title, paste, result stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1016);--ink:light-dark(#10131a,#e8eaee);--soft:light-dark(#4a5263,#a9b1bf);--line:light-dark(#d9dde4,#2a303b);--stone:light-dark(#eef0f3,#171b23);--stone2:light-dark(#c9ced7,#3a414e);--blue:light-dark(#0b4f8a,#7cb4e8);--bluebg:light-dark(#e7f0f8,#0f2236);--red:light-dark(#c1121f,#ff7a80);--redbg:light-dark(#fbeaeb,#2a1215);--amber:light-dark(#8a5a00,#e8c07a);--amberbg:light-dark(#fbf3e3,#2a2112)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3,.verdict{font-family:Literata,Georgia,"Times New Roman",serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);font-weight:700}
+h2{font-size:clamp(22px,2.6vw,28px)}
+h3{font-size:18px}
+code,pre,textarea,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{overflow-wrap:anywhere;font-size:.92em}
+pre{overflow-x:auto;margin:0}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:12px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 22px Literata,Georgia,serif}
+.brand svg{width:30px;height:30px;flex:none}
+.lang{display:flex;gap:4px}
+.lang button{min-height:36px;min-width:44px}
+.lead{max-width:62ch;color:var(--soft);margin:10px 0 0}
+.privacy{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;max-width:760px;background:var(--stone)}
+.privacy b{color:var(--ink)}
+.lock{flex:none;width:18px;height:18px;margin-top:3px;color:var(--blue)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:24px;align-items:stretch}
+.panel{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--bg);display:flex;flex-direction:column;gap:12px}
+label{font-weight:600}
+textarea{width:100%;min-height:340px;flex:1;resize:vertical;font-size:13.5px;line-height:1.45;padding:12px;border:1px solid var(--stone2);border-radius:8px;background:var(--stone);color:var(--ink)}
+textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--stone2);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ex{font-size:14px;min-height:40px}
+.hint{font-size:14px;color:var(--soft);margin:0}
+.card{border-radius:10px;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.vhead{padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.vhead .dot{grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.verdict{font-size:clamp(22px,2.4vw,28px);font-weight:700}
+.vsub{grid-column:2;color:var(--soft);font-size:15px}
+.conf{grid-row:span 2;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.conf b{display:block;font:700 26px Literata,Georgia,serif}
+.k-known .vhead{background:var(--bluebg)}
+.k-known .dot{background:var(--blue)}
+.k-related .vhead{background:var(--amberbg)}
+.k-related .dot{background:var(--amber)}
+.k-new .vhead{background:var(--redbg)}
+.k-new .dot{background:var(--red)}
+.k-empty .vhead{background:var(--stone)}
+.k-empty .dot{background:var(--stone2)}
+.dot i{width:12px;height:12px;border-radius:50%;background:var(--bg)}
+.meter{height:6px;background:var(--stone)}
+.meter span{display:block;height:100%;background:currentColor}
+.body{padding:16px 18px;display:grid;gap:14px}
+.fam{font-family:Literata,Georgia,serif;font-size:19px;font-weight:700;line-height:1.25}
+.fam a{color:inherit}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0}
+.facts dt{color:var(--soft);font-size:14px;padding-top:2px}
+.facts dd{margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.badges li{font-size:13.5px;padding:4px 10px;border-radius:999px;background:var(--bluebg);color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 30%,transparent)}
+.badges li.up{background:var(--stone);color:var(--soft);border-color:var(--line)}
+.cmd{display:flex;gap:8px;align-items:stretch;border:1px solid var(--line);border-radius:8px;background:var(--stone)}
+.cmd pre{flex:1;padding:10px 12px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmd button{min-height:40px;align-self:center;margin-right:6px;font-size:14px}
+.strata{display:grid;gap:4px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:8px;align-items:center}
+.st .bar{height:22px;border-radius:5px;background:var(--stone);color:var(--soft);font:12.5px/22px ui-monospace,Menlo,monospace;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st.hit .bar{background:var(--blue);color:#fff}
+.st.near .bar{background:var(--bluebg);color:var(--blue)}
+.st .find{width:16px;height:16px;border-radius:50%}
+.st.top .find{background:var(--red)}
+.why{margin:0;padding-left:18px;color:var(--soft);font-size:14.5px}
+.cands{display:grid;gap:6px}
+.cand{display:grid;grid-template-columns:minmax(0,1fr) 110px 44px;gap:10px;align-items:center;font-size:14px}
+.cand .m{height:8px;border-radius:4px;background:var(--stone)}
+.cand .m span{display:block;height:100%;border-radius:4px;background:var(--stone2)}
+.cand.on .m span{background:var(--blue)}
+.cand .v{text-align:right;font-variant-numeric:tabular-nums}
+.cand a,.cand span.id{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{color:var(--soft);padding:18px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:8px}
+.how p{margin:.4em 0 0;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px 24px;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.stats b{display:block;font:700 28px Literata,Georgia,serif;white-space:nowrap}
+.stats span{color:var(--soft);font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}textarea{min-height:220px}.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.vhead{grid-template-columns:auto minmax(0,1fr)}.conf{grid-row:auto;grid-column:1/-1;text-align:left}.conf b{display:inline;margin-right:6px}.facts{grid-template-columns:minmax(0,1fr)}.facts dt{padding-top:6px}.cand{grid-template-columns:minmax(0,1fr) 60px 40px}}
+@media(prefers-reduced-motion:no-preference){.meter span{transition:width .35s ease}}
+.doc{max-width:860px}.doc section{margin-top:26px}.doc h2{margin-bottom:10px}.chain{font-size:13.5px;padding:10px 12px;background:var(--stone);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><nav aria-label="Site" style="font:14px/1.4 system-ui,sans-serif;padding:10px 16px;border-bottom:1px solid #dde1e6;display:flex;gap:18px;flex-wrap:wrap;background:#fff"><a href="../../../" style="color:#10131a;font-weight:700;text-decoration:none">exhumo</a><a href="../../../findings/" style="color:#10131a">Findings</a><a href="../../../atlas/" style="color:#10131a" aria-current="page">Atlas</a><a href="../../../changelog/" style="color:#10131a">Changelog</a><a href="../../../demo/grpc-go-6854/" style="color:#10131a">Replay demo</a><a href="https://github.com/Exhumo/exhumo" style="color:#10131a">GitHub</a></nav>
+<header class="band"><div class="wrap"><div class="top"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><rect x="2" y="2" width="28" height="4" rx="1.4"/><rect x="2" y="10" width="8" height="4" rx="1.4"/><rect x="22" y="10" width="8" height="4" rx="1.4"/><rect x="2" y="18" width="6" height="4" rx="1.4"/><rect x="24" y="18" width="6" height="4" rx="1.4"/></g><rect x="2" y="26" width="28" height="4" rx="1.4" fill="var(--blue)"/><circle cx="16" cy="16" r="5" fill="var(--red)"/></svg><span>exhumo</span></a><div class="lang"><a href="../../families/mochi-mqtt-server-290.html" hreflang="en">EN</a></div></div></div></header>
+<main class="band" style="padding-top:8px"><article class="wrap doc">
+<p class="hint"><a href="index.html">Toutes les familles publiques</a></p>
+<h1>mochi-mqtt/server #290: a QoS 2 (or 1) publish denied by OnACLCheck gets no PUBREC/PUBACK and no disconnect: the client hangs with the connection open</h1>
+<ul class="badges" style="margin-top:14px"><li class="">Reproduit par Exhumo: seed 7 → f9ef355b3c7d</li><li class="">correctif prouvé : 10/10 graines passent sur la version corrigée</li><li class="">rejeu déterministe (même graine, même empreinte)</li></ul>
+<section><h2>Ce qui se passe</h2><p>Une publication QoS 1/2 refusée par le contrôle d&#39;accès ne reçoit ni accusé de réception ni déconnexion : le client attend indéfiniment.</p></section>
+<section><h2>Symptômes</h2><dl class="facts"><dt>Message</dt><dd><code>mochi MQTT broker: denied QoS2 publish (OnACLCheck false) gets no packet and no close within &lt;dur&gt;: client hangs, connection open</code></dd><dt>Statut</dt><dd>fixed</dd></dl>
+</section>
+<section><h2>Versions touchées</h2><dl class="facts"><dt>module</dt><dd><code>github.com/mochi-mqtt/server</code></dd><dt>dernière version touchée vue</dt><dd>1574443</dd></dl></section>
+<section><h2>Correctif</h2><dl class="facts"><dt>Correctif</dt><dd>mochi-mqtt/server #292, 58f9fed</dd><dt>Ticket public</dt><dd><a href="https://github.com/mochi-mqtt/server/issues/290" rel="nofollow">mochi-mqtt/server #290</a></dd></dl></section>
+
+<section><h2>Le reproduire</h2><div class="cmd" style="margin-top:8px"><pre>exhumo replay img-1574443.cpio.gz --seed 7 --expect f9ef355b3c7d</pre></div><div class="cmd" style="margin-top:8px"><pre>exhumo hunt &lt;your-test-binary-or-package&gt; --seeds 1..200 --chaos 0.05 --jump 4 -- &lt;args&gt;</pre></div><p class="hint">image sha256:7f077341a6e96fbd20c39efcc8707d45c3a6db1925ad3421db26c22c73eab218</p></section>
+
+<section><p><a href="../../index.html">Collez votre propre trace →</a></p></section>
+</article></main>
+<footer class="band"><div class="wrap">Exhumo Crash Atlas</div></footer>
+</body></html>
