@@ -69,7 +69,7 @@ const gunzip = async (b) => new Uint8Array(await new Response(new Blob([b]).stre
 
 // ---------------------------------------------------------------- downloads with byte progress
 const prog = { got: 0, need: 0 };
-const showProg = () => { const p = prog.need ? Math.min(100, (prog.got / prog.need) * 100) : 0; $("bari").style.width = p.toFixed(1) + "%"; $("vs").textContent = `${S.prepS} ${fmtMB(prog.got)} / ${fmtMB(prog.need)} MB`; };
+const showProg = () => { const p = prog.need ? Math.min(100, (prog.got / prog.need) * 100) : 0; $("bari").style.width = p.toFixed(1) + "%"; $("vs").textContent = prog.need ? `${S.prepS} ${fmtMB(Math.min(prog.got, prog.need))} / ${fmtMB(prog.need)} MB` : `${S.prepS} ${fmtMB(prog.got)} MB`; };
 async function bytesOf(url, counted = true) {
   const r = await fetch(new URL(url, ROOT)); if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
   const rd = r.body.getReader(), parts = []; let n = 0;
@@ -243,7 +243,8 @@ const lock = (on) => { busy = on; for (const id of ["play", "tocrash", "rerun", 
 async function prepare(V) {
   step("s1", "now"); verdict("", S.prep, S.prepS);
   const k = V.kernel || { file: "viewer/unkernel/unkernel.wasm.gz", gzip: true };
-  prog.need = (k.gzSize || 6e6) + (C.image.embedded ? C.image.size * (C.image.chunks?.[0]?.enc === "b64" ? 4 / 3 : 1) : 0);
+  // what is still to come: the engine (the capsule, with its embedded image, is already counted in prog.got)
+  prog.need = prog.got + (k.gzSize || 6e6) + (C.image.embedded ? 0 : C.image.size);
   const t0 = performance.now();
   const sdk = new URL(V.sdk || "viewer/unkernel/web.mjs", ROOT).href;
   const warm = Promise.all(["web.mjs", "_chunks/core.mjs", "_chunks/client.mjs"].map((u) => fetch(new URL(u, sdk)).then((r) => r.arrayBuffer()).catch(() => null)));
@@ -331,6 +332,8 @@ async function start(file = null) {
     return recording(S.recSmp(sw || "the page is not cross-origin isolated (serve it with Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp)"));
   }
   const go = async () => {
+    // live run ahead: keep the player still and its controls off until the engine has run it (no early playback)
+    lock(true); seek(0);
     try { await prepare(V); await liveRun(); $("rerun").disabled = false; }
     catch (e) { verdict("bad", S.differ, String(e.message || e)); X.state = "error"; X.error = String(e.message || e); lock(false); }
   };

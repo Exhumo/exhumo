@@ -5,6 +5,8 @@
   var term = document.getElementById('term');
   if (term) {
     var check = function () {
+      var st = (window.EXHUMO || {}).state;
+      if (st === 'loading') { term.classList.remove('few'); return; } // still downloading or running: no hint yet
       var idle = document.getElementById('idle');
       var lines = term.textContent.split('\n').filter(function (l) { return l.trim(); }).length;
       term.classList.toggle('few', !idle && lines > 0 && lines < 8);
