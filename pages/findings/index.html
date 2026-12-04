@@ -54,13 +54,23 @@
 <div class="stat"><div class="n">19</div><div class="l">with the fix checked on the fixed build</div></div>
 </div>
 </div></section>
+<section style="padding-bottom:clamp(24px,3vw,40px)"><div class="wrap">
+<div class="cap">Table 1. New bugs found by Exhumo, reported upstream on 4 December 2026</div>
+<p class="sub" style="margin:8px 0 14px">Found by Exhumo, confirmed with a plain Go reproduction that does not need Exhumo, then reported to the maintainers. One further report, a security issue, was sent privately and will be listed once it is fixed.</p>
+<div class="reg">
+<div class="reg-h" aria-hidden="true"><span>Issue</span><span>Bug and symptom</span><span>Status</span><span></span></div>
+<div class="rg"><div class="rg-id"><a href="https://github.com/alitto/pond/issues/159">alitto/pond #159</a><span class="lang">Go</span></div><div class="rg-bug"><span class="tag chg">deadlock / hang</span>A subpool silently drops a task and leaks a worker slot when the parent rejects it<span class="sym">StopAndWait never returns</span></div><div class="rg-fp"><div><span class="k">reported, awaiting the maintainers</span></div></div><div class="rg-play"><a href="https://github.com/alitto/pond/issues/159">Read the report</a></div></div>
+<div class="rg"><div class="rg-id"><a href="https://github.com/gofiber/fiber/issues/4972">gofiber/fiber #4972</a><span class="lang">Go</span></div><div class="rg-bug"><span class="tag chg">ordering</span>Shutdown during startup returns nil and runs the hooks, but the app keeps serving<span class="sym">SIGTERM at boot cannot stop the process</span></div><div class="rg-fp"><div><span class="k">reported, awaiting the maintainers</span></div></div><div class="rg-play"><a href="https://github.com/gofiber/fiber/issues/4972">Read the report</a></div></div>
+<div class="rg"><div class="rg-id"><a href="https://github.com/eclipse-paho/paho.mqtt.golang/issues/811">paho.mqtt.golang #811</a><span class="lang">Go</span></div><div class="rg-bug"><span class="tag chg">deadlock / hang</span>A second Disconnect racing Connect leaks a goroutine blocked on a nil channel<span class="sym">chan receive (nil chan)</span></div><div class="rg-fp"><div><span class="k">reported, awaiting the maintainers</span></div></div><div class="rg-play"><a href="https://github.com/eclipse-paho/paho.mqtt.golang/issues/811">Read the report</a></div></div>
+</div>
+</div></section>
 <section style="padding-bottom:clamp(40px,5vw,64px)"><div class="wrap">
 <div class="filters" role="group" aria-label="Filter the register">
 <label for="fp">Project</label><select id="fp"><option value="">All projects</option><option value="caddy">caddy</option><option value="etcd">etcd</option><option value="fasthttp">fasthttp</option><option value="go-ethereum">go-ethereum</option><option value="grpc-go">grpc-go</option><option value="langgraph">langgraph</option><option value="mochi-mqtt/server">mochi-mqtt/server</option><option value="nats.go">nats.go</option><option value="nsq">nsq</option><option value="quic-go">quic-go</option><option value="sarama">sarama</option></select>
 <div class="chipset" aria-label="Bug class"><button type="button" data-c="" aria-pressed="true">all</button><button type="button" data-c="panic" aria-pressed="false">panic 10</button><button type="button" data-c="ordering" aria-pressed="false">ordering 5</button><button type="button" data-c="deadlock / hang" aria-pressed="false">deadlock / hang 2</button><button type="button" data-c="data race" aria-pressed="false">data race 1</button><button type="button" data-c="data loss" aria-pressed="false">data loss 1</button><button type="button" data-c="timeout" aria-pressed="false">timeout 1</button></div>
 <span class="shown" id="shown" aria-live="polite">20 shown</span>
 </div>
-<div class="cap" style="margin-top:14px">Table 2. Register of reproduced bugs: issue, bug, fingerprint, replay</div>
+<div class="cap" style="margin-top:14px">Table 2. Register of known bugs Exhumo reproduced: issue, bug, fingerprint, replay</div>
 <div class="reg" id="reg">
 <div class="reg-h" aria-hidden="true"><span>Issue</span><span>Bug and symptom</span><span>Seed and hash</span><span>Replay</span></div>
 <div class="rg" id="grpc-go-6854" data-p="grpc-go" data-c="panic">

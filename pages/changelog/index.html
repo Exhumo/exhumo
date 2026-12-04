@@ -1,1 +1,149 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Changelog · Exhumo</title><meta http-equiv="refresh" content="0; url=https://github.com/Exhumo/exhumo/blob/main/CHANGELOG.md"><link rel="canonical" href="https://github.com/Exhumo/exhumo/blob/main/CHANGELOG.md"></head><body><p><a href="https://github.com/Exhumo/exhumo/blob/main/CHANGELOG.md">Changelog</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog: Exhumo</title>
+<meta name="description" content="What changed in each Exhumo release, newest first.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://exhumo.github.io/exhumo/changelog/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Exhumo">
+<meta property="og:title" content="Exhumo changelog">
+<meta property="og:description" content="What changed in each Exhumo release, newest first.">
+<meta property="og:url" content="https://exhumo.github.io/exhumo/changelog/">
+<meta property="og:image" content="https://exhumo.github.io/exhumo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Exhumo: your agent fixes, Exhumo proves. grpc-go #6854, seed 138: hash 860a2ea8aa97 FAIL on v1.60.0, hash 200ebbec5256 ok on v1.60.1.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exhumo changelog">
+<meta name="twitter:description" content="What changed in each Exhumo release, newest first.">
+<meta name="twitter:image" content="https://exhumo.github.io/exhumo/og-image.png">
+<meta name="twitter:image:alt" content="Exhumo: your agent fixes, Exhumo proves. grpc-go #6854, seed 138: hash 860a2ea8aa97 FAIL on v1.60.0, hash 200ebbec5256 ok on v1.60.1.">
+<link rel="preload" href="../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geistmono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/v2.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd">
+<nav class="wrap" aria-label="Main">
+<a class="brand" href="../" aria-label="Exhumo, home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="#10131A"><rect x="2" y="2" width="28" height="4" rx="1.4"/><rect x="2" y="10" width="8" height="4" rx="1.4"/><rect x="22" y="10" width="8" height="4" rx="1.4"/><rect x="2" y="18" width="6" height="4" rx="1.4"/><rect x="24" y="18" width="6" height="4" rx="1.4"/></g><rect x="2" y="26" width="28" height="4" rx="1.4" fill="#0B4F8A"/><circle cx="16" cy="16" r="5" fill="#C1121F"/></svg><span>exhumo</span></a>
+<a class="nl" href="../#proof">Proof</a>
+<a class="nl" href="../#how">How it works</a>
+<a class="nl" href="../findings/">Findings</a>
+<a class="nl" href="../changelog/" aria-current="page">Changelog</a>
+<a class="nl" href="../#security">Security</a>
+<a class="nl" href="https://github.com/Exhumo/exhumo">GitHub</a>
+<a class="btn sm hcta" href="../demo/grpc-go-6854/">Replay it in your browser</a>
+<button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4H16M2 9H16M2 14H16" stroke="#10131A" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Menu</button>
+<div id="mpanel" class="mpanel" hidden><a href="../#proof">Proof</a><a href="../#how">How it works</a><a href="../findings/">Findings</a><a href="../changelog/" aria-current="page">Changelog</a><a href="../#security">Security</a><a href="https://github.com/Exhumo/exhumo">GitHub</a><a class="btn" href="../demo/grpc-go-6854/">Replay it in your browser</a></div>
+</nav>
+</header>
+<main id="main">
+<section class="page-h"><div class="wrap">
+<h1 class="h1">Changelog</h1>
+<p class="sub">Every release, newest first, one line per change. The full notes are in <a href="https://github.com/Exhumo/exhumo/blob/main/CHANGELOG.md">CHANGELOG.md</a>; releases are tagged on <a href="https://github.com/Exhumo/exhumo/releases">GitHub</a>.</p>
+<p class="small" style="margin-top:12px"><span class="tag new">New</span> <span class="tag fix">Fixed</span> <span class="tag chg">Changed</span> <span class="tag sec">Security</span></p>
+</div></section>
+<section style="padding-bottom:clamp(40px,5vw,64px)"><div class="wrap">
+<ol class="tl">
+<li class="rel unrel" id="unreleased">
+<div class="rel-v"><a class="v" href="#unreleased">Unreleased</a><time>not released yet</time></div>
+<div class="rail" aria-hidden="true"></div>
+<div class="rel-b"><h2>init --agents writes AGENTS.md only<a class="anchor" href="#unreleased" aria-label="Link to Unreleased">#</a></h2><p class="small" style="margin:-4px 0 10px">No change to any published fingerprint.</p><ul class="items"><li><span class="tag chg">Changed</span><span><code>exhumo init --agents</code> writes its instruction block into AGENTS.md only; <code>--file &lt;name&gt;</code> writes another file inside the repository.</span></li><li><span class="tag chg">Changed</span><span><code>--only</code> is gone (refused with a hint); <code>--mcp</code> writes <code>.mcp.json</code> and <code>.vscode/mcp.json</code>.</span></li></ul></div>
+</li>
+<li class="rel latest" id="v0.5.0-rc.6">
+<div class="rel-v"><a class="v" href="#v0.5.0-rc.6">v0.5.0-rc.6</a><time datetime="2026-12-04">2026-12-04</time><a class="gh" href="https://github.com/Exhumo/exhumo/releases/tag/v0.5.0-rc.6">GitHub release</a></div>
+<div class="rail" aria-hidden="true"></div>
+<div class="rel-b"><h2>Beta candidate: runtime images start again, and the first run needs no manual step<a class="anchor" href="#v0.5.0-rc.6" aria-label="Link to v0.5.0-rc.6">#</a></h2><p class="small" style="margin:-4px 0 10px">No change to any published fingerprint.</p><ul class="items"><li><span class="tag fix">Fixed</span><span>Python and Node.js runtime images start again: the rc.3 start check read only the first cpio archive and refused every layered image.</span></li><li><span class="tag new">New</span><span>On a Node.js older than 24, exhumo finds a Node.js 24+ on the machine and re-runs under it, or offers the official build, checked against nodejs.org's SHASUMS256.txt.</span></li><li><span class="tag new">New</span><span><code>exhumo setup go</code> installs the official Go, SHA-256 checked against go.dev; without Go, <code>doctor</code>, <code>build</code>, <code>flaky</code> and <code>hunt</code> say how to get it.</span></li><li><span class="tag chg">Changed</span><span>Quieter output: <code>replay</code>, <code>gallery replay</code> and <code>hunt</code> print a short result block first (verdict, seed, hash, first failure and its file:line).</span></li><li><span class="tag chg">Changed</span><span>package.json <code>engines</code> is now <code>&gt;=18</code>, so npm no longer prints EBADENGINE on Node.js 20 or 22.</span></li></ul></div>
+</li>
+<li class="rel" id="v0.5.0-rc.5">
+<div class="rel-v"><a class="v" href="#v0.5.0-rc.5">v0.5.0-rc.5</a><time datetime="2026-12-04">2026-12-04</time></div>
+<div class="rail" aria-hidden="true"></div>
+<div class="rel-b"><h2>A seeded sick CI machine, and a default schedule rotation in hunt and flaky<a class="anchor" href="#v0.5.0-rc.5" aria-label="Link to v0.5.0-rc.5">#</a></h2><p class="small" style="margin:-4px 0 10px">No change to any published fingerprint.</p><ul class="items"><li><span class="tag new">New</span><span><code>--sick gentle</code>: seeded stalls, busy episodes, slow disk and boot time of day; a seed still replays bit for bit.</span></li><li><span class="tag new">New</span><span>With no schedule option, <code>hunt</code> and <code>flaky</code> rotate through the default, explore with <code>--pp</code>, <code>--sick gentle</code> and both, stopping at the first that finds the failure.</span></li><li><span class="tag new">New</span><span>Automatic <code>--smp 2</code>, then <code>--smp 4</code>, when a 1-vCPU schedule starves the test.</span></li><li><span class="tag chg">Changed</span><span>Guest memory sizing: <code>failed to create WAL</code> and silent <code>--smp</code> exits count as memory errors, so the hunt moves to 512, then 1024 MiB.</span></li><li><span class="tag chg">Changed</span><span>The verify-fix and certify probes and the quarantine lane try the sick schedules too.</span></li></ul></div>
+</li>
+<li class="rel" id="v0.5.0-rc.4">
+<div class="rel-v"><a class="v" href="#v0.5.0-rc.4">v0.5.0-rc.4</a><time datetime="2026-12-03">2026-12-03</time></div>
+<div class="rail" aria-hidden="true"></div>
+<div class="rel-b"><h2>Security fixes for hostile inputs, and publication hygiene<a class="anchor" href="#v0.5.0-rc.4" aria-label="Link to v0.5.0-rc.4">#</a></h2><details><summary><span class="c">Hide the 6 changes</span><span class="o">Show 6 changes: 3 security, 2 new, 1 changed</span></summary><ul class="items"><li><span class="tag sec">Security</span><span>Capsules, certificates, proof bundles, the viewer and connectors are treated as strangers' input: 15 fixes (F1 to F15).</span></li><li><span class="tag sec">Security</span><span>The viewer has a Content-Security-Policy, and <code>?capsule=</code> and blob URLs stay in the page's directory.</span></li><li><span class="tag sec">Security</span><span><code>check-cert --rebuild</code> refuses build recipes that are flags, paths or toolchain programs.</span></li><li><span class="tag new">New</span><span><code>test/security.mjs</code>: a hostile-input corpus and a seeded capsule fuzzer, in <code>npm test</code>.</span></li><li><span class="tag chg">Changed</span><span>The vendored engine ships without its two renderer wasm files; the GPL corresponding source is reassembled byte for byte.</span></li><li><span class="tag new">New</span><span>Hidden preview: mechanism rules and focused-harness templates (<code>EXHUMO_RULES=1</code>), unvalidated.</span></li></ul></details></div>
+</li>
+<li class="rel" id="v0.5.0-rc.3">
+<div class="rel-v"><a class="v" href="#v0.5.0-rc.3">v0.5.0-rc.3</a><time datetime="2026-12-03">2026-12-03</time></div>
+<div class="rail" aria-hidden="true"></div>
+<div class="rel-b"><h2>An image whose program never starts is caught, never reported as a bug<a class="anchor" href="#v0.5.0-rc.3" aria-label="Link to v0.5.0-rc.3">#</a></h2><details><summary><span class="c">Hide the 5 changes</span><span class="o">Show 5 changes: 2 fixed, 1 new, 2 changed</span></summary><ul class="items"><li><span class="tag fix">Fixed</span><span><code>build</code> refuses a non-main package without <code>--test</code>, instead of wrapping a package archive into an image.</span></li><li><span class="tag fix">Fixed</span><span>hunt, replay, verify-fix and certify refuse an image whose <code>/prog</code> cannot start (exit 5), never a verdict.</span></li><li><span class="tag new">New</span><span>A FIXED verify-fix prints the <code>exhumo certify</code> command for the images it ran.</span></li><li><span class="tag chg">Changed</span><span>P(luck) is never printed as 0: scientific notation, or <code>&lt; 1e-20</code>.</span></li><li><span class="tag chg">Changed</span><span>"Run it yourself" in the viewer is <code>exhumo capsule verify</code> and <code>exhumo capsule unpack</code>.</span></li></ul></details></div>
+</li>
+<li class="rel" id="v0.5.0-rc.2">
+<div class="rel-v"><a class="v" href="#v0.5.0-rc.2">v0.5.0-rc.2</a><time datetime="2026-12-03">2026-12-03</time></div>
+<div class="rail" aria-hidden="true"></div>
+<div class="rel-b"><h2>Clearer explain and fix verdicts<a class="anchor" href="#v0.5.0-rc.2" aria-label="Link to v0.5.0-rc.2">#</a></h2><details><summary><span class="c">Hide the 5 changes</span><span class="o">Show 5 changes: 1 fixed, 3 changed, 1 new</span></summary><ul class="items"><li><span class="tag fix">Fixed</span><span>explain names the racy line, never a test frame, and reports a data race as such.</span></li><li><span class="tag chg">Changed</span><span>One fix verdict in every format: FIXED needs P(luck) &lt;= 0.001, else FIXED (WEAK EVIDENCE).</span></li><li><span class="tag new">New</span><span>When the buggy rate is too low, certify and verify-fix first probe <code>--smp 2</code> and <code>--clock explore --pp</code>.</span></li><li><span class="tag chg">Changed</span><span>Strict command line: an unknown option or command gets a suggestion, exit 64.</span></li><li><span class="tag chg">Changed</span><span><code>exhumo share</code> writes a folder you host or attach; nothing is uploaded.</span></li></ul></details></div>
+</li>
+<li class="rel" id="v0.5.0-rc.1">
+<div class="rel-v"><a class="v" href="#v0.5.0-rc.1">v0.5.0-rc.1</a><time datetime="2026-12-03">2026-12-03</time></div>
+<div class="rail" aria-hidden="true"></div>
+<div class="rel-b"><h2>The capsule, fix certificates and deterministic SMP<a class="anchor" href="#v0.5.0-rc.1" aria-label="Link to v0.5.0-rc.1">#</a></h2><details><summary><span class="c">Hide the 6 changes</span><span class="o">Show 6 changes: 1 changed, 5 new</span></summary><ul class="items"><li><span class="tag chg">Changed</span><span>Engine: the upstream unkernel 0.3.0 tarball vendored byte for byte, with patch files and a GPL source check.</span></li><li><span class="tag new">New</span><span><code>exhumo.capsule/2</code> and <code>exhumo capsule inspect | verify | unpack | pack</code>; <code>exhumo share</code> shares any run or capsule.</span></li><li><span class="tag new">New</span><span><code>exhumo certify</code> and <code>exhumo check-cert</code>: a fix certificate with exact Clopper-Pearson bounds that anyone can re-run.</span></li><li><span class="tag new">New</span><span><code>--smp N</code>: 2 to 8 vCPUs under a deterministic virtual-time scheduler.</span></li><li><span class="tag new">New</span><span>Python and Node.js test suites, opt-in by the command after <code>--</code>.</span></li><li><span class="tag new">New</span><span><code>exhumo connect</code> for CI, chat and trackers, the dashboard in <code>exhumo ui</code>, and an opt-in quarantine lane.</span></li></ul></details></div>
+</li>
+<li class="rel" id="v0.4.0-dev.2">
+<div class="rel-v"><a class="v" href="#v0.4.0-dev.2">v0.4.0-dev.2</a><time datetime="2026-12-03">2026-12-03</time></div>
+<div class="rail" aria-hidden="true"></div>
+<div class="rel-b"><h2>Precision preemption, package fixtures and memory auto-size<a class="anchor" href="#v0.4.0-dev.2" aria-label="Link to v0.4.0-dev.2">#</a></h2><details><summary><span class="c">Hide the 5 changes</span><span class="o">Show 5 changes: 4 new, 1 changed</span></summary><ul class="items"><li><span class="tag new">New</span><span><code>--pp</code>: seeded preemption at an exact instruction; go-ethereum #34108 hits go from 10 to 27 of 200 on the park clock.</span></li><li><span class="tag new">New</span><span>Package fixtures: <code>testdata/</code> and data files ship with the test, which starts in its package directory.</span></li><li><span class="tag new">New</span><span>Guest memory auto-size: 512, then 1024 MiB after a guest memory error.</span></li><li><span class="tag new">New</span><span><code>explain</code> works without llvm, with a bundled ELF, pclntab and DWARF reader.</span></li><li><span class="tag chg">Changed</span><span>Public Crash Atlas: 141 families and 718 observations.</span></li></ul></details></div>
+</li>
+<li class="rel" id="v0.4.0-dev">
+<div class="rel-v"><a class="v" href="#v0.4.0-dev">v0.4.0-dev</a><time datetime="2026-12-03">2026-12-03</time></div>
+<div class="rail" aria-hidden="true"></div>
+<div class="rel-b"><h2>Faithful snapshots on the opt-in exhumo-park-1 clock<a class="anchor" href="#v0.4.0-dev" aria-label="Link to v0.4.0-dev">#</a></h2><details><summary><span class="c">Hide the 3 changes</span><span class="o">Show 3 changes: 3 new</span></summary><ul class="items"><li><span class="tag new">New</span><span><code>--clock exhumo-park-1</code>: a snapshot restores to the very same run.</span></li><li><span class="tag new">New</span><span><code>exhumo record</code> keeps a snapshot at every park point and checks that each one restores to the recorded hash.</span></li><li><span class="tag new">New</span><span><code>exhumo explain</code> on exhumo-park-1 starts later runs from the last park point.</span></li></ul></details></div>
+</li>
+<li class="rel" id="v0.3.1">
+<div class="rel-v"><a class="v" href="#v0.3.1">v0.3.1</a><time datetime="2026-12-02">2026-12-02</time></div>
+<div class="rail" aria-hidden="true"></div>
+<div class="rel-b"><h2>Plug and play connectors<a class="anchor" href="#v0.3.1" aria-label="Link to v0.3.1">#</a></h2><details><summary><span class="c">Hide the 3 changes</span><span class="o">Show 3 changes: 3 new</span></summary><ul class="items"><li><span class="tag new">New</span><span><code>exhumo connect</code> prints the steps for CI systems, error trackers, tracers, pagers and chat.</span></li><li><span class="tag new">New</span><span><code>exhumo ingest</code> turns JUnit, <code>go test -json</code>, tracker payloads, traces or logs into incidents.</span></li><li><span class="tag new">New</span><span><code>exhumo notify</code>, <code>exhumo hooks</code> and a local, read-only <code>exhumo dashboard</code>.</span></li></ul></details></div>
+</li>
+<li class="rel" id="v0.3.0">
+<div class="rel-v"><a class="v" href="#v0.3.0">v0.3.0</a><time datetime="2026-12-02">2026-12-02</time></div>
+<div class="rail" aria-hidden="true"></div>
+<div class="rel-b"><h2>Output for coding agents, a local UI, and -race in the guest<a class="anchor" href="#v0.3.0" aria-label="Link to v0.3.0">#</a></h2><details><summary><span class="c">Hide the 6 changes</span><span class="o">Show 6 changes: 4 new, 1 fixed, 1 changed</span></summary><ul class="items"><li><span class="tag new">New</span><span><code>--format agent</code>: a compact eight-section report; MCP results default to it.</span></li><li><span class="tag new">New</span><span>JSON Schemas for every <code>--json</code> document.</span></li><li><span class="tag new">New</span><span><code>exhumo ui</code>, a local read-only web view, and a VS Code extension.</span></li><li><span class="tag new">New</span><span><code>-race</code> builds with the Go race detector; a race report replays bit for bit.</span></li><li><span class="tag fix">Fixed</span><span>No verdict from lost runs: seeds lost to a killed engine are re-run once, else reported as lost.</span></li><li><span class="tag chg">Changed</span><span><code>explain</code> is about 4x faster, with the same answers.</span></li></ul></details></div>
+</li>
+<li class="rel" id="v0.2.1">
+<div class="rel-v"><a class="v" href="#v0.2.1">v0.2.1</a><time datetime="2026-12-02">2026-12-02</time></div>
+<div class="rail" aria-hidden="true"></div>
+<div class="rel-b"><h2>Crash Atlas<a class="anchor" href="#v0.2.1" aria-label="Link to v0.2.1">#</a></h2><details><summary><span class="c">Hide the 3 changes</span><span class="o">Show 3 changes: 2 new, 1 fixed</span></summary><ul class="items"><li><span class="tag new">New</span><span><code>exhumo atlas lookup | stats</code> matches a stack trace against known crash families in milliseconds.</span></li><li><span class="tag new">New</span><span>MCP tool <code>atlas_lookup</code>, and a bundled public atlas of 124 families.</span></li><li><span class="tag fix">Fixed</span><span><code>explain</code> jobs report progress.</span></li></ul></details></div>
+</li>
+<li class="rel" id="v0.2.0">
+<div class="rel-v"><a class="v" href="#v0.2.0">v0.2.0</a><time datetime="2026-12-02">2026-12-02</time></div>
+<div class="rail" aria-hidden="true"></div>
+<div class="rel-b"><h2>The project is renamed Exhumo<a class="anchor" href="#v0.2.0" aria-label="Link to v0.2.0">#</a></h2><details><summary><span class="c">Hide the 2 changes</span><span class="o">Show 2 changes: 2 changed</span></summary><ul class="items"><li><span class="tag chg">Changed</span><span>npm package, CLI, MCP server and GitHub Action are named exhumo; environment variables are <code>EXHUMO_*</code>.</span></li><li><span class="tag chg">Changed</span><span>Work directory <code>.exhumo/</code>; clock id <code>exhumo-clock-1</code>: same clocks, same hashes.</span></li></ul></details></div>
+</li>
+<li class="rel" id="v0.1.1">
+<div class="rel-v"><a class="v" href="#v0.1.1">v0.1.1</a><time datetime="2026-12-02">2026-12-02</time></div>
+<div class="rail" aria-hidden="true"></div>
+<div class="rel-b"><h2>Engine hardening and the instruction clock<a class="anchor" href="#v0.1.1" aria-label="Link to v0.1.1">#</a></h2><details><summary><span class="c">Hide the 4 changes</span><span class="o">Show 4 changes: 2 new, 1 changed, 1 fixed</span></summary><ul class="items"><li><span class="tag new">New</span><span><code>--clock faithful | explore</code>: time follows the guest's instruction count.</span></li><li><span class="tag chg">Changed</span><span>The clock is a recorded schedule parameter, reused by <code>replay --from</code> and <code>verify-fix --from</code>.</span></li><li><span class="tag fix">Fixed</span><span>Leak fix v2: a guest the host stops no longer pins its kernel memory.</span></li><li><span class="tag new">New</span><span>A fork-mode hunt warns when its seeds explore nothing.</span></li></ul></details></div>
+</li>
+<li class="rel" id="v0.1.0">
+<div class="rel-v"><a class="v" href="#v0.1.0">v0.1.0</a><time datetime="2026-12-02">2026-12-02</time></div>
+<div class="rail" aria-hidden="true"></div>
+<div class="rel-b"><h2>First release<a class="anchor" href="#v0.1.0" aria-label="Link to v0.1.0">#</a></h2><details><summary><span class="c">Hide the 3 changes</span><span class="o">Show 3 changes: 3 new</span></summary><ul class="items"><li><span class="tag new">New</span><span>Reproducible guest builds and one clock model, exhumo-clock-1.</span></li><li><span class="tag new">New</span><span><code>exhumo explain</code>, <code>gallery</code>, <code>doctor</code>, <code>redact</code> and a hardened MCP server.</span></li><li><span class="tag new">New</span><span>Apache-2.0 licence, NOTICE and THIRD-PARTY.md.</span></li></ul></details></div>
+</li>
+</ol>
+</div></section>
+</main>
+<footer class="ft">
+<div class="wrap">
+<b>exhumo</b>
+<span class="lic">Open source, Apache-2.0, free. The engine embeds Linux and BusyBox (GPL-2.0), unmodified; its <a href="https://github.com/Exhumo/exhumo/releases/tag/v0.5.0-rc.6">corresponding source</a> ships with the v0.5.0-rc.6 release.</span>
+<nav aria-label="Footer">
+<a href="../demo/grpc-go-6854/">Replay demo</a>
+<a href="../findings/">Findings</a>
+<a href="../changelog/">Changelog</a>
+<a href="https://github.com/Exhumo/exhumo/tree/main/docs">Docs</a>
+<a href="https://www.npmjs.com/package/exhumo">npm</a>
+<a href="https://github.com/Exhumo/exhumo">GitHub</a>
+</nav>
+</div>
+</footer>
+<script src="../assets/v2.js" defer></script>
+</body>
+</html>

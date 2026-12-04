@@ -32,4 +32,21 @@
     mp.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mp.hidden) { set(false); mb.focus(); } });
   }
+
+  // home page: mark the section in view in the main nav
+  var spy = [];
+  document.querySelectorAll('.hd .nl[href*="#"]').forEach(function (a) {
+    var id = a.getAttribute('href').split('#')[1], sec = id && document.getElementById(id);
+    if (sec) spy.push([sec, a]);
+  });
+  if (spy.length && 'IntersectionObserver' in window) {
+    var mark = function () {
+      var cur = null, line = window.innerHeight * 0.35;
+      spy.forEach(function (x) { var r = x[0].getBoundingClientRect(); if (r.top <= line && r.bottom > line) cur = x[1]; });
+      spy.forEach(function (x) { if (x[1] === cur) x[1].setAttribute('aria-current', 'true'); else x[1].removeAttribute('aria-current'); });
+    };
+    var io = new IntersectionObserver(mark, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+    spy.forEach(function (x) { io.observe(x[0]); });
+    mark();
+  }
 })();

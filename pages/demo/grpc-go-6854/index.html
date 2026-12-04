@@ -43,7 +43,7 @@ h1{font-size:clamp(24px,2.5vw,34px);line-height:1.12;letter-spacing:-.025em;font
 .panel{background:var(--term);color:var(--tink);border-radius:14px;padding:clamp(12px,1.6vw,20px)}
 .ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;font-size:14px;color:#A9B0BD;margin-bottom:10px}
 .ph b{color:var(--tink);font-weight:600}
-.term{font:13px/1.55 "Geist Mono",ui-monospace,Menlo,monospace;height:clamp(220px,calc(100vh - 468px),600px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#C9CED7;border-top:1px solid var(--trule);padding-top:10px}
+.term{font:13px/1.55 "Geist Mono",ui-monospace,Menlo,monospace;height:clamp(200px,calc(100vh - 494px),600px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#C9CED7;border-top:1px solid var(--trule);padding-top:10px}
 .term .k{color:var(--tmut)}.term .pan{background:#C1121F;color:#fff;font-weight:600}.term .hit{color:var(--thot)}.term .ok{color:var(--tblu)}.term .idle{color:#A9B0BD;font-family:Literata,Georgia,serif;font-size:15px}
 .tl{margin-top:8px}
 .track{position:relative;height:56px;margin:0 12px}
@@ -109,13 +109,62 @@ table{border-collapse:collapse;width:100%;font-size:14px}td{padding:6px 0;border
 @media (prefers-reduced-motion:reduce){.steps li.now::before{animation:none}.bar i{transition:none}}
 @media (max-width:900px){.grid,.why{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.tag{display:none}body{font-size:16px}.lead{font-size:15px}.term{height:300px;font-size:12.5px}.ctl button{flex:1 1 auto}.track .clab{display:none}}
+
+/* site chrome, scoped to the shared header and footer */
+.hd{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd nav{position:relative;display:flex;align-items:center;gap:8px 26px;min-height:64px;padding-inline:clamp(16px,4vw,40px)}
+.hd .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;margin-right:auto;min-height:44px}
+.hd .brand svg{width:28px;height:28px}.hd .brand span{font-weight:700;font-size:23px;letter-spacing:-.03em}
+.hd .nl{color:var(--ink2);text-decoration:none;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+.hd .nl:hover{color:var(--ink);text-decoration:underline}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font:600 15px Literata,Georgia,serif;white-space:nowrap}
+.hbtn:hover{opacity:.88}
+.hd .mbtn{display:none;align-items:center;gap:8px;padding:0 14px;border-color:var(--ink);color:var(--ink);font-size:16px}
+.hd .mbtn:hover:not(:disabled){background:var(--sur)}
+.hd .mbtn svg{width:18px;height:18px}
+.mpanel{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:4px clamp(16px,4vw,40px) 16px;box-shadow:0 12px 24px rgba(16,19,26,.12)}
+.mpanel[hidden]{display:none}
+.mpanel a:not(.hbtn){display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:18px}
+.mpanel .hbtn{margin-top:14px;width:100%;min-height:48px}
+@media (max-width:1000px){.hd .nl,.hd .hcta{display:none}.hd .mbtn{display:inline-flex}}
+@media (min-width:1001px){.mpanel{display:none!important}}
+.ft{border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+.ft .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:18px clamp(16px,4vw,40px)}
+.ft b{font-size:20px;color:var(--ink);letter-spacing:-.03em}
+.ft .lic{margin-right:auto;flex:1 1 360px;line-height:1.5}
+.ft nav{display:flex;flex-wrap:wrap;gap:0 20px}.ft nav a{min-height:44px;display:inline-flex;align-items:center}
+/* demo ergonomics */
+.lgd{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:-20px 80px 0;font-size:13px;color:var(--tmut);pointer-events:none}@media (max-width:900px){.lgd{margin:6px 12px 0;justify-content:flex-start}}
+.lgd span{display:inline-flex;align-items:center;gap:6px}
+.lgd i{display:inline-block}
+.lgd .lt{width:1px;height:12px;background:#5A6170}.lgd .lc{width:3px;height:14px;border-radius:2px;background:var(--tblu)}
+.lgd .lx{width:11px;height:11px;border-radius:50%;background:#C1121F;box-shadow:0 0 0 1.5px #FF7A80}.lgd .lh{width:2px;height:14px;background:#fff}
+.ctl{align-items:center}.hint{flex:1 1 240px;margin:0;align-self:center;font-size:13.5px;line-height:1.4;color:#A9B0BD}.hint b{color:var(--tink);font-weight:600}
+.term.few::after{content:"Nothing more printed by this instant. Drag right, or press Play, to see the rest.";display:block;margin-top:14px;color:var(--tmut);font:italic 14px Literata,Georgia,serif}
+.own .ocmd{display:flex;align-items:stretch;background:var(--term);color:var(--tink);border-radius:10px;overflow:hidden;margin-top:4px}
+.own .ocmd code{flex:1;min-width:0;padding:10px 12px;font-size:13.5px;white-space:nowrap;overflow-x:auto}
+.own .ocmd code::before{content:"$ ";color:#8B919D}
+.own .ocopy{border:0;border-left:1px solid var(--trule);border-radius:0;min-height:40px;padding:0 14px;font:500 13px "Geist Mono",ui-monospace,monospace;color:var(--tink)}
+.own .ocopy[data-done]{color:var(--tblu)}
+.own .opre{margin:8px 0;padding:10px 12px;font-size:13px;white-space:pre-wrap}
+.own .opre::before{content:"$ ";color:#8B919D}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="../../" aria-label="Exhumo, home"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><g class="g"><rect x="2" y="2" width="28" height="4" rx="1.4"/><rect x="2" y="10" width="8" height="4" rx="1.4"/><rect x="22" y="10" width="8" height="4" rx="1.4"/><rect x="2" y="18" width="6" height="4" rx="1.4"/><rect x="24" y="18" width="6" height="4" rx="1.4"/></g><rect class="b" x="2" y="26" width="28" height="4" rx="1.4"/><circle class="r" cx="16" cy="16" r="5"/></svg>exhumo</a>
-  <span class="tag" id="tag">Clickable bug report</span><a class="nv" href="../../findings/">Findings</a><a class="nv" href="https://github.com/Exhumo/exhumo">GitHub</a>
-</div></header>
+<header class="hd">
+<nav class="wrap" aria-label="Main">
+<a class="brand" href="../../" aria-label="Exhumo, home"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><g class="g"><rect x="2" y="2" width="28" height="4" rx="1.4"/><rect x="2" y="10" width="8" height="4" rx="1.4"/><rect x="22" y="10" width="8" height="4" rx="1.4"/><rect x="2" y="18" width="6" height="4" rx="1.4"/><rect x="24" y="18" width="6" height="4" rx="1.4"/></g><rect class="b" x="2" y="26" width="28" height="4" rx="1.4"/><circle class="r" cx="16" cy="16" r="5"/></svg><span>exhumo</span></a>
+<a class="nl" href="../../#proof">Proof</a>
+<a class="nl" href="../../#how">How it works</a>
+<a class="nl" href="../../findings/">Findings</a>
+<a class="nl" href="../../changelog/">Changelog</a>
+<a class="nl" href="../../#security">Security</a>
+<a class="nl" href="https://github.com/Exhumo/exhumo">GitHub</a>
+<a class="hbtn hcta" href="https://github.com/Exhumo/exhumo#try-it-in-30-seconds">Install</a>
+<button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4H16M2 9H16M2 14H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Menu</button>
+<div id="mpanel" class="mpanel" hidden><a href="../../#proof">Proof</a><a href="../../#how">How it works</a><a href="../../findings/">Findings</a><a href="../../changelog/">Changelog</a><a href="../../#security">Security</a><a href="https://github.com/Exhumo/exhumo">GitHub</a><a class="hbtn" href="https://github.com/Exhumo/exhumo#try-it-in-30-seconds">Install</a></div>
+</nav>
+</header>
 
 <main>
 <section class="band"><div class="wrap">
@@ -132,11 +181,13 @@ table{border-collapse:collapse;width:100%;font-size:14px}td{padding:6px 0;border
       <div class="track" id="track"><div class="rail"></div><div class="done" id="done"></div><div id="marks"></div><div class="head" id="head"></div>
         <input type="range" id="scrub" min="0" max="1000" step="1" value="0" aria-label="Time inside the program" disabled></div>
       <div class="axis"><span>0 s</span><span id="axend"></span></div>
+      <div class="lgd" aria-hidden="true"><span><i class="lt"></i>the program printed a line</span><span><i class="lc"></i>a moment that led to the crash</span><span><i class="lx"></i>the crash</span><span><i class="lh"></i>you are here</span></div>
     </div>
     <div class="ctl">
       <button class="main" id="play" disabled>Play</button>
       <button id="tocrash" disabled>Go to the crash</button>
       <button id="rerun" disabled>Re-run up to here</button>
+      <p class="hint">Drag the timeline, then <b>Re-run up to here</b>: your browser re-runs the program to that instant and checks its screen matches the reporter's, byte for byte.</p>
     </div>
   </div>
   <aside class="side">
@@ -151,6 +202,11 @@ table{border-collapse:collapse;width:100%;font-size:14px}td{padding:6px 0;border
         <li id="s4">Compare the result with the reporter's</li>
       </ul>
       <dl class="fp" id="fp"></dl>
+    </div>
+    <div class="card own" id="own"><h2>Do this on your own flaky test</h2>
+      <div class="ocmd"><code id="c-own">npm install -g exhumo</code><button class="ocopy" type="button" data-copy="c-own" aria-label="Copy the install command">Copy</button></div>
+      <pre class="opre">exhumo flaky -- go test ./...</pre>
+      <p class="small">Every flaky test gets a seed and the command that replays it. <a href="https://github.com/Exhumo/exhumo#find-and-prove-your-own-flake">Quickstart</a>, or browse <a href="../../findings/">20 bugs Exhumo has reproduced</a>.</p>
     </div>
     <div class="card" id="numbers"><h2>Measured here</h2><table id="ntab"><tbody></tbody></table></div>
   </aside>
@@ -170,8 +226,14 @@ table{border-collapse:collapse;width:100%;font-size:14px}td{padding:6px 0;border
 </div></section>
 </main>
 
-<footer class="band foot"><div class="wrap"><b>exhumo</b><span id="ft">Deterministic replay: the same timing recipe gives the same run, on any machine.</span><span id="tier"></span></div></footer>
+<footer class="ft"><div class="wrap">
+<b>exhumo</b>
+<span class="lic"><span id="ft">Deterministic replay: the same timing recipe gives the same run, on any machine.</span> <span id="tier"></span> Open source, Apache-2.0, free. The engine embeds Linux and BusyBox (GPL-2.0), unmodified; its <a href="https://github.com/Exhumo/exhumo/releases/tag/v0.5.0-rc.6">corresponding source</a> ships with the v0.5.0-rc.6 release.</span>
+<nav aria-label="Footer"><a href="../../demo/grpc-go-6854/" aria-current="page">Replay demo</a><a href="../../findings/">Findings</a><a href="../../changelog/">Changelog</a><a href="https://github.com/Exhumo/exhumo/tree/main/docs">Docs</a><a href="https://www.npmjs.com/package/exhumo">npm</a><a href="https://github.com/Exhumo/exhumo">GitHub</a></nav>
+</div></footer>
 <script>if (location.protocol === "file:") { var fr = document.documentElement.lang === "fr"; document.getElementById("vt").textContent = fr ? "Ouvrez cette page via un serveur web" : "Open this page through a web server"; document.getElementById("vs").innerHTML = fr ? "Un navigateur ne laisse pas une page ouverte depuis un fichier charger la capsule. Dans ce dossier : <code>python3 -m http.server</code>, puis ouvrez <a href=\"http://localhost:8000/\">localhost:8000</a>. Ou hébergez le dossier (GitHub Pages, un bucket)." : "A browser does not let a page opened from a file load the capsule. In this folder run <code>python3 -m http.server</code>, then open <a href=\"http://localhost:8000/\">localhost:8000</a>. Or host the folder (GitHub Pages, a bucket)."; }</script>
 <script type="module" src="viewer/viewer.js"></script>
+<script src="../../assets/v2.js" defer></script>
+<script src="ux.js" defer></script>
 </body>
 </html>
