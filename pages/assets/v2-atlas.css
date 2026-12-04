@@ -1,0 +1,162 @@
+/* Crash Atlas in the site's design. Loaded after the atlas's inline page.css and v2.css; every rule is scoped to
+   body.atl. The atlas keeps its markup and script: this maps its classes onto the v2 type, palette and components. */
+.atl{color-scheme:light;--bg:#fff;--soft:var(--mut);--stone:var(--band);--stone2:#C9CED7;--bluebg:#E8EEF5;--redbg:#FBEAEB;--amber:#8A5A00;--amberbg:#FBF3E3}
+
+/* undo the atlas's element rules where they reach the site header and footer */
+.atl .hd .brand{font:inherit;gap:10px}
+.atl .hd .mbtn:hover{border-color:var(--ink)}
+.atl footer.ft{color:inherit;font-size:inherit}
+.atl .hd nav>*{min-width:auto}
+.atl .hd .nl{white-space:nowrap}
+@media (min-width:1001px) and (max-width:1060px){.atl .hd nav{column-gap:18px}} /* room for the Atlas link */
+
+/* type */
+.atl h1,.atl h2,.atl h3,.atl .verdict{font-family:var(--serif);font-weight:600}
+.atl h1{font-size:clamp(34px,4.2vw,56px);line-height:1.03;letter-spacing:-.032em}
+.atl .doc h1{font-size:clamp(28px,3.1vw,40px);line-height:1.12;letter-spacing:-.025em;margin-top:6px}
+.atl h2{font-size:22px;line-height:1.2;letter-spacing:-.015em}
+.atl h3{font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.atl code,.atl pre,.atl textarea,.atl .mono{font-family:var(--mono)}
+.atl code{font-size:.86em}
+.atl .hint{font-size:15px;line-height:1.5;color:var(--mut)}
+.atl label{font-weight:600}
+
+/* layout: the site's .wrap gives the gutter */
+.atl .band{padding:0}
+.atl main.band{padding-bottom:clamp(40px,4.6vw,66px)}
+
+/* page header: crumb and language switch, then title, lead and the privacy note */
+.atl .atl-h{padding:clamp(24px,3vw,40px) 0 clamp(14px,1.8vw,22px)}
+.atl .top{gap:10px 24px}
+.atl .atl-crumb{font:500 14px/1.6 var(--mono);color:var(--mut);text-decoration:none;min-height:36px;display:inline-flex;align-items:center;gap:10px}
+.atl .atl-crumb::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--ink)}
+.atl .atl-crumb:hover{color:var(--ink);text-decoration:underline}
+.atl .lang{gap:6px}
+.atl .lang button,.atl .lang a{font:500 13.5px var(--mono);min-height:36px;min-width:48px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink3);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.atl .lang button:hover,.atl .lang a:hover{border-color:var(--ink);color:var(--ink)}
+.atl .lang button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.atl .lead{font-size:19px;line-height:1.55;color:var(--ink2);max-width:44em;margin-top:14px}
+.atl .privacy{margin-top:20px;max-width:52em;gap:12px;padding:13px 16px;border:0;border-radius:12px;background:var(--navy);color:#B5CDE6;font-size:15px;line-height:1.5}
+.atl .privacy b{color:#fff;font-weight:600}
+.atl .privacy .lock{color:var(--cool);width:20px;height:20px;margin-top:1px}
+
+/* paste panel */
+.atl .grid{gap:clamp(20px,2.4vw,32px)}
+.atl .panel{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,1.8vw,22px);gap:12px}
+.atl .panel label{font-size:17px}
+.atl textarea{background:var(--term);color:#C9CED7;caret-color:#fff;border:0;border-radius:10px;padding:14px 16px;font-size:12.5px;line-height:1.7}
+.atl textarea::placeholder{color:#8B919D}
+.atl textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.atl .panel button{font:600 15px var(--serif);min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink)}
+.atl .panel button:hover{background:var(--band);border-color:var(--ink)}
+.atl .panel button.ex{font:500 13px var(--mono);min-height:40px;padding:0 14px;border-color:var(--line);color:var(--ink3)}
+.atl .panel button.ex:hover{border-color:var(--ink);color:var(--ink);background:#fff}
+
+/* result card */
+.atl .card{border:1px solid var(--line);border-radius:16px}
+.atl .card .empty{padding:20px 22px;color:var(--mut)}
+.atl .vhead{padding:18px 22px;gap:4px 16px}
+.atl .verdict{font-size:clamp(22px,2.3vw,28px);line-height:1.1;letter-spacing:-.02em}
+.atl .vsub{font-size:15px;line-height:1.45;color:var(--ink3)}
+.atl .conf{font:500 14px var(--mono);color:var(--mut)}
+.atl .conf b{font:600 clamp(26px,2.6vw,34px)/1.05 var(--serif);letter-spacing:-.03em;color:var(--ink)}
+.atl .vhead .dot{width:30px;height:30px}
+.atl .dot i{width:10px;height:10px}
+.atl .k-known .vhead{background:var(--blue)}
+.atl .k-known .verdict,.atl .k-known .conf b{color:#fff}
+.atl .k-known .vsub,.atl .k-known .conf{color:#DCE8F5}
+.atl .k-known .dot{background:#fff}
+.atl .k-known .dot i{background:var(--blue)}
+.atl .k-related .vhead{background:var(--amberbg)}
+.atl .k-new .vhead{background:var(--redbg)}
+.atl .k-new .dot{background:var(--red)}
+.atl .k-empty .vhead{background:var(--band)}
+.atl .k-empty .dot{background:var(--line)}
+.atl .meter{height:4px;background:var(--line2)}
+.atl .k-known .meter{background:#0A3A66}
+.atl .k-known .meter span{background:var(--cool)}
+.atl .body{padding:20px 22px 22px;gap:16px}
+.atl .fam{font:600 20px/1.3 var(--serif);letter-spacing:-.015em}
+.atl .fam a{text-decoration-thickness:1px}
+.atl .fam .hint{font-size:14px}
+
+/* facts: the site's key/value table */
+.atl .facts{gap:0 18px;border-top:1px solid var(--ink);font-size:16px;line-height:1.45}
+.atl .facts dt,.atl .facts dd{padding:9px 0;border-bottom:1px solid var(--line)}
+.atl .facts dt{font-size:15px;color:var(--mut)}
+.atl .facts dd code{overflow-wrap:anywhere}
+
+/* proof badges: the site's tags */
+.atl .badges{gap:8px}
+.atl .badges li{font:500 12.5px/1.6 var(--mono);padding:1px 8px;border-radius:6px;background:transparent;color:var(--blue);border:1px solid currentColor}
+.atl .badges li.up{background:transparent;color:var(--ink3);border-color:currentColor}
+
+/* commands: the site's console */
+.atl .cmd{border:0;border-radius:12px;background:var(--term);gap:0}
+.atl .cmd pre{color:var(--tink);font-size:13.5px;line-height:1.5;padding:12px 16px}
+.atl .cmd pre::before{content:"$ ";color:#8B919D}
+.atl .cmd button.cp{flex:none;align-self:stretch;margin:0;border:0;border-left:1px solid var(--trule);border-radius:0;background:transparent;color:var(--tink);font:500 14px var(--mono);padding:0 16px;min-width:76px;min-height:44px}
+.atl .cmd button.cp:hover{background:#1B2029}
+
+/* your stack, as strata */
+.atl .strata{gap:5px}
+.atl .st .bar{height:24px;border-radius:5px;background:var(--band);color:var(--ink3);font:12.5px/24px var(--mono);padding:0 10px}
+.atl .st.hit .bar{background:var(--blue);color:#fff}
+.atl .st.near .bar{background:var(--bluebg);color:var(--blue)}
+.atl .st .find{width:14px;height:14px}
+.atl .st.top .find{background:var(--red)}
+.atl .why{font-size:15px;line-height:1.5;color:var(--ink3);padding-left:20px}
+.atl .why li+li{margin-top:4px}
+
+/* other candidates */
+.atl .cands{gap:0;border-top:1px solid var(--ink)}
+.atl .cand{font:13px var(--mono);padding:8px 0;border-bottom:1px solid var(--line)}
+.atl .cand .m{height:6px;border-radius:3px;background:var(--line2)}
+.atl .cand .m span{border-radius:3px;background:#8B919D}
+.atl .cand.on .m span{background:var(--blue)}
+.atl .cand .v{color:var(--ink3)}
+
+/* numbers and how it works: the site's stats and step rules */
+.atl .stats{border-top:0;padding-top:0;margin-top:clamp(36px,4vw,56px);gap:24px 32px}
+.atl .stats>div{border-top:2px solid var(--ink);padding-top:12px}
+.atl .stats b{font:600 clamp(30px,3.2vw,42px)/1.05 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.atl .stats span{display:block;margin-top:8px;font-size:15px;line-height:1.45;color:var(--ink3)}
+.atl .stats+.hint{margin-top:18px!important;max-width:66em}
+.atl .how{gap:clamp(24px,3vw,40px);margin-top:clamp(36px,4vw,56px)}
+.atl .how>div{border-top:3px solid var(--ink);padding-top:14px}
+.atl .how>div:nth-child(2){border-top-color:var(--red)}
+.atl .how>div:nth-child(3){border-top-color:var(--blue)}
+.atl .how h3{font-size:20px;line-height:1.25}
+.atl .how p{margin-top:10px;font-size:16px;line-height:1.5;color:var(--ink3)}
+
+/* the search page's closing line (examples note, list links) */
+.atl .atl-f{border-top:1px solid var(--line);background:var(--band)}
+.atl .atl-f .wrap{padding-block:16px;font-size:15px;line-height:1.5;color:var(--mut)}
+
+/* family pages */
+.atl .doc{max-width:1240px;overflow-wrap:anywhere}
+.atl article.doc>*{max-width:900px}
+.atl .doc section{margin-top:clamp(26px,3vw,36px)}
+.atl .doc section>h2{margin-bottom:12px}
+.atl .doc section>p{color:var(--ink2);max-width:44em}
+.atl .doc section>p+.hint,.atl .doc section>.cmd+.hint{margin-top:10px}
+.atl .doc section>ul{margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.45}
+.atl .chain{background:var(--term);color:#C9CED7;border-radius:10px;padding:13px 15px;font:12.5px/1.7 var(--mono);margin-top:8px}
+.atl .doc .cmd{margin-top:8px}
+
+/* family lists: the site's register */
+.atl div.doc>p:first-child{margin-bottom:18px}
+.atl div.doc>ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.atl div.doc>ul>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 22px;align-items:baseline;margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.45}
+.atl div.doc>ul>li>.hint{font:500 12.5px/1.6 var(--mono);color:var(--ink3);border:1px solid currentColor;border-radius:6px;padding:0 7px;white-space:nowrap}
+
+@media (max-width:860px){.atl textarea{min-height:240px}}
+@media (max-width:700px){.atl .lead{font-size:17px}.atl .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+@media (max-width:480px){
+  .atl .vhead,.atl .body{padding-inline:16px}
+  .atl .facts dt{padding-bottom:0;border-bottom:0}
+  .atl .facts dd{padding-top:2px}
+  .atl .cmd pre{padding:11px 12px;font-size:13px}
+  .atl .cmd button.cp{min-width:64px;padding:0 10px}
+}
+@media (max-width:420px){.atl .stats b{font-size:28px}}

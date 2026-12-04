@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr" data-mode="site"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GoBench/GoKer cockroach #6181: Resource Deadlock (RWR deadlock) | Exhumo Crash Atlas</title>
 <meta name="description" content="Des tâches tournaient encore après la fin du test : elles sont bloquées et ne se terminent jamais (fuite de goroutines).">
@@ -109,9 +109,30 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}textarea{min-height:220px}.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.vhead{grid-template-columns:auto minmax(0,1fr)}.conf{grid-row:auto;grid-column:1/-1;text-align:left}.conf b{display:inline;margin-right:6px}.facts{grid-template-columns:minmax(0,1fr)}.facts dt{padding-top:6px}.cand{grid-template-columns:minmax(0,1fr) 60px 40px}}
 @media(prefers-reduced-motion:no-preference){.meter span{transition:width .35s ease}}
-.doc{max-width:860px}.doc section{margin-top:26px}.doc h2{margin-bottom:10px}.chain{font-size:13.5px;padding:10px 12px;background:var(--stone);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><nav aria-label="Site" style="font:14px/1.4 system-ui,sans-serif;padding:10px 16px;border-bottom:1px solid #dde1e6;display:flex;gap:18px;flex-wrap:wrap;background:#fff"><a href="../../../" style="color:#10131a;font-weight:700;text-decoration:none">exhumo</a><a href="../../../findings/" style="color:#10131a">Findings</a><a href="../../../atlas/" style="color:#10131a" aria-current="page">Atlas</a><a href="../../../changelog/" style="color:#10131a">Changelog</a><a href="../../../demo/grpc-go-6854/" style="color:#10131a">Replay demo</a><a href="https://github.com/Exhumo/exhumo" style="color:#10131a">GitHub</a></nav>
-<header class="band"><div class="wrap"><div class="top"><a class="brand" href="../../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><rect x="2" y="2" width="28" height="4" rx="1.4"/><rect x="2" y="10" width="8" height="4" rx="1.4"/><rect x="22" y="10" width="8" height="4" rx="1.4"/><rect x="2" y="18" width="6" height="4" rx="1.4"/><rect x="24" y="18" width="6" height="4" rx="1.4"/></g><rect x="2" y="26" width="28" height="4" rx="1.4" fill="var(--blue)"/><circle cx="16" cy="16" r="5" fill="var(--red)"/></svg><span>exhumo</span></a><div class="lang"><a href="../../families/gobench-blocking-cockroach-6181.html" hreflang="en">EN</a></div></div></div></header>
-<main class="band" style="padding-top:8px"><article class="wrap doc">
+.doc{max-width:860px}.doc section{margin-top:26px}.doc h2{margin-bottom:10px}.chain{font-size:13.5px;padding:10px 12px;background:var(--stone);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}</style><link rel="preload" href="../../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/geistmono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/v2.css">
+<link rel="stylesheet" href="../../../assets/v2-atlas.css">
+</head><body class="atl">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd">
+<nav class="wrap" aria-label="Main">
+<a class="brand" href="../../../" aria-label="Exhumo, home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="#10131A"><rect x="2" y="2" width="28" height="4" rx="1.4"/><rect x="2" y="10" width="8" height="4" rx="1.4"/><rect x="22" y="10" width="8" height="4" rx="1.4"/><rect x="2" y="18" width="6" height="4" rx="1.4"/><rect x="24" y="18" width="6" height="4" rx="1.4"/></g><rect x="2" y="26" width="28" height="4" rx="1.4" fill="#0B4F8A"/><circle cx="16" cy="16" r="5" fill="#C1121F"/></svg><span>exhumo</span></a>
+<a class="nl" href="../../../#proof">Proof</a>
+<a class="nl" href="../../../#how">How it works</a>
+<a class="nl" href="../../../findings/">Findings</a>
+<a class="nl" href="../../../atlas/" aria-current="page">Atlas</a>
+<a class="nl" href="../../../changelog/">Changelog</a>
+<a class="nl" href="../../../#security">Security</a>
+<a class="nl" href="https://github.com/Exhumo/exhumo">GitHub</a>
+<a class="btn sm hcta" href="../../../demo/grpc-go-6854/">Replay it in your browser</a>
+<button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4H16M2 9H16M2 14H16" stroke="#10131A" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Menu</button>
+<div id="mpanel" class="mpanel" hidden><a href="../../../#proof">Proof</a><a href="../../../#how">How it works</a><a href="../../../findings/">Findings</a><a href="../../../atlas/" aria-current="page">Atlas</a><a href="../../../changelog/">Changelog</a><a href="../../../#security">Security</a><a href="https://github.com/Exhumo/exhumo">GitHub</a><a class="btn" href="../../../demo/grpc-go-6854/">Replay it in your browser</a></div>
+</nav>
+</header>
+
+<div class="band atl-h"><div class="wrap"><div class="top"><a class="atl-crumb" href="../../index.html">Crash Atlas</a><div class="lang"><a href="../../families/gobench-blocking-cockroach-6181.html" hreflang="en">EN</a></div></div></div></div>
+<main id="main" class="band" style="padding-top:8px"><article class="wrap doc">
 <p class="hint"><a href="index.html">Toutes les familles publiques</a></p>
 <h1>GoBench/GoKer cockroach #6181: Resource Deadlock (RWR deadlock)</h1>
 <ul class="badges" style="margin-top:14px"><li class="">Reproduit par Exhumo: seed 74 → bc3c113ae680</li><li class="">rejeu déterministe (même graine, même empreinte)</li></ul>
@@ -125,5 +146,20 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <section><p><a href="../../index.html">Collez votre propre trace →</a></p></section>
 </article></main>
-<footer class="band"><div class="wrap">Exhumo Crash Atlas</div></footer>
-</body></html>
+<footer class="ft">
+<div class="wrap">
+<b>exhumo</b>
+<span class="lic">Open source, Apache-2.0, free. The engine embeds Linux and BusyBox (GPL-2.0), unmodified; its <a href="https://github.com/Exhumo/exhumo/releases/tag/v0.5.0-rc.6">corresponding source</a> ships with the v0.5.0-rc.6 release.</span>
+<nav aria-label="Footer">
+<a href="../../../demo/grpc-go-6854/">Replay demo</a>
+<a href="../../../findings/">Findings</a><a href="../../../atlas/">Atlas</a>
+<a href="../../../changelog/">Changelog</a>
+<a href="https://github.com/Exhumo/exhumo/tree/main/docs">Docs</a>
+<a href="https://www.npmjs.com/package/exhumo">npm</a>
+<a href="https://github.com/Exhumo/exhumo">GitHub</a>
+</nav>
+</div>
+</footer>
+<script src="../../../assets/v2.js" defer></script>
+</body>
+</html>

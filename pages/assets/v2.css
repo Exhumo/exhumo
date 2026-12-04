@@ -335,3 +335,6 @@ code{font-size:.86em}
   .kv dd{padding-top:0}
   .ctas .btn{flex:1 1 auto}
 }
+
+.hd .nl{white-space:nowrap}
+@media (min-width:1001px) and (max-width:1060px){.hd nav{column-gap:18px}}
