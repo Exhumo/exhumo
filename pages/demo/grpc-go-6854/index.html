@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://exhumo.github.io/exhumo/demo/grpc-go-6854/preview.png">
 <meta name="twitter:image" content="https://exhumo.github.io/exhumo/demo/grpc-go-6854/preview.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%2310131A'%3E%3Crect x='2' y='2' width='28' height='4' rx='1.4'/%3E%3Crect x='2' y='10' width='8' height='4' rx='1.4'/%3E%3Crect x='22' y='10' width='8' height='4' rx='1.4'/%3E%3Crect x='2' y='18' width='6' height='4' rx='1.4'/%3E%3Crect x='24' y='18' width='6' height='4' rx='1.4'/%3E%3C/g%3E%3Crect x='2' y='26' width='28' height='4' rx='1.4' fill='%230B4F8A'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23C1121F'/%3E%3C/svg%3E">
-<!--fonts-->
+<style>@font-face{font-family:Literata;font-weight:200 900;font-display:swap;src:url(../../assets/fonts/literata.woff2) format("woff2")}@font-face{font-family:"Geist Mono";font-weight:400 600;font-display:swap;src:url(../../assets/fonts/geistmono.woff2) format("woff2")}</style>
 <style>
 /* VOICE  a field report from a dig: calm words, exact evidence, nothing louder than the crash itself
    IDEA   the stratigraphy section of the Exhumo mark: time runs left to right as one bedrock line, the crash is the carmine find
@@ -29,23 +29,23 @@ html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,"Times New Roman",serif;overflow-x:clip}
 a{color:var(--blu)}
 code,.mono,pre{font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(16px,2vw,28px);padding-inline:clamp(16px,4vw,40px)}
 .wrap{max-width:1240px;margin:0 auto}
 .top{border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px max(4vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:6px clamp(16px,4vw,40px)}.top a.nv{color:var(--ink2);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}.top a.nv:hover{color:var(--ink);text-decoration:underline}
 .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:700;font-size:21px;letter-spacing:-.03em;margin-right:auto;min-height:44px}
 .brand .g{fill:var(--ink)}.brand .b{fill:var(--blu)}.brand .r{fill:var(--red)}
 .tag{font-size:14px;color:var(--mut)}
-h1{font-size:clamp(28px,3.6vw,46px);line-height:1.06;letter-spacing:-.025em;font-weight:600;margin:0;text-wrap:balance;overflow-wrap:anywhere}
-.lead{font-size:18px;color:var(--ink2);margin:12px 0 0;max-width:46em}
-.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px;color:var(--mut)}
+h1{font-size:clamp(24px,2.5vw,34px);line-height:1.12;letter-spacing:-.025em;font-weight:600;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.lead{font-size:16px;color:var(--ink2);margin:6px 0 0;max-width:60em}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px;font-size:14px;color:var(--mut)}
 .grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:start}
 .panel{background:var(--term);color:var(--tink);border-radius:14px;padding:clamp(12px,1.6vw,20px)}
 .ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;font-size:14px;color:#A9B0BD;margin-bottom:10px}
 .ph b{color:var(--tink);font-weight:600}
-.term{font:13px/1.55 "Geist Mono",ui-monospace,Menlo,monospace;height:clamp(240px,42vh,420px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#C9CED7;border-top:1px solid var(--trule);padding-top:10px}
+.term{font:13px/1.55 "Geist Mono",ui-monospace,Menlo,monospace;height:clamp(220px,calc(100vh - 468px),600px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#C9CED7;border-top:1px solid var(--trule);padding-top:10px}
 .term .k{color:var(--tmut)}.term .pan{background:#C1121F;color:#fff;font-weight:600}.term .hit{color:var(--thot)}.term .ok{color:var(--tblu)}.term .idle{color:#A9B0BD;font-family:Literata,Georgia,serif;font-size:15px}
-.tl{margin-top:14px}
+.tl{margin-top:8px}
 .track{position:relative;height:56px;margin:0 12px}
 .axis{margin-inline:12px}
 .mm{display:flex;flex-wrap:wrap;align-items:center;column-gap:2px;font-size:14px;color:var(--mut)}
@@ -61,24 +61,24 @@ h1{font-size:clamp(28px,3.6vw,46px);line-height:1.06;letter-spacing:-.025em;font
 .track:focus-within .head{box-shadow:0 0 0 3px var(--tblu)}
 .axis{display:flex;justify-content:space-between;font:13px "Geist Mono",ui-monospace,monospace;color:var(--tmut);margin-top:2px;font-variant-numeric:tabular-nums}
 .now{font:600 15px "Geist Mono",ui-monospace,monospace;color:var(--tink);font-variant-numeric:tabular-nums}
-.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 button{font:600 15px Literata,Georgia,serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #5A6170;background:transparent;color:var(--tink);cursor:pointer}
 button:hover:not(:disabled){background:#1C212B}
 button:disabled{opacity:.45;cursor:default}
 button.main{background:#fff;color:#10131A;border-color:#fff}
 button.main:hover:not(:disabled){background:#E8EAEE}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--tblu);outline-offset:2px}
-.side{display:flex;flex-direction:column;gap:16px}
-.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
-.card h2{font-size:20px;line-height:1.2;margin:0 0 8px;font-weight:600;letter-spacing:-.01em}
-.card p{margin:0 0 8px;color:var(--ink2)}
+.side{display:flex;flex-direction:column;gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.card h2{font-size:18px;line-height:1.25;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+.card p{margin:0 0 6px;color:var(--ink2);font-size:15px;line-height:1.5}
 .v{border-width:1.5px}
 .v.ok{background:var(--blut);border-color:var(--blu)}.v.ok h2{color:var(--blu)}
 .v.bad{background:var(--redt);border-color:var(--red)}.v.bad h2{color:var(--red)}
 .fp{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;font-size:14px;margin-top:10px}
 .fp dt{color:var(--mut)}.fp dd{margin:0;font:14px "Geist Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 .steps{list-style:none;margin:10px 0 0;padding:0;font-size:15px}
-.steps li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;padding:3px 0;color:var(--mut)}
+.steps li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;padding:1px 0;color:var(--mut)}
 .steps li::before{content:"";width:12px;height:12px;margin-top:6px;border-radius:50%;border:2px solid var(--line)}
 .steps li.now{color:var(--ink)}.steps li.now::before{border-color:var(--ink);border-right-color:transparent;animation:spin 1s linear infinite}
 .steps li.done{color:var(--ink)}.steps li.done::before{background:var(--blu);border-color:var(--blu)}
@@ -108,13 +108,13 @@ table{border-collapse:collapse;width:100%;font-size:14px}td{padding:6px 0;border
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){.steps li.now::before{animation:none}.bar i{transition:none}}
 @media (max-width:900px){.grid,.why{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){body{font-size:16px}.lead{font-size:16px}.term{height:300px;font-size:12.5px}.ctl button{flex:1 1 auto}.track .clab{display:none}}
+@media (max-width:600px){.tag{display:none}body{font-size:16px}.lead{font-size:15px}.term{height:300px;font-size:12.5px}.ctl button{flex:1 1 auto}.track .clab{display:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#" aria-label="Exhumo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><g class="g"><rect x="2" y="2" width="28" height="4" rx="1.4"/><rect x="2" y="10" width="8" height="4" rx="1.4"/><rect x="22" y="10" width="8" height="4" rx="1.4"/><rect x="2" y="18" width="6" height="4" rx="1.4"/><rect x="24" y="18" width="6" height="4" rx="1.4"/></g><rect class="b" x="2" y="26" width="28" height="4" rx="1.4"/><circle class="r" cx="16" cy="16" r="5"/></svg>exhumo</a>
-  <span class="tag" id="tag">Clickable bug report</span>
+  <a class="brand" href="../../" aria-label="Exhumo, home"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><g class="g"><rect x="2" y="2" width="28" height="4" rx="1.4"/><rect x="2" y="10" width="8" height="4" rx="1.4"/><rect x="22" y="10" width="8" height="4" rx="1.4"/><rect x="2" y="18" width="6" height="4" rx="1.4"/><rect x="24" y="18" width="6" height="4" rx="1.4"/></g><rect class="b" x="2" y="26" width="28" height="4" rx="1.4"/><circle class="r" cx="16" cy="16" r="5"/></svg>exhumo</a>
+  <span class="tag" id="tag">Clickable bug report</span><a class="nv" href="../../findings/">Findings</a><a class="nv" href="https://github.com/Exhumo/exhumo">GitHub</a>
 </div></header>
 
 <main>
