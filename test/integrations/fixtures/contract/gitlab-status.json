@@ -1,0 +1,19 @@
+{
+ "recorded": "from the vendor's public documentation examples, 2026-12; no request was sent to the vendor",
+ "contract": "GitLab POST /projects/:id/statuses/:sha {state pending|running|success|failed|canceled|skipped, name, description<=255?, target_url}",
+ "docs": "https://docs.gitlab.com/api/commits/#set-the-pipeline-status-of-a-commit",
+ "url": "^https://[^/]+/api/v4/projects/[^/]+/statuses/[0-9a-f]{7,40}$",
+ "required": [
+  "state",
+  "name"
+ ],
+ "response": {
+  "status": 201,
+  "contentType": "application/json",
+  "body": {
+   "id": 93,
+   "status": "failed",
+   "name": "exhumo"
+  }
+ }
+}

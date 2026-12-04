@@ -1,0 +1,12 @@
+{
+ "schema": "exhumo.build/1",
+ "exhumo": "0.2.1",
+ "ok": true,
+ "command": "build",
+ "exitCode": 0,
+ "kind": "go",
+ "pkg": "./registry",
+ "binary": "/work/flaky-demo/.exhumo/fixed/registry.test",
+ "initrd": "/work/flaky-demo/.exhumo/fixed/registry.test.cpio.gz",
+ "next": "exhumo hunt .exhumo/fixed/registry.test.cpio.gz --seeds 1..20 -- -test.run '^TestName$' -test.timeout 120s"
+}

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions
+    url: https://github.com/Exhumo/exhumo/issues/new?template=capture-report.yml
+    about: Open a capture report or a bug; there is no other channel.

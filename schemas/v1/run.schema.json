@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/run.schema.json",
+  "title": "run.json",
+  "description": "<hunt dir>/run.json: everything a replay needs (image, args, schedule parameters, engine).",
+  "type": "object",
+  "properties": {
+    "tool": {
+      "const": "exhumo"
+    },
+    "version": {
+      "const": 1
+    },
+    "created": {
+      "type": "string"
+    },
+    "initrd": {
+      "type": "string"
+    },
+    "initrdSha": {
+      "$ref": "common.schema.json#/$defs/hash12"
+    },
+    "goVersion": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "args": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "clock": {
+      "type": "string"
+    },
+    "params": {
+      "$ref": "common.schema.json#/$defs/params"
+    },
+    "oracle": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "match": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "seeds": {
+      "type": "string"
+    },
+    "label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "target": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "pkg": {
+              "type": "string"
+            },
+            "arg": {
+              "type": "string"
+            },
+            "tags": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "dir": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "test": {
+              "type": "boolean"
+            },
+            "go": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "pkg"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "engine": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "tool",
+    "initrd",
+    "args",
+    "params"
+  ],
+  "additionalProperties": true
+}

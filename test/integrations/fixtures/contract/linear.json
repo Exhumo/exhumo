@@ -1,0 +1,26 @@
+{
+ "recorded": "from the vendor's public documentation examples, 2026-12; no request was sent to the vendor",
+ "contract": "Linear GraphQL: POST https://api.linear.app/graphql {query, variables.input.teamId, title}; Authorization: <API key> (no Bearer for personal keys)",
+ "docs": "https://developers.linear.app/docs/graphql/working-with-the-graphql-api",
+ "url": "^https://api\\.linear\\.app/graphql$",
+ "required": [
+  "query",
+  "variables"
+ ],
+ "response": {
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+   "data": {
+    "issueCreate": {
+     "success": true,
+     "issue": {
+      "id": "9b2e6a3e-1111-4c4c-9c9c-000000000001",
+      "identifier": "ENG-123",
+      "url": "https://linear.app/acme/issue/ENG-123"
+     }
+    }
+   }
+  }
+ }
+}

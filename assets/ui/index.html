@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="/assets/exhumo-favicon.svg">
+<title>exhumo</title>
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/timeline.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><nav aria-label="Main">
+  <a class="brand" href="#/"><img src="/assets/exhumo-icon.svg" width="26" height="26" alt=""><span>exhumo</span></a>
+  <span class="proj" id="proj"></span>
+  <a class="navl" href="/" aria-current="page">Runs</a><a class="navl" href="/dashboard/">Dashboard</a>
+  <span class="ro">Read-only view of this machine's <code>.exhumo/</code></span>
+</nav></header>
+<main id="main" tabindex="-1"><div class="wrap" id="view"><p class="load">Reading .exhumo/…</p></div></main>
+<div class="peek" id="peek" hidden><div class="peek-in"><div class="peek-h"><b id="peek-t"></b><button type="button" class="plain" id="peek-x">Close</button></div><pre id="peek-c"></pre></div></div>
+<script src="/assets/timeline.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

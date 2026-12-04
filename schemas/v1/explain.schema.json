@@ -1,0 +1,451 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/explain.schema.json",
+  "title": "exhumo explain --json",
+  "description": "Why a seed fails. ok=false (exitCode 2): the seed does not fail. needsPreemption=false: it fails without any clock jump (not a race).",
+  "allOf": [
+    {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "schema": {
+              "const": "exhumo.explain/1"
+            },
+            "command": {
+              "const": "explain"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            },
+            "seed": {
+              "type": "integer"
+            },
+            "sig": {
+              "type": "string"
+            },
+            "hash": {
+              "$ref": "common.schema.json#/$defs/hash12"
+            },
+            "budgetHit": {
+              "type": "boolean"
+            },
+            "jumpsBefore": {
+              "type": "integer"
+            },
+            "prefix": {
+              "type": "integer"
+            },
+            "fixed": {
+              "type": "integer"
+            },
+            "fixedUntil": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "jumpsAfter": {
+              "type": "integer"
+            },
+            "min": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "essential": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "read": {
+                    "type": "integer"
+                  },
+                  "why": {
+                    "type": "string"
+                  },
+                  "tid": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "comm": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "outLines": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "frames": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "a": {
+                          "type": "string"
+                        },
+                        "fn": {
+                          "type": "string"
+                        },
+                        "fl": {
+                          "type": "string"
+                        },
+                        "s": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "fn"
+                      ],
+                      "additionalProperties": true
+                    }
+                  },
+                  "passStatus": {
+                    "type": "string"
+                  },
+                  "passHash": {
+                    "type": "string"
+                  },
+                  "passSig": {
+                    "type": "string"
+                  },
+                  "afterLine": {
+                    "type": "string"
+                  },
+                  "divergeAt": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "race": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "victim": {
+                            "type": "object",
+                            "properties": {
+                              "who": {
+                                "type": "string"
+                              },
+                              "where": {
+                                "type": "string"
+                              },
+                              "how": {
+                                "type": "string"
+                              },
+                              "read": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "who",
+                              "where",
+                              "how"
+                            ],
+                            "additionalProperties": true
+                          },
+                          "interlopers": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "where": {
+                                  "type": "string"
+                                },
+                                "who": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "where",
+                                "who"
+                              ],
+                              "additionalProperties": true
+                            }
+                          },
+                          "resumes": {
+                            "anyOf": [
+                              {
+                                "$ref": "common.schema.json#/$defs/step"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "victim",
+                          "interlopers"
+                        ],
+                        "additionalProperties": true
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "failSide": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/step"
+                    }
+                  },
+                  "passSide": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/step"
+                    }
+                  },
+                  "outDiff": {
+                    "type": "object",
+                    "properties": {
+                      "common": {
+                        "type": "integer"
+                      },
+                      "fail": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "pass": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "common",
+                      "fail",
+                      "pass"
+                    ],
+                    "additionalProperties": true
+                  },
+                  "endFail": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/step"
+                    }
+                  },
+                  "endPass": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/step"
+                    }
+                  },
+                  "crashFail": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "crashPass": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "read",
+                  "passStatus",
+                  "race"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "runs": {
+              "type": "integer"
+            },
+            "secs": {
+              "type": "number"
+            },
+            "needsPreemption": {
+              "type": "boolean"
+            },
+            "text": {
+              "type": "string"
+            },
+            "reportFile": {
+              "type": "string"
+            },
+            "textFile": {
+              "type": "string"
+            },
+            "rootCause": {
+              "$ref": "common.schema.json#/$defs/rootCause"
+            },
+            "dataRace": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "accesses": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string"
+                        },
+                        "goroutine": {
+                          "type": [
+                            "string",
+                            "integer"
+                          ]
+                        },
+                        "frames": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "fn": {
+                                "type": "string"
+                              },
+                              "fl": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "fn"
+                            ],
+                            "additionalProperties": true
+                          }
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "frames"
+                      ],
+                      "additionalProperties": true
+                    }
+                  }
+                },
+                "required": [
+                  "accesses"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "dataRaceLines": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "run": {
+              "type": "object",
+              "properties": {
+                "initrd": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "params": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "initrd"
+              ],
+              "additionalProperties": true
+            },
+            "reason": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "seed",
+            "sig",
+            "runs",
+            "hash"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "const": false
+            },
+            "reason": {
+              "type": "string"
+            },
+            "seed": {
+              "type": "integer"
+            },
+            "hash": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "seed"
+          ],
+          "additionalProperties": true
+        }
+      ]
+    }
+  ]
+}

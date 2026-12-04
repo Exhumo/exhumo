@@ -1,0 +1,8 @@
+{
+ "heldout": {"n": 1277, "positives": 13, "nearMiss": 55, "precision": 0.929, "recall": 1, "wrongFamily": 0, "msPerQuery": 10,
+  "adjudicated": {"precision": 1, "recall": 0.933, "positives": 15},
+  "wilson95": {"precision": [0.685, 0.987], "recall": [0.772, 1.0]},
+  "baselineLookup": {"precision": 0.588, "recall": 0.769}},
+ "note": "Strict labels: an issue counts as a family only if it is that family's own issue. The one extra known verdict (fasthttp #1504) is, on review, the same double perIPConn.Close bug as fasthttp #1987.",
+ "source": "traces pasted in public GitHub issues (blind-benchmark and CI-flake search pools, saved 2026-12-02), not derived from the atlas signatures; held-out evaluation set (not shipped)"
+}

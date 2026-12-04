@@ -1,0 +1,24 @@
+{"Time":"2026-12-01T09:14:02.037+00:00","Action":"run","Package":"git.example.com/acme/notifier/ws","Test":"TestHubBroadcast"}
+{"Time":"2026-12-01T09:14:02.074+00:00","Action":"output","Package":"git.example.com/acme/notifier/ws","Test":"TestHubBroadcast","Output":"=== RUN   TestHubBroadcast\n"}
+{"Time":"2026-12-01T09:14:02.111+00:00","Action":"output","Package":"git.example.com/acme/notifier/ws","Test":"TestHubBroadcast","Output":"--- PASS: TestHubBroadcast (0.19s)\n"}
+{"Time":"2026-12-01T09:14:02.148+00:00","Action":"pass","Package":"git.example.com/acme/notifier/ws","Test":"TestHubBroadcast","Elapsed":0.19}
+{"Time":"2026-12-01T09:14:02.185+00:00","Action":"run","Package":"git.example.com/acme/notifier/ws","Test":"TestHubClose"}
+{"Time":"2026-12-01T09:14:02.222+00:00","Action":"output","Package":"git.example.com/acme/notifier/ws","Test":"TestHubClose","Output":"--- PASS: TestHubClose (0.00s)\n"}
+{"Time":"2026-12-01T09:14:02.259+00:00","Action":"pass","Package":"git.example.com/acme/notifier/ws","Test":"TestHubClose","Elapsed":0}
+{"Time":"2026-12-01T09:14:02.296+00:00","Action":"run","Package":"git.example.com/acme/notifier/ws","Test":"TestHubBroadcast"}
+{"Time":"2026-12-01T09:14:02.333+00:00","Action":"output","Package":"git.example.com/acme/notifier/ws","Test":"TestHubBroadcast","Output":"=== RUN   TestHubBroadcast\n"}
+{"Time":"2026-12-01T09:14:02.370+00:00","Action":"output","Package":"git.example.com/acme/notifier/ws","Test":"TestHubBroadcast","Output":"    hub_test.go:77: got 9 messages, want 10\n"}
+{"Time":"2026-12-01T09:14:02.407+00:00","Action":"output","Package":"git.example.com/acme/notifier/ws","Test":"TestHubBroadcast","Output":"--- FAIL: TestHubBroadcast (0.21s)\n"}
+{"Time":"2026-12-01T09:14:02.444+00:00","Action":"fail","Package":"git.example.com/acme/notifier/ws","Test":"TestHubBroadcast","Elapsed":0.21}
+{"Time":"2026-12-01T09:14:02.481+00:00","Action":"run","Package":"git.example.com/acme/notifier/ws","Test":"TestHubClose"}
+{"Time":"2026-12-01T09:14:02.518+00:00","Action":"output","Package":"git.example.com/acme/notifier/ws","Test":"TestHubClose","Output":"--- PASS: TestHubClose (0.00s)\n"}
+{"Time":"2026-12-01T09:14:02.555+00:00","Action":"pass","Package":"git.example.com/acme/notifier/ws","Test":"TestHubClose","Elapsed":0}
+{"Time":"2026-12-01T09:14:02.592+00:00","Action":"run","Package":"git.example.com/acme/notifier/ws","Test":"TestHubBroadcast"}
+{"Time":"2026-12-01T09:14:02.629+00:00","Action":"output","Package":"git.example.com/acme/notifier/ws","Test":"TestHubBroadcast","Output":"=== RUN   TestHubBroadcast\n"}
+{"Time":"2026-12-01T09:14:02.666+00:00","Action":"output","Package":"git.example.com/acme/notifier/ws","Test":"TestHubBroadcast","Output":"--- PASS: TestHubBroadcast (0.19s)\n"}
+{"Time":"2026-12-01T09:14:02.703+00:00","Action":"pass","Package":"git.example.com/acme/notifier/ws","Test":"TestHubBroadcast","Elapsed":0.19}
+{"Time":"2026-12-01T09:14:02.740+00:00","Action":"run","Package":"git.example.com/acme/notifier/ws","Test":"TestHubClose"}
+{"Time":"2026-12-01T09:14:02.777+00:00","Action":"output","Package":"git.example.com/acme/notifier/ws","Test":"TestHubClose","Output":"--- PASS: TestHubClose (0.00s)\n"}
+{"Time":"2026-12-01T09:14:02.814+00:00","Action":"pass","Package":"git.example.com/acme/notifier/ws","Test":"TestHubClose","Elapsed":0}
+{"Time":"2026-12-01T09:14:02.851+00:00","Action":"output","Package":"git.example.com/acme/notifier/ws","Output":"FAIL\n"}
+{"Time":"2026-12-01T09:14:02.888+00:00","Action":"fail","Package":"git.example.com/acme/notifier/ws","Elapsed":0.83}

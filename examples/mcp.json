@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "exhumo": {
+      "command": "exhumo",
+      "args": ["mcp"],
+      "env": { "EXHUMO_HOME": ".exhumo" }
+    }
+  }
+}

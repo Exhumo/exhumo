@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/capsule.schema.json",
+  "title": "capsule header (exhumo.capsule/2)",
+  "description": "The header of an Exhumo capsule (docs/capsule.md): one run of one image (its layers, a runtime layer included), the seed, the program args, the whole schedule of any clock (exhumo-clock-1, explore, faithful, exhumo-park-1, --pp, --smp with the rewritten SMP kernel's hash, fork mode), the expected result, the timeline, the explanation, other seeds of the same image and schedule, optional park points, and where the run replays. In a .capsule file it follows EXHCAP02 and a u32 length; in a split capsule it is capsule/capsule.json. id is the run id: sha256 of the canonical JSON of image, seed, args, schedule, engine build and expected hash.",
+  "type": "object",
+  "required": ["format", "created", "run", "expected", "engine", "image", "blobs", "id"],
+  "properties": {
+    "format": { "const": "exhumo.capsule/2" },
+    "id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "created": { "type": "string" },
+    "exhumo": { "type": ["string", "null"] },
+    "lang": { "type": "string" },
+    "title": { "type": ["string", "null"] },
+    "url": { "type": ["string", "null"] },
+    "source": { "type": "object", "required": ["kind"], "properties": { "kind": { "type": "string" } } },
+    "share": { "type": "object", "properties": { "tier": { "enum": ["free", "team"] }, "visibility": { "enum": ["public", "private"] }, "expires": { "type": "string" } } },
+    "run": {
+      "type": "object", "required": ["seed", "args", "params"],
+      "properties": {
+        "seed": { "type": "integer", "minimum": 0 },
+        "args": { "type": "array", "items": { "type": "string" } },
+        "params": {
+          "type": "object", "required": ["mode", "clock", "mem"],
+          "properties": {
+            "mode": { "enum": ["boot", "fork"] }, "at": { "type": ["string", "null"] },
+            "clock": { "enum": ["exhumo-clock-1", "explore", "faithful", "exhumo-park-1", "exhumo-smp-1"] },
+            "chaos": { "type": "number" }, "jump": { "type": "number" }, "step": { "type": "number" }, "jitter": { "type": "number" }, "mem": { "type": "number" }, "kenv": { "type": "string" },
+            "pp": { "type": "object", "required": ["p", "qmax", "jump"] },
+            "smp": { "type": "object", "required": ["cpus", "qmin", "qmax", "nsi", "nsk", "eps"] },
+            "sick": { "type": "object", "required": ["profile"], "properties": { "profile": { "enum": ["gentle"] }, "version": { "const": "sick-1" } } },
+            "park": { "type": "object", "required": ["every", "unit"] }, "zeroFree": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "seeds": { "type": "array", "items": { "type": "object", "required": ["seed", "status", "hash"], "properties": { "seed": { "type": "integer" }, "status": { "enum": ["ok", "FAIL", "TOUT"] }, "hash": { "type": "string", "pattern": "^[0-9a-f]{12}$" } } } },
+    "expected": { "type": "object", "required": ["hash", "status"], "properties": { "hash": { "type": "string", "pattern": "^[0-9a-f]{12}$" }, "status": { "enum": ["ok", "FAIL", "TOUT"] }, "sig": { "type": ["string", "null"] }, "failure": { "type": ["string", "null"] }, "reads": { "type": ["integer", "null"] }, "vms": { "type": ["number", "null"] } } },
+    "engine": { "type": "object", "required": ["version", "wasmSha256"], "properties": { "version": { "type": "string" }, "wasmSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "smpKernel": { "type": "string", "pattern": "^[0-9a-f]{12}$" }, "clock": { "type": "string" } } },
+    "image": {
+      "type": "object", "required": ["sha256", "size", "layers"],
+      "properties": {
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "size": { "type": "integer" }, "embedded": { "type": "boolean" },
+        "layers": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["role", "size", "sha256", "embedded", "chunks"], "properties": { "role": { "enum": ["image", "runtime", "app"] }, "size": { "type": "integer" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "embedded": { "type": "boolean" }, "chunks": { "type": "array", "items": { "type": "string" } }, "ref": { "type": ["object", "null"] } } } },
+        "runtime": { "type": ["object", "null"], "properties": { "lang": { "enum": ["python", "node"] } } }
+      }
+    },
+    "blobs": { "type": "object", "additionalProperties": { "type": "object", "required": ["size", "sha256"], "properties": { "size": { "type": "integer" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "offset": { "type": "integer" }, "file": { "type": "string" }, "enc": { "const": "b64" } } } },
+    "trace": { "type": ["object", "null"], "properties": { "chunks": { "type": "array" }, "vAt": { "type": "array" }, "coarse": { "type": "boolean" } } },
+    "crash": { "type": ["object", "null"] },
+    "explain": { "type": ["object", "null"] },
+    "snapshots": { "type": ["object", "null"], "properties": { "clock": { "const": "exhumo-park-1" }, "every": { "type": "integer" }, "points": { "type": "array", "items": { "type": "object", "required": ["k", "n", "blob", "meta"] } } } },
+    "browser": { "type": ["object", "null"], "properties": { "replay": { "type": "boolean" }, "why": { "type": "string" } } },
+    "replay": { "type": ["string", "null"] }
+  }
+}

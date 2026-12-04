@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/gallery.schema.json",
+  "title": "exhumo gallery --json",
+  "description": "gallery list | replay <case> | verify. For `gallery replay`, `command` is the replay command line (it replaces the envelope's command name).",
+  "allOf": [
+    {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/envelope"
+        }
+      ],
+      "properties": {
+        "schema": {
+          "const": "exhumo.gallery/1"
+        }
+      }
+    },
+    {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "cases": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "case": {
+                    "type": "string"
+                  },
+                  "issue": {
+                    "type": "string"
+                  },
+                  "crash": {
+                    "type": "string"
+                  },
+                  "seed": {
+                    "type": "integer"
+                  },
+                  "hash": {
+                    "$ref": "common.schema.json#/$defs/hash12"
+                  },
+                  "buggyImage": {
+                    "type": "string"
+                  },
+                  "fixedImage": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "case",
+                  "seed",
+                  "hash"
+                ],
+                "additionalProperties": true
+              }
+            }
+          },
+          "required": [
+            "cases"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "seed": {
+              "type": "integer"
+            },
+            "status": {
+              "$ref": "common.schema.json#/$defs/status"
+            },
+            "match": {
+              "type": "boolean"
+            },
+            "hash": {
+              "$ref": "common.schema.json#/$defs/hash12"
+            },
+            "expected": {
+              "anyOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/hash12"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "hashMatches": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reps": {
+              "type": "integer"
+            },
+            "repsIdentical": {
+              "type": "boolean"
+            },
+            "tests": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sig": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "exit": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "output": {
+              "type": "string"
+            },
+            "outputFile": {
+              "type": "string"
+            },
+            "clock": {
+              "type": "string"
+            },
+            "params": {
+              "$ref": "common.schema.json#/$defs/params"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "case": {
+              "type": "string"
+            },
+            "expectedStatus": {
+              "type": "string"
+            },
+            "command": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "seed",
+            "status",
+            "hash",
+            "case",
+            "command"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "entries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "case": {
+                    "type": "string"
+                  },
+                  "which": {
+                    "enum": [
+                      "buggy",
+                      "fixed"
+                    ]
+                  },
+                  "state": {
+                    "type": "string"
+                  },
+                  "hash": {
+                    "type": "string"
+                  },
+                  "expected": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "case",
+                  "which",
+                  "state"
+                ],
+                "additionalProperties": true
+              }
+            }
+          },
+          "required": [
+            "entries"
+          ],
+          "additionalProperties": true
+        }
+      ]
+    }
+  ]
+}

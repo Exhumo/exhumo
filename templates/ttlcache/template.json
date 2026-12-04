@@ -1,0 +1,39 @@
+{
+ "lib": "ttlcache",
+ "title": "ttlcache (v3)",
+ "module": "github.com/jellydator/ttlcache/v3",
+ "aliases": [
+  "jellydator-ttlcache"
+ ],
+ "companions": [],
+ "status": "unvalidated",
+ "patterns": [
+  {
+   "id": "range-during-delete",
+   "family": "check-then-act",
+   "title": "Range / RangeBackwards while items are deleted and expire",
+   "file": "range_during_delete_test.go",
+   "test": "TestRangeDuringDelete",
+   "about": "Iterates forwards and backwards while writers Set/Delete/DeleteAll and the janitor expires items with a 2 ms TTL.",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|DATA RACE",
+   "params": {
+    "ttl": "default 2 * time.Millisecond; short: the janitor expires items during the iteration",
+    "readers": "default 2",
+    "writers": "default 2",
+    "ops": "default 2000",
+    "spreadUS": "default 200; pause 0..spreadUS microseconds every 100 ops",
+    "hangAfter": "default 20 * time.Second; watchdog for the whole run"
+   }
+  }
+ ],
+ "notes": [
+  "Templates are written for the API of recent releases; for an old commit, adjust the few calls the compiler rejects (the window and the checks stay the same).",
+  "Every template runs natively too (go test -run TestName -count 20): a template that fails on the fixed version is a harness bug, not a capture."
+ ]
+}

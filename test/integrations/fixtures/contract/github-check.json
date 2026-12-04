@@ -1,0 +1,23 @@
+{
+ "recorded": "from the vendor's public documentation examples, 2026-12; no request was sent to the vendor",
+ "contract": "GitHub Checks POST /repos/{owner}/{repo}/check-runs {name, head_sha, status completed, conclusion, output.title<=255?, output.summary<=65535}",
+ "docs": "https://docs.github.com/en/rest/checks/runs#create-a-check-run",
+ "url": "^https://api\\.github\\.com/repos/[^/]+/[^/]+/check-runs$",
+ "required": [
+  "name",
+  "head_sha",
+  "status",
+  "conclusion",
+  "output"
+ ],
+ "response": {
+  "status": 201,
+  "contentType": "application/json",
+  "body": {
+   "id": 4,
+   "status": "completed",
+   "conclusion": "neutral",
+   "html_url": "https://github.com/acme/edge/runs/4"
+  }
+ }
+}

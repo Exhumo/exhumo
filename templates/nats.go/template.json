@@ -1,0 +1,88 @@
+{
+ "lib": "nats.go",
+ "title": "nats.go",
+ "module": "github.com/nats-io/nats.go",
+ "aliases": [
+  "nats",
+  "nats-go"
+ ],
+ "companions": [
+  {
+   "path": "github.com/nats-io/nats-server/v2",
+   "version": "v2.10.4"
+  }
+ ],
+ "status": "unvalidated",
+ "patterns": [
+  {
+   "id": "unsubscribe-during-delivery",
+   "family": "close-during-use",
+   "title": "Unsubscribe / Drain during delivery",
+   "file": "unsubscribe_during_delivery_test.go",
+   "test": "TestUnsubscribeDuringDelivery",
+   "about": "Unsubscribes or drains subscriptions (optionally closing the connection at the same moment) while publishers keep messages flowing to their handlers.",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|DATA RACE",
+   "params": {
+    "rounds": "default 30",
+    "publishers": "default 2; goroutines publishing as fast as they can on the subject",
+    "subsPer": "default 2; subscriptions on the subject",
+    "stopMode": "default \"unsub+close\"; \"unsub\" | \"drain\" | \"unsub+close\" (Unsubscribe and nc.Close at once) | \"drain+close\"",
+    "spreadUS": "default 3000; the stop lands 0..spreadUS microseconds after delivery starts",
+    "hangAfter": "default 20 * time.Second; watchdog per round"
+   }
+  },
+  {
+   "id": "drain-close-during-publish",
+   "family": "send-on-closed",
+   "title": "Drain and Close at once during publishing",
+   "file": "drain_close_during_publish_test.go",
+   "test": "TestDrainCloseDuringPublish",
+   "about": "Calls nc.Drain() and nc.Close() concurrently while publishers and async subscriptions are active; checks the closed callback runs.",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|DATA RACE",
+   "params": {
+    "rounds": "default 30",
+    "publishers": "default 2",
+    "subs": "default 3",
+    "spreadUS": "default 5000; Drain + Close land 0..spreadUS microseconds into the traffic",
+    "hangAfter": "default 20 * time.Second; watchdog per round"
+   }
+  },
+  {
+   "id": "reconnect-vs-close",
+   "family": "retry-vs-cancel",
+   "title": "Close while the client reconnects",
+   "file": "reconnect_vs_close_test.go",
+   "test": "TestReconnectVsClose",
+   "about": "Restarts the embedded server in a loop (tiny reconnect wait) and closes the client while a reconnect is in progress.",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|DATA RACE",
+   "params": {
+    "rounds": "default 15",
+    "spreadUS": "default 20000; Close lands 0..spreadUS microseconds after the first server restart",
+    "downUS": "default 2000; how long the server stays down",
+    "hangAfter": "default 20 * time.Second; watchdog per round"
+   }
+  }
+ ],
+ "notes": [
+  "Templates are written for the API of recent releases; for an old commit, adjust the few calls the compiler rejects (the window and the checks stay the same).",
+  "Every template runs natively too (go test -run TestName -count 20): a template that fails on the fixed version is a harness bug, not a capture."
+ ]
+}

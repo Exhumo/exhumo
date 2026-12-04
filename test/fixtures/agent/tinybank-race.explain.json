@@ -1,0 +1,78 @@
+{
+ "schema": "exhumo.explain/1",
+ "exhumo": "0.5.0-rc.1",
+ "ok": true,
+ "command": "explain",
+ "exitCode": 0,
+ "seed": 1,
+ "sig": "FAIL|--- FAIL: TestConcurrentDeposits",
+ "hash": "f09e78e35cf9",
+ "needsPreemption": false,
+ "runs": 3,
+ "dataRace": [
+  {
+   "accesses": [
+    {
+     "kind": "read",
+     "goroutine": "8",
+     "frames": [
+      {
+       "fn": "example.com/tinybank/bank.(*Account).Deposit",
+       "fl": "example.com/tinybank/bank/bank.go:10"
+      },
+      {
+       "fn": "example.com/tinybank/bank.TestConcurrentDeposits.func1",
+       "fl": "example.com/tinybank/bank/bank_test.go:16"
+      }
+     ]
+    },
+    {
+     "kind": "previous write",
+     "goroutine": "9",
+     "frames": [
+      {
+       "fn": "example.com/tinybank/bank.(*Account).Deposit",
+       "fl": "example.com/tinybank/bank/bank.go:10"
+      },
+      {
+       "fn": "example.com/tinybank/bank.TestConcurrentDeposits.func1",
+       "fl": "example.com/tinybank/bank/bank_test.go:16"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "dataRaceLines": [
+  "WARNING: DATA RACE",
+  "Read at 0x00c000010288 by goroutine 8:",
+  "  example.com/tinybank/bank.(*Account).Deposit()",
+  "      example.com/tinybank/bank/bank.go:10 +0xa4",
+  "  example.com/tinybank/bank.TestConcurrentDeposits.func1()",
+  "      example.com/tinybank/bank/bank_test.go:16 +0x9c",
+  "Previous write at 0x00c000010288 by goroutine 9:",
+  "  example.com/tinybank/bank.(*Account).Deposit()",
+  "      example.com/tinybank/bank/bank.go:10 +0xb4",
+  "  example.com/tinybank/bank.TestConcurrentDeposits.func1()",
+  "      example.com/tinybank/bank/bank_test.go:16 +0x9c"
+ ],
+ "run": {
+  "initrd": "/work/tinybank/.exhumo/flaky-race/build/example.com_tinybank_bank.test.race.cpio.gz",
+  "args": [
+   "-test.timeout",
+   "120s"
+  ],
+  "params": {
+   "mode": "boot",
+   "at": null,
+   "clock": "exhumo-clock-1",
+   "chaos": 0.05,
+   "jump": 4,
+   "step": 0.02,
+   "jitter": 1,
+   "mem": 256,
+   "kenv": ""
+  }
+ },
+ "text": "WHY seed 1 fails  (--- FAIL: TestConcurrentDeposits)\n  The race detector reports a data race, and the run fails the same way with no clock jump at all: the detector flags these unsynchronized accesses on every schedule, so no particular interleaving is needed.\n\n  ROOT CAUSE: bank/bank.go:10  (bank.(*Account).Deposit)\n    The race detector reports a data race: read by goroutine 8 in bank.(*Account).Deposit at bank/bank.go:10 and access by goroutine 9 at the same line; the detector flags it on every schedule (no preemption needed): the same memory is accessed from two goroutines without synchronization; protect it with a lock, an atomic or a channel.\n\n  The race report (from the run's output):\n    WARNING: DATA RACE\n    Read at 0x00c000010288 by goroutine 8:\n      example.com/tinybank/bank.(*Account).Deposit()\n          example.com/tinybank/bank/bank.go:10 +0xa4\n      example.com/tinybank/bank.TestConcurrentDeposits.func1()\n          example.com/tinybank/bank/bank_test.go:16 +0x9c\n    Previous write at 0x00c000010288 by goroutine 9:\n      example.com/tinybank/bank.(*Account).Deposit()\n          example.com/tinybank/bank/bank.go:10 +0xb4\n      example.com/tinybank/bank.TestConcurrentDeposits.func1()\n          example.com/tinybank/bank/bank_test.go:16 +0x9c"
+}

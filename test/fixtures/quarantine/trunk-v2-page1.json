@@ -1,0 +1,3 @@
+{"data":[
+ {"id":"6b1f0c2e-0001","testCollectionId":"tc-1","repositoryId":"repo-1","name":"TestWatchVictims","parentName":"go.etcd.io/etcd/server/v3/storage/mvcc","className":"go.etcd.io/etcd/server/v3/storage/mvcc","file":"server/storage/mvcc/watchable_store_test.go","target":null,"variant":"","crossVariantId":null,"codeowners":["@etcd-io/maintainers"],"status":"flaky","statusSince":"2026-11-20T08:00:00Z","quarantineState":"quarantined","quarantinedSince":"2026-11-21T09:00:00Z","labels":[],"url":"https://app.trunk.io/example/flaky-tests/test/6b1f0c2e-0001","ticket":null,"metrics":{"failureRate":0.004}}
+],"nextCursor":"c2","hasMore":true}

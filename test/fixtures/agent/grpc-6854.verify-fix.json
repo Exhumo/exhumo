@@ -1,0 +1,39 @@
+{
+ "schema": "exhumo.verify-fix/1",
+ "exhumo": "0.2.1",
+ "ok": true,
+ "command": "verify-fix",
+ "exitCode": 0,
+ "verdict": "fixed",
+ "buggy": {
+  "given": true,
+  "failingSeeds": [
+   1,
+   2,
+   3,
+   4,
+   10,
+   12,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ]
+ },
+ "fixed": {
+  "runs": 38,
+  "failing": [],
+  "results": "/work/grpc/jobs/verify-fix-20261202191324-bfb15d/run/fixed/results.jsonl",
+  "failingDetail": []
+ },
+ "pAllPassByChance": null,
+ "note": "A seed is a schedule of ONE binary image; on the fixed build the same seed is a different schedule, so this check is statistical: it runs the buggy-failing seeds plus K fresh ones."
+}

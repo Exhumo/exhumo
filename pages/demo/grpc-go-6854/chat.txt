@@ -1,0 +1,1 @@
+grpc-go #6854: panic: send on closed channel after GracefulStop: watch it crash in your browser, verified bit for bit (seed 138, hash 860a2ea8aa97) https://exhumo.github.io/exhumo/demo/grpc-go-6854/

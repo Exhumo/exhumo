@@ -1,0 +1,59 @@
+{
+ "lib": "quic-go",
+ "title": "quic-go",
+ "module": "github.com/quic-go/quic-go",
+ "aliases": [
+  "quic"
+ ],
+ "companions": [],
+ "status": "unvalidated",
+ "patterns": [
+  {
+   "id": "close-conn-during-streams",
+   "family": "close-during-use",
+   "title": "CloseWithError while streams are written",
+   "file": "close_conn_during_streams_test.go",
+   "test": "TestCloseConnDuringStreams",
+   "about": "Closes the connection (both ends at once by default) while several streams are opened, written and read.",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|DATA RACE",
+   "params": {
+    "rounds": "default 20",
+    "streams": "default 4; streams in flight when the close happens",
+    "closeBoth": "default true; the server closes its side too, at the same moment",
+    "spreadUS": "default 3000; the close lands 0..spreadUS microseconds after the streams start",
+    "hangAfter": "default 20 * time.Second; watchdog per round"
+   }
+  },
+  {
+   "id": "listener-close-during-handshake",
+   "family": "double-close",
+   "title": "listener Close (twice) during handshakes",
+   "file": "listener_close_during_handshake_test.go",
+   "test": "TestListenerCloseDuringHandshake",
+   "about": "Closes the listener from two goroutines while clients are dialing and handshakes are in progress.",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|DATA RACE",
+   "params": {
+    "rounds": "default 20",
+    "dialers": "default 4",
+    "spreadUS": "default 5000; the listener closes 0..spreadUS microseconds after the dialers start",
+    "hangAfter": "default 20 * time.Second; watchdog per round"
+   }
+  }
+ ],
+ "notes": [
+  "Templates are written for the API of recent releases; for an old commit, adjust the few calls the compiler rejects (the window and the checks stay the same).",
+  "Every template runs natively too (go test -run TestName -count 20): a template that fails on the fixed version is a harness bug, not a capture."
+ ]
+}

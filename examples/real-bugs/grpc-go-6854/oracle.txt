@@ -1,0 +1,8 @@
+panic: send on closed channel
+google.golang.org/grpc.(*Server).serveStreams.func2(
+server.go:1021
+google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders(
+google.golang.org/grpc/internal/transport.(*http2Server).HandleStreams(
+google.golang.org/grpc.(*Server).serveStreams(
+google.golang.org/grpc.(*Server).handleRawConn.func1()
+created by google.golang.org/grpc.(*Server).handleRawConn

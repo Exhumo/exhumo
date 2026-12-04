@@ -1,0 +1,31 @@
+{
+ "recorded": "from the vendor's public documentation examples, 2026-12; no request was sent to the vendor",
+ "contract": "GitHub OAuth device flow (RFC 8628)",
+ "docs": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#device-flow",
+ "code": {
+  "status": 200,
+  "body": {
+   "device_code": "3584d83530557fdd1f46af8289938c8ef79f9dc5",
+   "user_code": "WDJB-MJHT",
+   "verification_uri": "https://github.com/login/device",
+   "expires_in": 900,
+   "interval": 5
+  }
+ },
+ "polls": [
+  {
+   "error": "authorization_pending",
+   "error_description": "The authorization request is still pending."
+  },
+  {
+   "error": "slow_down",
+   "error_description": "Too many requests have been made in the same timeframe.",
+   "interval": 10
+  },
+  {
+   "access_token": "gho_RECORDEDEXAMPLEnotarealtoken000000000",
+   "token_type": "bearer",
+   "scope": "repo"
+  }
+ ]
+}

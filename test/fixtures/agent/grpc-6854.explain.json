@@ -1,0 +1,2249 @@
+{
+ "schema": "exhumo.explain/1",
+ "exhumo": "0.2.1",
+ "ok": true,
+ "command": "explain",
+ "exitCode": 0,
+ "seed": 26,
+ "sig": "FAIL|panic: send on closed channel",
+ "budgetHit": false,
+ "jumpsBefore": 2078,
+ "prefix": 2061,
+ "fixed": 2045,
+ "fixedUntil": 42771,
+ "jumpsAfter": 12,
+ "min": [
+  42778,
+  42787,
+  42808,
+  42853,
+  42855,
+  42861,
+  42868,
+  42874,
+  42965,
+  42998,
+  43038,
+  43057
+ ],
+ "essential": [
+  {
+   "read": 42868,
+   "why": "kernel wasm_cpu_clock_get_monotonic<wasm_clocksource_read<random_get_entropy_fallback<add_interrupt_randomness (timer/scheduler path)",
+   "tid": 0,
+   "comm": "swapper/0",
+   "outLines": 4,
+   "frames": [],
+   "passStatus": "FAIL",
+   "passHash": "bb24b9c2427f",
+   "passSig": "FAIL|panic: close of closed channel",
+   "afterLine": "round 0 gracefulstop after 1.003256988s ok=80",
+   "divergeAt": 42875,
+   "race": {
+    "victim": {
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "how": "switched-out",
+     "read": 42886
+    },
+    "interlopers": [
+     {
+      "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+      "who": [
+       "G17"
+      ]
+     },
+     {
+      "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+      "who": [
+       "G17"
+      ]
+     }
+    ],
+    "resumes": {
+     "read": 42972,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    }
+   },
+   "failSide": [
+    {
+     "read": 42880,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42884,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42886,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 42886,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42890,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42966,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42970,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42972,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 42972,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42996,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "passSide": [
+    {
+     "read": 42883,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42885,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 42885,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42889,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42984,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42988,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42995,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 42995,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42999,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43040,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    }
+   ],
+   "outDiff": {
+    "common": 5,
+    "fail": [
+     "panic: send on closed channel",
+     "goroutine 25 [running]:",
+     "google.golang.org/grpc.(*Server).serveStreams.func2(0x400025c360)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1021 +0x118",
+     "google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders(0x40000daea0, {0x5baf38, 0x4000129170}, 0x4000258450, 0x40001291a0)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:603 +0x20e4"
+    ],
+    "pass": [
+     "panic: close of closed channel",
+     "goroutine 26 [running]:",
+     "google.golang.org/grpc.(*Server).stopServerWorkers(...)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:632",
+     "google.golang.org/grpc.(*Server).stop(0x40000fe1e0, 0x0)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1902 +0x290"
+    ]
+   },
+   "endFail": [
+    {
+     "read": 43058,
+     "tid": 27,
+     "who": "G26",
+     "where": "main.main.func2 /work/grpc/src/load/main.go:79",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43065,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43147,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43151,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43157,
+     "tid": 24,
+     "who": "G16",
+     "where": "google.golang.org/grpc.newClientStreamWithParams google.golang.org/grpc@v1.60.0/stream.go:280",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43172,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G25",
+     "where": "google.golang.org/grpc.(*Server).serveStreams.func2 google.golang.org/grpc@v1.60.0/server.go:1021",
+     "kind": "resume",
+     "jump": false
+    }
+   ],
+   "endPass": [
+    {
+     "read": 43040,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43040,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43044,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43075,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43075,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43079,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43108,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43108,
+     "tid": 27,
+     "who": "G26",
+     "where": "main.main.func2 /work/grpc/src/load/main.go:79",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43110,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43111,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc.(*Server).stopServerWorkers google.golang.org/grpc@v1.60.0/server.go:632",
+     "kind": "resume",
+     "jump": false
+    }
+   ],
+   "crashFail": [
+    "google.golang.org/grpc.(*Server).serveStreams.func2",
+    "google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders",
+    "google.golang.org/grpc/internal/transport.(*http2Server).HandleStreams",
+    "google.golang.org/grpc.(*Server).serveStreams",
+    "google.golang.org/grpc.(*Server).handleRawConn.func1"
+   ],
+   "crashPass": [
+    "google.golang.org/grpc.(*Server).stopServerWorkers",
+    "google.golang.org/grpc.(*Server).stop",
+    "google.golang.org/grpc.(*Server).Stop",
+    "main.main.func2"
+   ]
+  },
+  {
+   "read": 42874,
+   "why": "kernel wasm_cpu_clock_get_monotonic<wasm_clocksource_read<ktime_get<start_dl_timer (timer/scheduler path)",
+   "tid": 25,
+   "comm": "prog",
+   "outLines": 4,
+   "frames": [
+    {
+     "a": "0x8a948",
+     "fn": "runtime.usleep.abi0",
+     "fl": "runtime/sys_linux_arm64.s:139",
+     "s": "runtime.usleep.abi0 runtime/sys_linux_arm64.s:139"
+    },
+    {
+     "a": "0x52e84",
+     "fn": "runtime.mstart1",
+     "fl": "runtime/proc.go:1887",
+     "s": "runtime.mstart1 runtime/proc.go:1887"
+    },
+    {
+     "a": "0x52db4",
+     "fn": "runtime.mstart0",
+     "fl": "runtime/proc.go:1840",
+     "s": "runtime.mstart0 runtime/proc.go:1840"
+    },
+    {
+     "a": "0x876fc",
+     "fn": "runtime.mstart.abi0",
+     "fl": "runtime/asm_arm64.s:129",
+     "s": "runtime.mstart.abi0 runtime/asm_arm64.s:129"
+    },
+    {
+     "a": "0x8b04c",
+     "fn": "runtime.clone.abi0",
+     "fl": "runtime/sys_linux_arm64.s:715",
+     "s": "runtime.clone.abi0 runtime/sys_linux_arm64.s:715"
+    },
+    {
+     "a": "0x4000070ffc",
+     "fn": "runtime.end",
+     "fl": "go.go:0",
+     "s": "runtime.end go.go:0"
+    }
+   ],
+   "passStatus": "FAIL",
+   "passHash": "bb24b9c2427f",
+   "passSig": "FAIL|panic: close of closed channel",
+   "afterLine": "round 0 gracefulstop after 1.003256988s ok=80",
+   "divergeAt": 42927,
+   "race": {
+    "victim": {
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "how": "switched-out",
+     "read": 42972
+    },
+    "interlopers": [
+     {
+      "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+      "who": [
+       "G16"
+      ]
+     },
+     {
+      "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+      "who": [
+       "G16"
+      ]
+     },
+     {
+      "where": "main.main.func2 /work/grpc/src/load/main.go:79",
+      "who": [
+       "G26"
+      ]
+     },
+     {
+      "where": "google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218",
+      "who": [
+       "G26"
+      ]
+     }
+    ],
+    "resumes": {
+     "read": 43147,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    }
+   },
+   "failSide": [
+    {
+     "read": 42966,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42970,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42972,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 42972,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42996,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43058,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43058,
+     "tid": 27,
+     "who": "G26",
+     "where": "main.main.func2 /work/grpc/src/load/main.go:79",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43065,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43147,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43151,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "passSide": [
+    {
+     "read": 42969,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42973,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42975,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 42975,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42992,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43057,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": true
+    },
+    {
+     "read": 43061,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43063,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43063,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43067,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "outDiff": {
+    "common": 5,
+    "fail": [
+     "panic: send on closed channel",
+     "goroutine 25 [running]:",
+     "google.golang.org/grpc.(*Server).serveStreams.func2(0x400025c360)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1021 +0x118",
+     "google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders(0x40000daea0, {0x5baf38, 0x4000129170}, 0x4000258450, 0x40001291a0)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:603 +0x20e4"
+    ],
+    "pass": [
+     "panic: close of closed channel",
+     "goroutine 26 [running]:",
+     "google.golang.org/grpc.(*Server).stopServerWorkers(...)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:632",
+     "google.golang.org/grpc.(*Server).stop(0x40000fe1e0, 0x0)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1902 +0x290"
+    ]
+   },
+   "endFail": [
+    {
+     "read": 43058,
+     "tid": 27,
+     "who": "G26",
+     "where": "main.main.func2 /work/grpc/src/load/main.go:79",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43065,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43147,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43151,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43157,
+     "tid": 24,
+     "who": "G16",
+     "where": "google.golang.org/grpc.newClientStreamWithParams google.golang.org/grpc@v1.60.0/stream.go:280",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43172,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G25",
+     "where": "google.golang.org/grpc.(*Server).serveStreams.func2 google.golang.org/grpc@v1.60.0/server.go:1021",
+     "kind": "resume",
+     "jump": false
+    }
+   ],
+   "endPass": [
+    {
+     "read": 42992,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43057,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": true
+    },
+    {
+     "read": 43061,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43063,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43063,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43067,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43115,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43115,
+     "tid": 27,
+     "who": "G26",
+     "where": "main.main.func2 /work/grpc/src/load/main.go:79",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43117,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43118,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc.(*Server).stopServerWorkers google.golang.org/grpc@v1.60.0/server.go:632",
+     "kind": "resume",
+     "jump": false
+    }
+   ],
+   "crashFail": [
+    "google.golang.org/grpc.(*Server).serveStreams.func2",
+    "google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders",
+    "google.golang.org/grpc/internal/transport.(*http2Server).HandleStreams",
+    "google.golang.org/grpc.(*Server).serveStreams",
+    "google.golang.org/grpc.(*Server).handleRawConn.func1"
+   ],
+   "crashPass": [
+    "google.golang.org/grpc.(*Server).stopServerWorkers",
+    "google.golang.org/grpc.(*Server).stop",
+    "google.golang.org/grpc.(*Server).Stop",
+    "main.main.func2"
+   ]
+  },
+  {
+   "read": 42965,
+   "why": "syscall clock_gettime (the program read the clock)",
+   "tid": 27,
+   "comm": "prog",
+   "outLines": 4,
+   "frames": [
+    {
+     "a": "0x8abf4",
+     "fn": "runtime.nanotime1.abi0",
+     "fl": "runtime/sys_linux_arm64.s:377",
+     "s": "runtime.nanotime1.abi0 runtime/sys_linux_arm64.s:377"
+    },
+    {
+     "a": "0x5596c",
+     "fn": "runtime.findRunnable",
+     "fl": "runtime/proc.go:3340",
+     "s": "runtime.findRunnable runtime/proc.go:3340"
+    },
+    {
+     "a": "0x57cc0",
+     "fn": "runtime.schedule",
+     "fl": "runtime/proc.go:4072",
+     "s": "runtime.schedule runtime/proc.go:4072"
+    },
+    {
+     "a": "0x5819c",
+     "fn": "runtime.park_m",
+     "fl": "runtime/proc.go:4201",
+     "s": "runtime.park_m runtime/proc.go:4201"
+    },
+    {
+     "a": "0x87770",
+     "fn": "runtime.mcall",
+     "fl": "runtime/asm_arm64.s:193",
+     "s": "runtime.mcall runtime/asm_arm64.s:193"
+    }
+   ],
+   "passStatus": "FAIL",
+   "passHash": "bb24b9c2427f",
+   "passSig": "FAIL|panic: close of closed channel",
+   "afterLine": "round 0 gracefulstop after 1.003256988s ok=80",
+   "divergeAt": 42966,
+   "race": {
+    "victim": {
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "how": "switched-out",
+     "read": 42972
+    },
+    "interlopers": [
+     {
+      "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+      "who": [
+       "G16"
+      ]
+     },
+     {
+      "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+      "who": [
+       "G16"
+      ]
+     },
+     {
+      "where": "main.main.func2 /work/grpc/src/load/main.go:79",
+      "who": [
+       "G26"
+      ]
+     },
+     {
+      "where": "google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218",
+      "who": [
+       "G26"
+      ]
+     }
+    ],
+    "resumes": {
+     "read": 43147,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    }
+   },
+   "failSide": [
+    {
+     "read": 42966,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42970,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42972,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 42972,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42996,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43058,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43058,
+     "tid": 27,
+     "who": "G26",
+     "where": "main.main.func2 /work/grpc/src/load/main.go:79",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43065,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43147,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43151,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "passSide": [
+    {
+     "read": 43008,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43012,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43019,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43019,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43023,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43071,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43075,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43077,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43077,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43081,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "outDiff": {
+    "common": 5,
+    "fail": [
+     "panic: send on closed channel",
+     "goroutine 25 [running]:",
+     "google.golang.org/grpc.(*Server).serveStreams.func2(0x400025c360)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1021 +0x118",
+     "google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders(0x40000daea0, {0x5baf38, 0x4000129170}, 0x4000258450, 0x40001291a0)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:603 +0x20e4"
+    ],
+    "pass": [
+     "panic: close of closed channel",
+     "goroutine 26 [running]:",
+     "google.golang.org/grpc.(*Server).stopServerWorkers(...)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:632",
+     "google.golang.org/grpc.(*Server).stop(0x40000fe1e0, 0x0)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1902 +0x290"
+    ]
+   },
+   "endFail": [
+    {
+     "read": 43058,
+     "tid": 27,
+     "who": "G26",
+     "where": "main.main.func2 /work/grpc/src/load/main.go:79",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43065,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43147,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43151,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43157,
+     "tid": 24,
+     "who": "G16",
+     "where": "google.golang.org/grpc.newClientStreamWithParams google.golang.org/grpc@v1.60.0/stream.go:280",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43172,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G25",
+     "where": "google.golang.org/grpc.(*Server).serveStreams.func2 google.golang.org/grpc@v1.60.0/server.go:1021",
+     "kind": "resume",
+     "jump": false
+    }
+   ],
+   "endPass": [
+    {
+     "read": 43023,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43071,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43075,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43077,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43077,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43081,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43129,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43129,
+     "tid": 27,
+     "who": "G26",
+     "where": "main.main.func2 /work/grpc/src/load/main.go:79",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43131,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43132,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc.(*Server).stopServerWorkers google.golang.org/grpc@v1.60.0/server.go:632",
+     "kind": "resume",
+     "jump": false
+    }
+   ],
+   "crashFail": [
+    "google.golang.org/grpc.(*Server).serveStreams.func2",
+    "google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders",
+    "google.golang.org/grpc/internal/transport.(*http2Server).HandleStreams",
+    "google.golang.org/grpc.(*Server).serveStreams",
+    "google.golang.org/grpc.(*Server).handleRawConn.func1"
+   ],
+   "crashPass": [
+    "google.golang.org/grpc.(*Server).stopServerWorkers",
+    "google.golang.org/grpc.(*Server).stop",
+    "google.golang.org/grpc.(*Server).Stop",
+    "main.main.func2"
+   ]
+  },
+  {
+   "read": 42998,
+   "why": "syscall epoll_pwait_6834 (the program read the clock)",
+   "tid": 27,
+   "comm": "prog",
+   "outLines": 4,
+   "frames": [
+    {
+     "a": "0x1c380",
+     "fn": "internal/runtime/syscall.Syscall6.abi0",
+     "fl": "internal/runtime/syscall/asm_linux_arm64.s:17",
+     "s": "internal/runtime/syscall.Syscall6.abi0 internal/runtime/syscall/asm_linux_arm64.s:17"
+    },
+    {
+     "a": "0x1c314",
+     "fn": "internal/runtime/syscall.EpollWait",
+     "fl": "internal/runtime/syscall/syscall_linux.go:32",
+     "s": "internal/runtime/syscall.EpollWait internal/runtime/syscall/syscall_linux.go:32"
+    },
+    {
+     "a": "0x49070",
+     "fn": "runtime.netpoll",
+     "fl": "runtime/netpoll_epoll.go:119",
+     "s": "runtime.netpoll runtime/netpoll_epoll.go:119"
+    },
+    {
+     "a": "0x56290",
+     "fn": "runtime.findRunnable",
+     "fl": "runtime/proc.go:3657",
+     "s": "runtime.findRunnable runtime/proc.go:3657"
+    },
+    {
+     "a": "0x57cc0",
+     "fn": "runtime.schedule",
+     "fl": "runtime/proc.go:4072",
+     "s": "runtime.schedule runtime/proc.go:4072"
+    },
+    {
+     "a": "0x5819c",
+     "fn": "runtime.park_m",
+     "fl": "runtime/proc.go:4201",
+     "s": "runtime.park_m runtime/proc.go:4201"
+    },
+    {
+     "a": "0x87770",
+     "fn": "runtime.mcall",
+     "fl": "runtime/asm_arm64.s:193",
+     "s": "runtime.mcall runtime/asm_arm64.s:193"
+    }
+   ],
+   "passStatus": "FAIL",
+   "passHash": "bb24b9c2427f",
+   "passSig": "FAIL|panic: close of closed channel",
+   "afterLine": "round 0 gracefulstop after 1.003256988s ok=80",
+   "divergeAt": 43031,
+   "race": {
+    "victim": {
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "how": "switched-out",
+     "read": 43153
+    },
+    "interlopers": [
+     {
+      "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+      "who": [
+       "G16"
+      ]
+     },
+     {
+      "where": "google.golang.org/grpc.newClientStreamWithParams google.golang.org/grpc@v1.60.0/stream.go:280",
+      "who": [
+       "G16"
+      ]
+     },
+     {
+      "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+      "who": [
+       "G16"
+      ]
+     },
+     {
+      "where": "google.golang.org/grpc.(*Server).serveStreams.func2 google.golang.org/grpc@v1.60.0/server.go:1021",
+      "who": [
+       "G25"
+      ]
+     }
+    ],
+    "resumes": null
+   },
+   "failSide": [
+    {
+     "read": 43147,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43151,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43157,
+     "tid": 24,
+     "who": "G16",
+     "where": "google.golang.org/grpc.newClientStreamWithParams google.golang.org/grpc@v1.60.0/stream.go:280",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43172,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G25",
+     "where": "google.golang.org/grpc.(*Server).serveStreams.func2 google.golang.org/grpc@v1.60.0/server.go:1021",
+     "kind": "resume",
+     "jump": false
+    }
+   ],
+   "passSide": [],
+   "outDiff": {
+    "common": 5,
+    "fail": [
+     "panic: send on closed channel",
+     "goroutine 25 [running]:",
+     "google.golang.org/grpc.(*Server).serveStreams.func2(0x400025c360)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1021 +0x118",
+     "google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders(0x40000daea0, {0x5baf38, 0x4000129170}, 0x4000258450, 0x40001291a0)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:603 +0x20e4"
+    ],
+    "pass": [
+     "panic: close of closed channel",
+     "goroutine 26 [running]:",
+     "google.golang.org/grpc.(*Server).stopServerWorkers(...)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:632",
+     "google.golang.org/grpc.(*Server).stop(0x40000fe1e0, 0x0)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1902 +0x290"
+    ]
+   },
+   "endFail": [
+    {
+     "read": 43058,
+     "tid": 27,
+     "who": "G26",
+     "where": "main.main.func2 /work/grpc/src/load/main.go:79",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43065,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43147,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43151,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43157,
+     "tid": 24,
+     "who": "G16",
+     "where": "google.golang.org/grpc.newClientStreamWithParams google.golang.org/grpc@v1.60.0/stream.go:280",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43172,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G25",
+     "where": "google.golang.org/grpc.(*Server).serveStreams.func2 google.golang.org/grpc@v1.60.0/server.go:1021",
+     "kind": "resume",
+     "jump": false
+    }
+   ],
+   "endPass": [
+    {
+     "read": 43037,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43037,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43041,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43043,
+     "tid": 27,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43043,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43047,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43079,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43079,
+     "tid": 27,
+     "who": "G26",
+     "where": "main.main.func2 /work/grpc/src/load/main.go:79",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43081,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43082,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc.(*Server).stopServerWorkers google.golang.org/grpc@v1.60.0/server.go:632",
+     "kind": "resume",
+     "jump": false
+    }
+   ],
+   "crashFail": [
+    "google.golang.org/grpc.(*Server).serveStreams.func2",
+    "google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders",
+    "google.golang.org/grpc/internal/transport.(*http2Server).HandleStreams",
+    "google.golang.org/grpc.(*Server).serveStreams",
+    "google.golang.org/grpc.(*Server).handleRawConn.func1"
+   ],
+   "crashPass": [
+    "google.golang.org/grpc.(*Server).stopServerWorkers",
+    "google.golang.org/grpc.(*Server).stop",
+    "google.golang.org/grpc.(*Server).Stop",
+    "main.main.func2"
+   ]
+  },
+  {
+   "read": 43038,
+   "why": "kernel wasi_poll<wasm_idle<arch_cpu_idle<default_idle_call (timer/scheduler path)",
+   "tid": 0,
+   "comm": "swapper/0",
+   "outLines": 4,
+   "frames": [],
+   "passStatus": "FAIL",
+   "passHash": "bb24b9c2427f",
+   "passSig": "FAIL|panic: close of closed channel",
+   "afterLine": "round 0 gracefulstop after 1.003256988s ok=80",
+   "divergeAt": 43051,
+   "race": {
+    "victim": {
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "how": "switched-out",
+     "read": 43153
+    },
+    "interlopers": [
+     {
+      "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+      "who": [
+       "G16"
+      ]
+     },
+     {
+      "where": "google.golang.org/grpc.newClientStreamWithParams google.golang.org/grpc@v1.60.0/stream.go:280",
+      "who": [
+       "G16"
+      ]
+     },
+     {
+      "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+      "who": [
+       "G16"
+      ]
+     },
+     {
+      "where": "google.golang.org/grpc.(*Server).serveStreams.func2 google.golang.org/grpc@v1.60.0/server.go:1021",
+      "who": [
+       "G25"
+      ]
+     }
+    ],
+    "resumes": null
+   },
+   "failSide": [
+    {
+     "read": 43147,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43151,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43157,
+     "tid": 24,
+     "who": "G16",
+     "where": "google.golang.org/grpc.newClientStreamWithParams google.golang.org/grpc@v1.60.0/stream.go:280",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43172,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G25",
+     "where": "google.golang.org/grpc.(*Server).serveStreams.func2 google.golang.org/grpc@v1.60.0/server.go:1021",
+     "kind": "resume",
+     "jump": false
+    }
+   ],
+   "passSide": [],
+   "outDiff": {
+    "common": 5,
+    "fail": [
+     "panic: send on closed channel",
+     "goroutine 25 [running]:",
+     "google.golang.org/grpc.(*Server).serveStreams.func2(0x400025c360)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1021 +0x118",
+     "google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders(0x40000daea0, {0x5baf38, 0x4000129170}, 0x4000258450, 0x40001291a0)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:603 +0x20e4"
+    ],
+    "pass": [
+     "panic: close of closed channel",
+     "goroutine 26 [running]:",
+     "google.golang.org/grpc.(*Server).stopServerWorkers(...)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:632",
+     "google.golang.org/grpc.(*Server).stop(0x40000fe1e0, 0x0)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1902 +0x290"
+    ]
+   },
+   "endFail": [
+    {
+     "read": 43058,
+     "tid": 27,
+     "who": "G26",
+     "where": "main.main.func2 /work/grpc/src/load/main.go:79",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43065,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43147,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43151,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43157,
+     "tid": 24,
+     "who": "G16",
+     "where": "google.golang.org/grpc.newClientStreamWithParams google.golang.org/grpc@v1.60.0/stream.go:280",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43172,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G25",
+     "where": "google.golang.org/grpc.(*Server).serveStreams.func2 google.golang.org/grpc@v1.60.0/server.go:1021",
+     "kind": "resume",
+     "jump": false
+    }
+   ],
+   "endPass": [
+    {
+     "read": 42988,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 42996,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43053,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43057,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": true
+    },
+    {
+     "read": 43061,
+     "tid": 27,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": true
+    },
+    {
+     "read": 43061,
+     "tid": 27,
+     "who": "G26",
+     "where": "main.main.func2 /work/grpc/src/load/main.go:79",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43068,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43084,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc.(*Server).stopServerWorkers google.golang.org/grpc@v1.60.0/server.go:632",
+     "kind": "resume",
+     "jump": false
+    }
+   ],
+   "crashFail": [
+    "google.golang.org/grpc.(*Server).serveStreams.func2",
+    "google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders",
+    "google.golang.org/grpc/internal/transport.(*http2Server).HandleStreams",
+    "google.golang.org/grpc.(*Server).serveStreams",
+    "google.golang.org/grpc.(*Server).handleRawConn.func1"
+   ],
+   "crashPass": [
+    "google.golang.org/grpc.(*Server).stopServerWorkers",
+    "google.golang.org/grpc.(*Server).stop",
+    "google.golang.org/grpc.(*Server).Stop",
+    "main.main.func2"
+   ]
+  },
+  {
+   "read": 43057,
+   "why": "syscall clock_gettime (the program read the clock)",
+   "tid": 27,
+   "comm": "prog",
+   "outLines": 4,
+   "frames": [
+    {
+     "a": "0x8abf4",
+     "fn": "runtime.nanotime1.abi0",
+     "fl": "runtime/sys_linux_arm64.s:377",
+     "s": "runtime.nanotime1.abi0 runtime/sys_linux_arm64.s:377"
+    }
+   ],
+   "passStatus": "FAIL",
+   "passHash": "bb24b9c2427f",
+   "passSig": "FAIL|panic: close of closed channel",
+   "afterLine": "round 0 gracefulstop after 1.003256988s ok=80",
+   "divergeAt": 43061,
+   "race": {
+    "victim": {
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "how": "switched-out",
+     "read": 43153
+    },
+    "interlopers": [
+     {
+      "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+      "who": [
+       "G16"
+      ]
+     },
+     {
+      "where": "google.golang.org/grpc.newClientStreamWithParams google.golang.org/grpc@v1.60.0/stream.go:280",
+      "who": [
+       "G16"
+      ]
+     },
+     {
+      "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+      "who": [
+       "G16"
+      ]
+     },
+     {
+      "where": "google.golang.org/grpc.(*Server).serveStreams.func2 google.golang.org/grpc@v1.60.0/server.go:1021",
+      "who": [
+       "G25"
+      ]
+     }
+    ],
+    "resumes": null
+   },
+   "failSide": [
+    {
+     "read": 43147,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43151,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43157,
+     "tid": 24,
+     "who": "G16",
+     "where": "google.golang.org/grpc.newClientStreamWithParams google.golang.org/grpc@v1.60.0/stream.go:280",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43172,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G25",
+     "where": "google.golang.org/grpc.(*Server).serveStreams.func2 google.golang.org/grpc@v1.60.0/server.go:1021",
+     "kind": "resume",
+     "jump": false
+    }
+   ],
+   "passSide": [],
+   "outDiff": {
+    "common": 5,
+    "fail": [
+     "panic: send on closed channel",
+     "goroutine 25 [running]:",
+     "google.golang.org/grpc.(*Server).serveStreams.func2(0x400025c360)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1021 +0x118",
+     "google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders(0x40000daea0, {0x5baf38, 0x4000129170}, 0x4000258450, 0x40001291a0)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:603 +0x20e4"
+    ],
+    "pass": [
+     "panic: close of closed channel",
+     "goroutine 26 [running]:",
+     "google.golang.org/grpc.(*Server).stopServerWorkers(...)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:632",
+     "google.golang.org/grpc.(*Server).stop(0x40000fe1e0, 0x0)",
+     "\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1902 +0x290"
+    ]
+   },
+   "endFail": [
+    {
+     "read": 43058,
+     "tid": 27,
+     "who": "G26",
+     "where": "main.main.func2 /work/grpc/src/load/main.go:79",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43065,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43147,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43151,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G17",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43153,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:58",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43157,
+     "tid": 24,
+     "who": "G16",
+     "where": "google.golang.org/grpc.newClientStreamWithParams google.golang.org/grpc@v1.60.0/stream.go:280",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43172,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G16",
+     "where": "main.main.func1 /work/grpc/src/load/main.go:60",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 43175,
+     "tid": 24,
+     "who": "G25",
+     "where": "google.golang.org/grpc.(*Server).serveStreams.func2 google.golang.org/grpc@v1.60.0/server.go:1021",
+     "kind": "resume",
+     "jump": false
+    }
+   ],
+   "endPass": [
+    {
+     "read": 43058,
+     "tid": 27,
+     "who": "G26",
+     "where": "main.main.func2 /work/grpc/src/load/main.go:79",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43060,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 43061,
+     "tid": 27,
+     "who": "G26",
+     "where": "google.golang.org/grpc.(*Server).stopServerWorkers google.golang.org/grpc@v1.60.0/server.go:632",
+     "kind": "resume",
+     "jump": false
+    }
+   ],
+   "crashFail": [
+    "google.golang.org/grpc.(*Server).serveStreams.func2",
+    "google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders",
+    "google.golang.org/grpc/internal/transport.(*http2Server).HandleStreams",
+    "google.golang.org/grpc.(*Server).serveStreams",
+    "google.golang.org/grpc.(*Server).handleRawConn.func1"
+   ],
+   "crashPass": [
+    "google.golang.org/grpc.(*Server).stopServerWorkers",
+    "google.golang.org/grpc.(*Server).stop",
+    "google.golang.org/grpc.(*Server).Stop",
+    "main.main.func2"
+   ]
+  }
+ ],
+ "runs": 112,
+ "secs": 1222,
+ "hash": "bc10e4ccfb5d",
+ "reportFile": "/work/grpc/jobs/explain-20261202192626-ac66e7/run/report.json",
+ "textFile": "/work/grpc/jobs/explain-20261202192626-ac66e7/run/explain.txt",
+ "text": "WHY seed 26 fails  (panic: send on closed channel)\n  The failing run had 2078 clock jumps (each shifts when the kernel/runtime sees time pass, hence where preemptions land).\n  This failure is fragile: removing early jumps changes everything after them. Keeping the first 2045 jumps (up to read #42771) as context,\n  12 of the remaining ones are needed; removing any one of them changes the outcome. (112 runs, 1222 s)\n\n  THE RACE (from the crash stacks and the last steps before the failure):\n    crashing side : G25 at google.golang.org/grpc.(*Server).serveStreams.func2 google.golang.org/grpc@v1.60.0/server.go:1021   [crash stack: google.golang.org/grpc.(*Server).serveStreams.func2 < google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders < google.golang.org/grpc/internal/transport.(*http2Server).HandleStreams]\n    other side    : G26 at main.main.func2 /work/grpc/src/load/main.go:79  (last seen at #43058)\n    without jump #42868 the run ends with \"panic: close of closed channel\" in google.golang.org/grpc.(*Server).stopServerWorkers < google.golang.org/grpc.(*Server).stop < google.golang.org/grpc.(*Server).Stop: same two sides, other order.\n    Last steps before the failure (failing run):\n      #43058  G26     run     main.main.func2 /work/grpc/src/load/main.go:79\n      #43065  G26     run     google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218\n      #43147  G17     run     main.main.func1 /work/grpc/src/load/main.go:58\n      #43151  G17     run     main.main.func1 /work/grpc/src/load/main.go:60\n      #43153  G17     switched-out main.main.func1 /work/grpc/src/load/main.go:60\n      #43153  G16     run     main.main.func1 /work/grpc/src/load/main.go:58\n      #43157  G16     run     google.golang.org/grpc.newClientStreamWithParams google.golang.org/grpc@v1.60.0/stream.go:280\n      #43172  G16     run     main.main.func1 /work/grpc/src/load/main.go:60\n      #43175  G16     switched-out main.main.func1 /work/grpc/src/load/main.go:60\n      #43175  G25     resume  google.golang.org/grpc.(*Server).serveStreams.func2 google.golang.org/grpc@v1.60.0/server.go:1021\n    Same moment, run without jump #42868:\n      #43040  G16     switched-out main.main.func1 /work/grpc/src/load/main.go:60\n      #43040  G17     run     main.main.func1 /work/grpc/src/load/main.go:58\n      #43044  G17     run     main.main.func1 /work/grpc/src/load/main.go:60\n      #43075  G17     switched-out main.main.func1 /work/grpc/src/load/main.go:60\n      #43075  G16     run     main.main.func1 /work/grpc/src/load/main.go:58\n      #43079  G16     run     main.main.func1 /work/grpc/src/load/main.go:60\n      #43108  G16     switched-out main.main.func1 /work/grpc/src/load/main.go:60\n      #43108  G26     run     main.main.func2 /work/grpc/src/load/main.go:79\n      #43110  G26     run     google.golang.org/grpc/internal/transport.(*http2Server).Close google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:1218\n      #43111  G26     resume  google.golang.org/grpc.(*Server).stopServerWorkers google.golang.org/grpc@v1.60.0/server.go:632\n\n  Jump 1/6 at clock read #42868 — swapper/0 tid 0, kernel wasm_cpu_clock_get_monotonic<wasm_clocksource_read<random_get_entropy_fallback<add_interrupt_randomness (timer/scheduler path)\n    output so far ends with: \"round 0 gracefulstop after 1.003256988s ok=80\"\n    thread was in: ?\n    without it: panic: close of closed channel; runs split at read #42875; G16 switched-out at main.main.func1 /work/grpc/src/load/main.go:60\n\n  Jump 2/6 at clock read #42874 — prog tid 25, kernel wasm_cpu_clock_get_monotonic<wasm_clocksource_read<ktime_get<start_dl_timer (timer/scheduler path)\n    output so far ends with: \"round 0 gracefulstop after 1.003256988s ok=80\"\n    thread was in: runtime.usleep.abi0\n    without it: panic: close of closed channel; runs split at read #42927; G17 switched-out at main.main.func1 /work/grpc/src/load/main.go:60\n\n  Jump 3/6 at clock read #42965 — prog tid 27, syscall clock_gettime (the program read the clock)\n    output so far ends with: \"round 0 gracefulstop after 1.003256988s ok=80\"\n    thread was in: runtime.nanotime1.abi0\n    without it: panic: close of closed channel; runs split at read #42966; G17 switched-out at main.main.func1 /work/grpc/src/load/main.go:60\n\n  Jump 4/6 at clock read #42998 — prog tid 27, syscall epoll_pwait_6834 (the program read the clock)\n    output so far ends with: \"round 0 gracefulstop after 1.003256988s ok=80\"\n    thread was in: internal/runtime/syscall.Syscall6.abi0\n    without it: panic: close of closed channel; runs split at read #43031; G17 switched-out at main.main.func1 /work/grpc/src/load/main.go:60\n\n  Jump 5/6 at clock read #43038 — swapper/0 tid 0, kernel wasi_poll<wasm_idle<arch_cpu_idle<default_idle_call (timer/scheduler path)\n    output so far ends with: \"round 0 gracefulstop after 1.003256988s ok=80\"\n    thread was in: ?\n    without it: panic: close of closed channel; runs split at read #43051; G17 switched-out at main.main.func1 /work/grpc/src/load/main.go:60\n\n  Jump 6/6 at clock read #43057 — prog tid 27, syscall clock_gettime (the program read the clock)\n    output so far ends with: \"round 0 gracefulstop after 1.003256988s ok=80\"\n    thread was in: runtime.nanotime1.abi0\n    without it: panic: close of closed channel; runs split at read #43061; G17 switched-out at main.main.func1 /work/grpc/src/load/main.go:60\n\n  Side by side (jump #42998):\n    FAILING run\n      #43147  G17     runs    main.main.func1 /work/grpc/src/load/main.go:58\n      #43151  G17     runs    main.main.func1 /work/grpc/src/load/main.go:60\n      #43153  G17     switched-out main.main.func1 /work/grpc/src/load/main.go:60\n      #43153  G16     runs    main.main.func1 /work/grpc/src/load/main.go:58\n      #43157  G16     runs    google.golang.org/grpc.newClientStreamWithParams google.golang.org/grpc@v1.60.0/stream.go:280\n      #43172  G16     runs    main.main.func1 /work/grpc/src/load/main.go:60\n      #43175  G16     switched-out main.main.func1 /work/grpc/src/load/main.go:60\n      #43175  G25     resumes google.golang.org/grpc.(*Server).serveStreams.func2 google.golang.org/grpc@v1.60.0/server.go:1021\n    OTHER-OUTCOME run (jump removed: panic: close of closed channel)\n    output: after 5 identical lines\n      - panic: send on closed channel\n      - goroutine 25 [running]:\n      - google.golang.org/grpc.(*Server).serveStreams.func2(0x400025c360)\n      - \t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1021 +0x118\n      - google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders(0x40000daea0, {0x5baf38, 0x4000129170}, 0x4000258450, 0x40001291a0)\n      - \t/go/pkg/mod/google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:603 +0x20e4\n      + panic: close of closed channel\n      + goroutine 26 [running]:\n      + google.golang.org/grpc.(*Server).stopServerWorkers(...)\n      + \t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:632\n      + google.golang.org/grpc.(*Server).stop(0x40000fe1e0, 0x0)\n      + \t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1902 +0x290"
+}

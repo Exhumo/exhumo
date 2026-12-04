@@ -1,0 +1,20 @@
+{
+ "recorded": "from the vendor's public documentation examples, 2026-12; no request was sent to the vendor",
+ "contract": "PagerDuty REST POST /incidents/{id}/notes: {note:{content<=...}}; Authorization: Token token=...; From: a user email",
+ "docs": "https://developer.pagerduty.com/api-reference/3df2b685a0dbc-create-a-note-on-an-incident",
+ "url": "^https://api\\.pagerduty\\.com/incidents/[A-Z0-9]+/notes$",
+ "required": [
+  "note"
+ ],
+ "response": {
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+   "note": {
+    "id": "PWL7QXS",
+    "content": "\u2026",
+    "created_at": "2026-12-02T16:00:00Z"
+   }
+  }
+ }
+}

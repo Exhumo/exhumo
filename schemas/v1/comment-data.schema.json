@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/comment-data.schema.json",
+  "title": "machine-readable PR/issue comment block",
+  "description": "JSON inside the hidden `<!-- exhumo-data:v1 ... -->` HTML comment of every PR/issue comment the CI action writes. '<', '>' and '&' are \\u-escaped (they only occur inside JSON strings) so the JSON can never end the HTML comment.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "exhumo-comment/1"
+    },
+    "kind": {
+      "enum": [
+        "repro",
+        "verify"
+      ]
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "const": "exhumo"
+        },
+        "version": {
+          "type": "string"
+        },
+        "unkernel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clock": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": true
+    },
+    "ci": {
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "string"
+        },
+        "sha": {
+          "type": "string"
+        },
+        "runId": {
+          "type": "string"
+        },
+        "artifact": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "bundle": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uri": {
+          "type": "string"
+        },
+        "fetch": {
+          "type": "string"
+        },
+        "download": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "fetch"
+      ],
+      "additionalProperties": true
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pkg": {
+            "type": "string"
+          },
+          "test": {
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "reproduced",
+              "not-reproduced",
+              "fixed",
+              "not-fixed",
+              "inconclusive",
+              "unchanged"
+            ]
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fingerprint": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/hash12"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "imageSha256": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/sha256"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "params": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/params"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "replay": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rootCause": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string"
+                  },
+                  "line": {
+                    "type": "integer"
+                  },
+                  "function": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file",
+                  "line"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "failSeeds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runs": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pLuck": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "same": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fresh": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "pkg",
+          "test",
+          "verdict"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "untrusted": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "kind",
+    "tool",
+    "bundle",
+    "tests"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,15 @@
+{
+ "recorded": "from the vendor's public documentation examples, 2026-12; no request was sent to the vendor",
+ "contract": "Slack incoming webhook: POST JSON {text, blocks}; header <=150 plain_text; section text <=3000; <=50 blocks",
+ "docs": "https://api.slack.com/messaging/webhooks, https://api.slack.com/reference/block-kit/blocks",
+ "url": "^https://hooks\\.slack\\.com/services/",
+ "required": [
+  "text",
+  "blocks"
+ ],
+ "response": {
+  "status": 200,
+  "contentType": "text/plain",
+  "body": "ok"
+ }
+}

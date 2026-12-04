@@ -1,0 +1,3 @@
+{"data":[
+ {"id":"6b1f0c2e-0002","testCollectionId":"tc-1","repositoryId":"repo-1","name":"TestUDPv5_findnodeHandling","parentName":"github.com/ethereum/go-ethereum/p2p/discover","className":"github.com/ethereum/go-ethereum/p2p/discover","file":"","target":null,"variant":"","crossVariantId":null,"codeowners":[],"status":"flaky","statusSince":null,"quarantineState":"quarantined","quarantinedSince":"2026-11-25T10:00:00Z","labels":[],"url":"https://app.trunk.io/example/flaky-tests/test/6b1f0c2e-0002","ticket":null}
+],"nextCursor":null,"hasMore":false}

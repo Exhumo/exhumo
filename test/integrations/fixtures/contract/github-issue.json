@@ -1,0 +1,18 @@
+{
+ "recorded": "from the vendor's public documentation examples, 2026-12; no request was sent to the vendor",
+ "contract": "GitHub REST POST /repos/{owner}/{repo}/issues {title<=256, body}",
+ "docs": "https://docs.github.com/en/rest/issues/issues#create-an-issue",
+ "url": "^https://api\\.github\\.com/repos/[^/]+/[^/]+/issues$",
+ "required": [
+  "title",
+  "body"
+ ],
+ "response": {
+  "status": 201,
+  "contentType": "application/json",
+  "body": {
+   "number": 42,
+   "html_url": "https://github.com/acme/edge/issues/42"
+  }
+ }
+}

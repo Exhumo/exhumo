@@ -1,0 +1,8 @@
+{"seed":2,"rep":0,"clock":"exhumo-clock-1","status":"ok","match":false,"hash":"54566c79f524","exit":0,"sig":null,"tests":[],"secs":2.363,"cpu":0.426,"vms":429,"last":"PASS"}
+{"seed":4,"rep":0,"clock":"exhumo-clock-1","status":"ok","match":false,"hash":"54566c79f524","exit":0,"sig":null,"tests":[],"secs":1.256,"cpu":0.205,"vms":380,"last":"PASS"}
+{"seed":5,"rep":0,"clock":"exhumo-clock-1","status":"ok","match":false,"hash":"54566c79f524","exit":0,"sig":null,"tests":[],"secs":2.429,"cpu":0.452,"vms":463,"last":"PASS"}
+{"seed":6,"rep":0,"clock":"exhumo-clock-1","status":"ok","match":false,"hash":"54566c79f524","exit":0,"sig":null,"tests":[],"secs":1.117,"cpu":0.197,"vms":482,"last":"PASS"}
+{"seed":7,"rep":0,"clock":"exhumo-clock-1","status":"ok","match":false,"hash":"54566c79f524","exit":0,"sig":null,"tests":[],"secs":2.449,"cpu":0.409,"vms":442,"last":"PASS"}
+{"seed":8,"rep":0,"clock":"exhumo-clock-1","status":"ok","match":false,"hash":"54566c79f524","exit":0,"sig":null,"tests":[],"secs":1.367,"cpu":0.223,"vms":413,"last":"PASS"}
+{"seed":9,"rep":0,"clock":"exhumo-clock-1","status":"ok","match":false,"hash":"54566c79f524","exit":0,"sig":null,"tests":[],"secs":1.161,"cpu":0.178,"vms":451,"last":"PASS"}
+{"seed":10,"rep":0,"clock":"exhumo-clock-1","status":"ok","match":false,"hash":"54566c79f524","exit":0,"sig":null,"tests":[],"secs":1.088,"cpu":0.169,"vms":439,"last":"PASS"}

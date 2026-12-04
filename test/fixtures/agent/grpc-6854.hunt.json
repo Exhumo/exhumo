@@ -1,0 +1,109 @@
+{
+ "schema": "exhumo.hunt/1",
+ "exhumo": "0.2.1",
+ "ok": true,
+ "command": "hunt",
+ "exitCode": 1,
+ "state": "done",
+ "dir": "/work/grpc/jobs/hunt-20261202190332-46036f/run",
+ "results": "/work/grpc/jobs/hunt-20261202190332-46036f/run/results.jsonl",
+ "runs": 32,
+ "total": 32,
+ "fail": 18,
+ "matched": 1,
+ "oracle": true,
+ "failRate": 0.563,
+ "firstMatch": {
+  "seed": 26,
+  "status": "FAIL",
+  "hash": "bc10e4ccfb5d",
+  "sig": "panic: send on closed channel",
+  "tests": [],
+  "output": "/work/grpc/jobs/hunt-20261202190332-46036f/run/out/seed-26.txt",
+  "replay": "exhumo replay /work/grpc/img/grpc6854-buggy.cpio.gz --seed 26 --chaos 0.05 --jump 4 --expect bc10e4ccfb5d -- 1 1 4 1000"
+ },
+ "matchSeeds": [
+  26
+ ],
+ "failSeeds": [
+  1,
+  2,
+  3,
+  4,
+  10,
+  12,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26
+ ],
+ "byTest": {
+  "(no test name: crash/timeout)": [
+   1,
+   2,
+   3,
+   4,
+   10,
+   12,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ]
+ },
+ "bySignature": {
+  "panic: close of closed channel": [
+   1,
+   2,
+   3,
+   4,
+   10,
+   12,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "panic: send on closed channel": [
+   26
+  ]
+ },
+ "params": {
+  "mode": "boot",
+  "at": null,
+  "chaos": 0.05,
+  "jump": 4,
+  "step": 0.02,
+  "jitter": 1,
+  "mem": 256,
+  "kenv": ""
+ },
+ "snapshot": null,
+ "unkernel": "0.3.0-261129-61519ce",
+ "cpuSeconds": 36.6,
+ "wallSeconds": 566.6,
+ "errors": []
+}

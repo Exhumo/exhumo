@@ -1,0 +1,82 @@
+seed 2: FAIL hash 6514aa287864, 1350 clock reads, 67 jumps, signature "FAIL|--- FAIL: TestGetDialsOnce"
+replay of the recorded jump list: hash 6514aa287864 == (deterministic replay OK)
+no jumps at all: ok (passes)
+shortest failing prefix: 62 jumps (last at read 1246) after 9 runs
+global ddmin made no progress (removing any large chunk of jumps changes the failure): anchored mode
+  anchored on the first 46 jumps: last 16 -> 15 (94 runs)
+ddmin: 67 -> 15 essential jump(s) at clock read(s) [864, 920, 942, 971, 981, 1001, 1039, 1049, 1079, 1137, 1180, 1197, 1236, 1245, 1246] on top of 46 fixed context jumps (all before read 862) after 94 runs total (112 s)
+located run hash bb0f53df3a5e == minimal run (locator does not perturb)
+studying the last 6 of 15 essential jumps (closest to the failure; --max-essential to change)
+
+WHY seed 2 fails  (--- FAIL: TestGetDialsOnce)
+  The failing run had 67 clock jumps (each shifts when the kernel/runtime sees time pass, hence where preemptions land).
+  This failure is fragile: removing early jumps changes everything after them. Keeping the first 46 jumps (up to read #862) as context,
+  15 of the remaining ones are needed; removing any one of them changes the outcome. (101 runs, 134 s)
+
+  THE RACE (6/6 essential jumps lead to this same split):
+    G33 is switched out at  example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+    and before it runs again:
+      G6  run  example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21
+      G1  run  main.main ./_testmain.go:47
+    In the nearest passing run (jump #1137 removed) G33 is not interrupted there.
+
+  Jump 1/6 at clock read #1137 — prog tid 24, syscall clock_gettime (the program read the clock)
+    output so far ends with: "init: lo up"
+    thread was in: runtime.walltime.abi0  < example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34 < example.com/flaky-demo/registry.(*Registry).Get ./example.com/flaky-demo/registry/get_buggy.go:13
+    without it: PASS; runs split at read #1238; G33 switched-out at example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+
+  Jump 2/6 at clock read #1180 — prog tid 24, syscall clock_gettime (the program read the clock)
+    output so far ends with: "init: lo up"
+    thread was in: runtime.nanotime1.abi0
+    without it: PASS; runs split at read #1238; G33 switched-out at example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+
+  Jump 3/6 at clock read #1197 — prog tid 24, syscall clock_gettime (the program read the clock)
+    output so far ends with: "init: lo up"
+    thread was in: runtime.nanotime1.abi0
+    without it: PASS; runs split at read #1238; G33 switched-out at example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+
+  Jump 4/6 at clock read #1236 — prog tid 25, kernel wasm_cpu_clock_get_monotonic<wasm_clocksource_read<ktime_get<__hrtimer_cb_get_time (timer/scheduler path)
+    output so far ends with: "init: lo up"
+    thread was in: runtime.usleep.abi0
+    without it: PASS; runs split at read #1250; G33 switched-out at example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+
+  Jump 5/6 at clock read #1245 — prog tid 25, kernel wasm_cpu_clock_get_monotonic<wasm_clocksource_read<ktime_get<hrtimer_start_range_ns_user (timer/scheduler path)
+    output so far ends with: "init: lo up"
+    thread was in: runtime.usleep.abi0
+    without it: PASS; runs split at read #1250; G33 switched-out at example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+
+  Jump 6/6 at clock read #1246 — prog tid 25, syscall clock_gettime (the program read the clock)
+    output so far ends with: "init: lo up"
+    thread was in: runtime.nanotime1.abi0
+    without it: PASS; runs split at read #1250; G33 switched-out at example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+
+  Side by side (jump #1137):
+    FAILING run
+      #1256   G33     runs    example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34
+      #1258   G33     runs    example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+      #1262   G33     switched-out example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+      #1262   G6      runs    example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21
+      #1271   G6      switched-out example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21
+      #1271   G1      runs    main.main ./_testmain.go:47
+      #1279   G1      resumes main.main ./_testmain.go:47
+      #1280   G1      runs    main.main ./_testmain.go:47
+    PASSING run (jump removed: ok)
+      #1257   G38     runs    example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+      #1262   G38     switched-out example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+      #1262   G40     runs    example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34
+      #1264   G40     runs    example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+      #1269   G40     switched-out example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+      #1269   G42     runs    example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34
+      #1271   G42     runs    example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+      #1276   G42     switched-out example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+      #1276   G44     runs    example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34
+      #1278   G44     runs    example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+      #1283   G44     switched-out example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+      #1283   G46     runs    example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34
+      #1285   G46     runs    example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+      #1290   G46     switched-out example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35
+    output: after 1 identical lines
+      - --- FAIL: TestGetDialsOnce (0.03s)
+      -     registry_test.go:21: round 13: dialed 2 times, want 1
+      - FAIL
+      + PASS

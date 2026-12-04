@@ -1,0 +1,4411 @@
+{
+ "seed": 2,
+ "sig": "FAIL|--- FAIL: TestGetDialsOnce",
+ "budgetHit": false,
+ "jumpsBefore": 67,
+ "prefix": 62,
+ "fixed": 46,
+ "fixedUntil": 862,
+ "jumpsAfter": 15,
+ "min": [
+  864,
+  920,
+  942,
+  971,
+  981,
+  1001,
+  1039,
+  1049,
+  1079,
+  1137,
+  1180,
+  1197,
+  1236,
+  1245,
+  1246
+ ],
+ "essential": [
+  {
+   "read": 1137,
+   "why": "syscall clock_gettime (the program read the clock)",
+   "tid": 24,
+   "comm": "prog",
+   "outLines": 1,
+   "frames": [
+    {
+     "a": "0x89404",
+     "fn": "runtime.walltime.abi0",
+     "fl": "./runtime/sys_linux_arm64.s:293",
+     "s": "runtime.walltime.abi0 ./runtime/sys_linux_arm64.s:293"
+    },
+    {
+     "a": "0x844a8",
+     "fn": "time.runtimeNow",
+     "fl": "./runtime/time.go:23",
+     "s": "time.runtimeNow ./runtime/time.go:23"
+    },
+    {
+     "a": "0xa0d48",
+     "fn": "time.Now",
+     "fl": "./time/time.go:1341",
+     "s": "time.Now ./time/time.go:1341"
+    },
+    {
+     "a": "0x122e44",
+     "fn": "example.com/flaky-demo/registry.dial",
+     "fl": "./example.com/flaky-demo/registry/registry.go:34",
+     "s": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34"
+    },
+    {
+     "a": "0x122b48",
+     "fn": "example.com/flaky-demo/registry.(*Registry).Get",
+     "fl": "./example.com/flaky-demo/registry/get_buggy.go:13",
+     "s": "example.com/flaky-demo/registry.(*Registry).Get ./example.com/flaky-demo/registry/get_buggy.go:13"
+    },
+    {
+     "a": "0x123128",
+     "fn": "example.com/flaky-demo/registry.TestGetDialsOnce.func1",
+     "fl": "./example.com/flaky-demo/registry/registry_test.go:16",
+     "s": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16"
+    },
+    {
+     "a": "0x88410",
+     "fn": "runtime.goexit.abi0",
+     "fl": "./runtime/asm_arm64.s:1223",
+     "s": "runtime.goexit.abi0 ./runtime/asm_arm64.s:1223"
+    }
+   ],
+   "passStatus": "ok",
+   "passHash": "54566c79f524",
+   "passSig": "ok|",
+   "afterLine": "init: lo up",
+   "divergeAt": 1238,
+   "race": {
+    "victim": {
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "how": "switched-out",
+     "read": 1262
+    },
+    "interlopers": [
+     {
+      "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+      "who": [
+       "G6"
+      ]
+     },
+     {
+      "where": "main.main ./_testmain.go:47",
+      "who": [
+       "G1"
+      ]
+     }
+    ],
+    "resumes": null
+   },
+   "failSide": [
+    {
+     "read": 1256,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1258,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1279,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1280,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "passSide": [
+    {
+     "read": 1257,
+     "tid": 24,
+     "who": "G38",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G38",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1264,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1269,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1269,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1276,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1276,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1278,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1283,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1283,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1285,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1290,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1290,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1292,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1299,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1299,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1301,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1306,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1306,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1308,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1311,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1311,
+     "tid": 24,
+     "who": "G51",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1.deferwrap1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1313,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:19",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1314,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1316,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1317,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1319,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1323,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1323,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1326,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1327,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1329,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1332,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1332,
+     "tid": 24,
+     "who": "G55",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1334,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1336,
+     "tid": 24,
+     "who": "G58",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1338,
+     "tid": 24,
+     "who": "G58",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1341,
+     "tid": 24,
+     "who": "G58",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    }
+   ],
+   "outDiff": {
+    "common": 1,
+    "fail": [
+     "--- FAIL: TestGetDialsOnce (0.03s)",
+     "    registry_test.go:21: round 13: dialed 2 times, want 1",
+     "FAIL"
+    ],
+    "pass": [
+     "PASS"
+    ]
+   },
+   "endFail": [
+    {
+     "read": 1203,
+     "tid": 24,
+     "who": "G30",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1203,
+     "tid": 24,
+     "who": "G29",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1206,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1208,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1213,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1213,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1215,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1255,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "PREEMPTED",
+     "jump": false
+    },
+    {
+     "read": 1256,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1258,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1279,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1280,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "endPass": [
+    {
+     "read": 1519,
+     "tid": 24,
+     "who": "G96",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1521,
+     "tid": 24,
+     "who": "G96",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1526,
+     "tid": 24,
+     "who": "G96",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1526,
+     "tid": 24,
+     "who": "G98",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1528,
+     "tid": 24,
+     "who": "G98",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1533,
+     "tid": 24,
+     "who": "G98",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1533,
+     "tid": 24,
+     "who": "G100",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1535,
+     "tid": 24,
+     "who": "G100",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1538,
+     "tid": 24,
+     "who": "G100",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1538,
+     "tid": 24,
+     "who": "G99",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1.deferwrap1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1540,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:19",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1542,
+     "tid": 24,
+     "who": "G102",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1544,
+     "tid": 24,
+     "who": "G102",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1549,
+     "tid": 24,
+     "who": "G102",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1549,
+     "tid": 24,
+     "who": "G104",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1551,
+     "tid": 24,
+     "who": "G104",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "crashFail": [],
+   "crashPass": []
+  },
+  {
+   "read": 1180,
+   "why": "syscall clock_gettime (the program read the clock)",
+   "tid": 24,
+   "comm": "prog",
+   "outLines": 1,
+   "frames": [
+    {
+     "a": "0x894e4",
+     "fn": "runtime.nanotime1.abi0",
+     "fl": "./runtime/sys_linux_arm64.s:377",
+     "s": "runtime.nanotime1.abi0 ./runtime/sys_linux_arm64.s:377"
+    },
+    {
+     "a": "0x5362c",
+     "fn": "runtime.findRunnable",
+     "fl": "./runtime/proc.go:3340",
+     "s": "runtime.findRunnable ./runtime/proc.go:3340"
+    },
+    {
+     "a": "0x55980",
+     "fn": "runtime.schedule",
+     "fl": "./runtime/proc.go:4072",
+     "s": "runtime.schedule ./runtime/proc.go:4072"
+    },
+    {
+     "a": "0x55e5c",
+     "fn": "runtime.park_m",
+     "fl": "./runtime/proc.go:4201",
+     "s": "runtime.park_m ./runtime/proc.go:4201"
+    },
+    {
+     "a": "0x86030",
+     "fn": "runtime.mcall",
+     "fl": "./runtime/asm_arm64.s:193",
+     "s": "runtime.mcall ./runtime/asm_arm64.s:193"
+    }
+   ],
+   "passStatus": "ok",
+   "passHash": "54566c79f524",
+   "passSig": "ok|",
+   "afterLine": "init: lo up",
+   "divergeAt": 1238,
+   "race": {
+    "victim": {
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "how": "switched-out",
+     "read": 1262
+    },
+    "interlopers": [
+     {
+      "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+      "who": [
+       "G6"
+      ]
+     },
+     {
+      "where": "main.main ./_testmain.go:47",
+      "who": [
+       "G1"
+      ]
+     }
+    ],
+    "resumes": null
+   },
+   "failSide": [
+    {
+     "read": 1256,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1258,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1279,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1280,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "passSide": [
+    {
+     "read": 1257,
+     "tid": 24,
+     "who": "G38",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G38",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1264,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1269,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1269,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1276,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1276,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1278,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1283,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1283,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1285,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1290,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1290,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1292,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1299,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1299,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1301,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1306,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1306,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1308,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1311,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1311,
+     "tid": 24,
+     "who": "G51",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1.deferwrap1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1313,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:19",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1314,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1316,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1317,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1319,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1323,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1323,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1326,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1327,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1329,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1332,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1332,
+     "tid": 24,
+     "who": "G55",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1334,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1336,
+     "tid": 24,
+     "who": "G58",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1338,
+     "tid": 24,
+     "who": "G58",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1341,
+     "tid": 24,
+     "who": "G58",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    }
+   ],
+   "outDiff": {
+    "common": 1,
+    "fail": [
+     "--- FAIL: TestGetDialsOnce (0.03s)",
+     "    registry_test.go:21: round 13: dialed 2 times, want 1",
+     "FAIL"
+    ],
+    "pass": [
+     "PASS"
+    ]
+   },
+   "endFail": [
+    {
+     "read": 1203,
+     "tid": 24,
+     "who": "G30",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1203,
+     "tid": 24,
+     "who": "G29",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1206,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1208,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1213,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1213,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1215,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1255,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "PREEMPTED",
+     "jump": false
+    },
+    {
+     "read": 1256,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1258,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1279,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1280,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "endPass": [
+    {
+     "read": 1519,
+     "tid": 24,
+     "who": "G96",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1521,
+     "tid": 24,
+     "who": "G96",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1526,
+     "tid": 24,
+     "who": "G96",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1526,
+     "tid": 24,
+     "who": "G98",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1528,
+     "tid": 24,
+     "who": "G98",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1533,
+     "tid": 24,
+     "who": "G98",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1533,
+     "tid": 24,
+     "who": "G100",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1535,
+     "tid": 24,
+     "who": "G100",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1538,
+     "tid": 24,
+     "who": "G100",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1538,
+     "tid": 24,
+     "who": "G99",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1.deferwrap1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1540,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:19",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1542,
+     "tid": 24,
+     "who": "G102",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1544,
+     "tid": 24,
+     "who": "G102",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1549,
+     "tid": 24,
+     "who": "G102",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1549,
+     "tid": 24,
+     "who": "G104",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1551,
+     "tid": 24,
+     "who": "G104",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "crashFail": [],
+   "crashPass": []
+  },
+  {
+   "read": 1197,
+   "why": "syscall clock_gettime (the program read the clock)",
+   "tid": 24,
+   "comm": "prog",
+   "outLines": 1,
+   "frames": [
+    {
+     "a": "0x894e4",
+     "fn": "runtime.nanotime1.abi0",
+     "fl": "./runtime/sys_linux_arm64.s:377",
+     "s": "runtime.nanotime1.abi0 ./runtime/sys_linux_arm64.s:377"
+    },
+    {
+     "a": "0x5362c",
+     "fn": "runtime.findRunnable",
+     "fl": "./runtime/proc.go:3340",
+     "s": "runtime.findRunnable ./runtime/proc.go:3340"
+    },
+    {
+     "a": "0x55980",
+     "fn": "runtime.schedule",
+     "fl": "./runtime/proc.go:4072",
+     "s": "runtime.schedule ./runtime/proc.go:4072"
+    },
+    {
+     "a": "0x55e5c",
+     "fn": "runtime.park_m",
+     "fl": "./runtime/proc.go:4201",
+     "s": "runtime.park_m ./runtime/proc.go:4201"
+    },
+    {
+     "a": "0x86030",
+     "fn": "runtime.mcall",
+     "fl": "./runtime/asm_arm64.s:193",
+     "s": "runtime.mcall ./runtime/asm_arm64.s:193"
+    }
+   ],
+   "passStatus": "ok",
+   "passHash": "54566c79f524",
+   "passSig": "ok|",
+   "afterLine": "init: lo up",
+   "divergeAt": 1238,
+   "race": {
+    "victim": {
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "how": "switched-out",
+     "read": 1262
+    },
+    "interlopers": [
+     {
+      "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+      "who": [
+       "G6"
+      ]
+     },
+     {
+      "where": "main.main ./_testmain.go:47",
+      "who": [
+       "G1"
+      ]
+     }
+    ],
+    "resumes": null
+   },
+   "failSide": [
+    {
+     "read": 1256,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1258,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1279,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1280,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "passSide": [
+    {
+     "read": 1257,
+     "tid": 24,
+     "who": "G38",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G38",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1264,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1269,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1269,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1276,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1276,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1278,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1283,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1283,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1285,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1290,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1290,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1292,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1299,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1299,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1301,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1306,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1306,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1308,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1311,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1311,
+     "tid": 24,
+     "who": "G51",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1.deferwrap1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1313,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:19",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1314,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1316,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1317,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1319,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1323,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1323,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1326,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1327,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1329,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1332,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1332,
+     "tid": 24,
+     "who": "G55",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1334,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1336,
+     "tid": 24,
+     "who": "G58",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1338,
+     "tid": 24,
+     "who": "G58",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1341,
+     "tid": 24,
+     "who": "G58",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    }
+   ],
+   "outDiff": {
+    "common": 1,
+    "fail": [
+     "--- FAIL: TestGetDialsOnce (0.03s)",
+     "    registry_test.go:21: round 13: dialed 2 times, want 1",
+     "FAIL"
+    ],
+    "pass": [
+     "PASS"
+    ]
+   },
+   "endFail": [
+    {
+     "read": 1203,
+     "tid": 24,
+     "who": "G30",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1203,
+     "tid": 24,
+     "who": "G29",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1206,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1208,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1213,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1213,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1215,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1255,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "PREEMPTED",
+     "jump": false
+    },
+    {
+     "read": 1256,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1258,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1279,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1280,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "endPass": [
+    {
+     "read": 1519,
+     "tid": 24,
+     "who": "G96",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1521,
+     "tid": 24,
+     "who": "G96",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1526,
+     "tid": 24,
+     "who": "G96",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1526,
+     "tid": 24,
+     "who": "G98",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1528,
+     "tid": 24,
+     "who": "G98",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1533,
+     "tid": 24,
+     "who": "G98",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1533,
+     "tid": 24,
+     "who": "G100",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1535,
+     "tid": 24,
+     "who": "G100",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1538,
+     "tid": 24,
+     "who": "G100",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1538,
+     "tid": 24,
+     "who": "G99",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1.deferwrap1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1540,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:19",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1542,
+     "tid": 24,
+     "who": "G102",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1544,
+     "tid": 24,
+     "who": "G102",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1549,
+     "tid": 24,
+     "who": "G102",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1549,
+     "tid": 24,
+     "who": "G104",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1551,
+     "tid": 24,
+     "who": "G104",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "crashFail": [],
+   "crashPass": []
+  },
+  {
+   "read": 1236,
+   "why": "kernel wasm_cpu_clock_get_monotonic<wasm_clocksource_read<ktime_get<__hrtimer_cb_get_time (timer/scheduler path)",
+   "tid": 25,
+   "comm": "prog",
+   "outLines": 1,
+   "frames": [
+    {
+     "a": "0x89218",
+     "fn": "runtime.usleep.abi0",
+     "fl": "./runtime/sys_linux_arm64.s:139",
+     "s": "runtime.usleep.abi0 ./runtime/sys_linux_arm64.s:139"
+    },
+    {
+     "a": "0x50b44",
+     "fn": "runtime.mstart1",
+     "fl": "./runtime/proc.go:1887",
+     "s": "runtime.mstart1 ./runtime/proc.go:1887"
+    },
+    {
+     "a": "0x50a74",
+     "fn": "runtime.mstart0",
+     "fl": "./runtime/proc.go:1840",
+     "s": "runtime.mstart0 ./runtime/proc.go:1840"
+    },
+    {
+     "a": "0x85fbc",
+     "fn": "runtime.mstart.abi0",
+     "fl": "./runtime/asm_arm64.s:129",
+     "s": "runtime.mstart.abi0 ./runtime/asm_arm64.s:129"
+    },
+    {
+     "a": "0x8993c",
+     "fn": "runtime.clone.abi0",
+     "fl": "./runtime/sys_linux_arm64.s:715",
+     "s": "runtime.clone.abi0 ./runtime/sys_linux_arm64.s:715"
+    }
+   ],
+   "passStatus": "ok",
+   "passHash": "54566c79f524",
+   "passSig": "ok|",
+   "afterLine": "init: lo up",
+   "divergeAt": 1250,
+   "race": {
+    "victim": {
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "how": "switched-out",
+     "read": 1262
+    },
+    "interlopers": [
+     {
+      "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+      "who": [
+       "G6"
+      ]
+     },
+     {
+      "where": "main.main ./_testmain.go:47",
+      "who": [
+       "G1"
+      ]
+     }
+    ],
+    "resumes": null
+   },
+   "failSide": [
+    {
+     "read": 1256,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1258,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1279,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1280,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "passSide": [
+    {
+     "read": 1278,
+     "tid": 24,
+     "who": "G36",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1280,
+     "tid": 24,
+     "who": "G36",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1283,
+     "tid": 24,
+     "who": "G36",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1283,
+     "tid": 24,
+     "who": "G35",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1.deferwrap1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1285,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:19",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1287,
+     "tid": 24,
+     "who": "G38",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1289,
+     "tid": 24,
+     "who": "G38",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1294,
+     "tid": 24,
+     "who": "G38",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1294,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1296,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1301,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1301,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1303,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1308,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1308,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1310,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1315,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1315,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1317,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1322,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1322,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1324,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1329,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1329,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1331,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1338,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1338,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1340,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1343,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1343,
+     "tid": 24,
+     "who": "G51",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1.deferwrap1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1345,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:19",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1346,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1348,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1349,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1351,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1355,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1355,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1358,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1359,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1361,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "outDiff": {
+    "common": 1,
+    "fail": [
+     "--- FAIL: TestGetDialsOnce (0.03s)",
+     "    registry_test.go:21: round 13: dialed 2 times, want 1",
+     "FAIL"
+    ],
+    "pass": [
+     "PASS"
+    ]
+   },
+   "endFail": [
+    {
+     "read": 1203,
+     "tid": 24,
+     "who": "G30",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1203,
+     "tid": 24,
+     "who": "G29",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1206,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1208,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1213,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1213,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1215,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1255,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "PREEMPTED",
+     "jump": false
+    },
+    {
+     "read": 1256,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1258,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1279,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1280,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "endPass": [
+    {
+     "read": 1525,
+     "tid": 24,
+     "who": "G88",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1525,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1527,
+     "tid": 24,
+     "who": "G90",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1529,
+     "tid": 24,
+     "who": "G90",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1532,
+     "tid": 24,
+     "who": "G90",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1532,
+     "tid": 24,
+     "who": "G89",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1534,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1536,
+     "tid": 24,
+     "who": "G92",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1538,
+     "tid": 24,
+     "who": "G92",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1541,
+     "tid": 24,
+     "who": "G92",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1541,
+     "tid": 24,
+     "who": "G91",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1544,
+     "tid": 24,
+     "who": "G94",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1546,
+     "tid": 24,
+     "who": "G94",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1551,
+     "tid": 24,
+     "who": "G94",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1551,
+     "tid": 24,
+     "who": "G96",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1553,
+     "tid": 24,
+     "who": "G96",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "crashFail": [],
+   "crashPass": []
+  },
+  {
+   "read": 1245,
+   "why": "kernel wasm_cpu_clock_get_monotonic<wasm_clocksource_read<ktime_get<hrtimer_start_range_ns_user (timer/scheduler path)",
+   "tid": 25,
+   "comm": "prog",
+   "outLines": 1,
+   "frames": [
+    {
+     "a": "0x89218",
+     "fn": "runtime.usleep.abi0",
+     "fl": "./runtime/sys_linux_arm64.s:139",
+     "s": "runtime.usleep.abi0 ./runtime/sys_linux_arm64.s:139"
+    },
+    {
+     "a": "0x50b44",
+     "fn": "runtime.mstart1",
+     "fl": "./runtime/proc.go:1887",
+     "s": "runtime.mstart1 ./runtime/proc.go:1887"
+    },
+    {
+     "a": "0x50a74",
+     "fn": "runtime.mstart0",
+     "fl": "./runtime/proc.go:1840",
+     "s": "runtime.mstart0 ./runtime/proc.go:1840"
+    },
+    {
+     "a": "0x85fbc",
+     "fn": "runtime.mstart.abi0",
+     "fl": "./runtime/asm_arm64.s:129",
+     "s": "runtime.mstart.abi0 ./runtime/asm_arm64.s:129"
+    },
+    {
+     "a": "0x8993c",
+     "fn": "runtime.clone.abi0",
+     "fl": "./runtime/sys_linux_arm64.s:715",
+     "s": "runtime.clone.abi0 ./runtime/sys_linux_arm64.s:715"
+    }
+   ],
+   "passStatus": "ok",
+   "passHash": "54566c79f524",
+   "passSig": "ok|",
+   "afterLine": "init: lo up",
+   "divergeAt": 1250,
+   "race": {
+    "victim": {
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "how": "switched-out",
+     "read": 1262
+    },
+    "interlopers": [
+     {
+      "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+      "who": [
+       "G6"
+      ]
+     },
+     {
+      "where": "main.main ./_testmain.go:47",
+      "who": [
+       "G1"
+      ]
+     }
+    ],
+    "resumes": null
+   },
+   "failSide": [
+    {
+     "read": 1256,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1258,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1279,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1280,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "passSide": [
+    {
+     "read": 1278,
+     "tid": 24,
+     "who": "G36",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1280,
+     "tid": 24,
+     "who": "G36",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1283,
+     "tid": 24,
+     "who": "G36",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1283,
+     "tid": 24,
+     "who": "G35",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1.deferwrap1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1285,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:19",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1287,
+     "tid": 24,
+     "who": "G38",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1289,
+     "tid": 24,
+     "who": "G38",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1294,
+     "tid": 24,
+     "who": "G38",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1294,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1296,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1301,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1301,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1303,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1308,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1308,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1310,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1315,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1315,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1317,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1322,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1322,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1324,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1329,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1329,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1331,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1338,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1338,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1340,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1343,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1343,
+     "tid": 24,
+     "who": "G51",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1.deferwrap1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1345,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:19",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1346,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1348,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1349,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1351,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1355,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1355,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1358,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1359,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1361,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "outDiff": {
+    "common": 1,
+    "fail": [
+     "--- FAIL: TestGetDialsOnce (0.03s)",
+     "    registry_test.go:21: round 13: dialed 2 times, want 1",
+     "FAIL"
+    ],
+    "pass": [
+     "PASS"
+    ]
+   },
+   "endFail": [
+    {
+     "read": 1203,
+     "tid": 24,
+     "who": "G30",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1203,
+     "tid": 24,
+     "who": "G29",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1206,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1208,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1213,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1213,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1215,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1255,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "PREEMPTED",
+     "jump": false
+    },
+    {
+     "read": 1256,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1258,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1279,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1280,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "endPass": [
+    {
+     "read": 1525,
+     "tid": 24,
+     "who": "G88",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1525,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1527,
+     "tid": 24,
+     "who": "G90",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1529,
+     "tid": 24,
+     "who": "G90",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1532,
+     "tid": 24,
+     "who": "G90",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1532,
+     "tid": 24,
+     "who": "G89",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1534,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1536,
+     "tid": 24,
+     "who": "G92",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1538,
+     "tid": 24,
+     "who": "G92",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1541,
+     "tid": 24,
+     "who": "G92",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1541,
+     "tid": 24,
+     "who": "G91",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1544,
+     "tid": 24,
+     "who": "G94",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1546,
+     "tid": 24,
+     "who": "G94",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1551,
+     "tid": 24,
+     "who": "G94",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1551,
+     "tid": 24,
+     "who": "G96",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1553,
+     "tid": 24,
+     "who": "G96",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "crashFail": [],
+   "crashPass": []
+  },
+  {
+   "read": 1246,
+   "why": "syscall clock_gettime (the program read the clock)",
+   "tid": 25,
+   "comm": "prog",
+   "outLines": 1,
+   "frames": [
+    {
+     "a": "0x894e4",
+     "fn": "runtime.nanotime1.abi0",
+     "fl": "./runtime/sys_linux_arm64.s:377",
+     "s": "runtime.nanotime1.abi0 ./runtime/sys_linux_arm64.s:377"
+    },
+    {
+     "a": "0x50b44",
+     "fn": "runtime.mstart1",
+     "fl": "./runtime/proc.go:1887",
+     "s": "runtime.mstart1 ./runtime/proc.go:1887"
+    },
+    {
+     "a": "0x50a74",
+     "fn": "runtime.mstart0",
+     "fl": "./runtime/proc.go:1840",
+     "s": "runtime.mstart0 ./runtime/proc.go:1840"
+    },
+    {
+     "a": "0x85fbc",
+     "fn": "runtime.mstart.abi0",
+     "fl": "./runtime/asm_arm64.s:129",
+     "s": "runtime.mstart.abi0 ./runtime/asm_arm64.s:129"
+    },
+    {
+     "a": "0x8993c",
+     "fn": "runtime.clone.abi0",
+     "fl": "./runtime/sys_linux_arm64.s:715",
+     "s": "runtime.clone.abi0 ./runtime/sys_linux_arm64.s:715"
+    }
+   ],
+   "passStatus": "ok",
+   "passHash": "54566c79f524",
+   "passSig": "ok|",
+   "afterLine": "init: lo up",
+   "divergeAt": 1250,
+   "race": {
+    "victim": {
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "how": "switched-out",
+     "read": 1262
+    },
+    "interlopers": [
+     {
+      "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+      "who": [
+       "G6"
+      ]
+     },
+     {
+      "where": "main.main ./_testmain.go:47",
+      "who": [
+       "G1"
+      ]
+     }
+    ],
+    "resumes": null
+   },
+   "failSide": [
+    {
+     "read": 1256,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1258,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1279,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1280,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "passSide": [
+    {
+     "read": 1278,
+     "tid": 24,
+     "who": "G36",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1280,
+     "tid": 24,
+     "who": "G36",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1283,
+     "tid": 24,
+     "who": "G36",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1283,
+     "tid": 24,
+     "who": "G35",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1.deferwrap1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1285,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:19",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1287,
+     "tid": 24,
+     "who": "G38",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1289,
+     "tid": 24,
+     "who": "G38",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1294,
+     "tid": 24,
+     "who": "G38",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1294,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1296,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1301,
+     "tid": 24,
+     "who": "G40",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1301,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1303,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1308,
+     "tid": 24,
+     "who": "G42",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1308,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1310,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1315,
+     "tid": 24,
+     "who": "G44",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1315,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1317,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1322,
+     "tid": 24,
+     "who": "G46",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1322,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1324,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1329,
+     "tid": 24,
+     "who": "G48",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1329,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1331,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1338,
+     "tid": 24,
+     "who": "G50",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1338,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1340,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1343,
+     "tid": 24,
+     "who": "G52",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1343,
+     "tid": 24,
+     "who": "G51",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1.deferwrap1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1345,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:19",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1346,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1348,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1349,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1351,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1355,
+     "tid": 24,
+     "who": "G54",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1355,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1358,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1359,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1361,
+     "tid": 24,
+     "who": "G56",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "outDiff": {
+    "common": 1,
+    "fail": [
+     "--- FAIL: TestGetDialsOnce (0.03s)",
+     "    registry_test.go:21: round 13: dialed 2 times, want 1",
+     "FAIL"
+    ],
+    "pass": [
+     "PASS"
+    ]
+   },
+   "endFail": [
+    {
+     "read": 1203,
+     "tid": 24,
+     "who": "G30",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1203,
+     "tid": 24,
+     "who": "G29",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1206,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1208,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1213,
+     "tid": 24,
+     "who": "G32",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1213,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1215,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1255,
+     "tid": 24,
+     "who": "G34",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "PREEMPTED",
+     "jump": false
+    },
+    {
+     "read": 1256,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1258,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G33",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1262,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:21",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1271,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1279,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1280,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:47",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "endPass": [
+    {
+     "read": 1525,
+     "tid": 24,
+     "who": "G88",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1525,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1527,
+     "tid": 24,
+     "who": "G90",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1529,
+     "tid": 24,
+     "who": "G90",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1532,
+     "tid": 24,
+     "who": "G90",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1532,
+     "tid": 24,
+     "who": "G89",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1534,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1536,
+     "tid": 24,
+     "who": "G92",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1538,
+     "tid": 24,
+     "who": "G92",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1541,
+     "tid": 24,
+     "who": "G92",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1541,
+     "tid": 24,
+     "who": "G91",
+     "where": "example.com/flaky-demo/registry.TestGetDialsOnce.func1 ./example.com/flaky-demo/registry/registry_test.go:16",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1544,
+     "tid": 24,
+     "who": "G94",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1546,
+     "tid": 24,
+     "who": "G94",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1551,
+     "tid": 24,
+     "who": "G94",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1551,
+     "tid": 24,
+     "who": "G96",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:34",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1553,
+     "tid": 24,
+     "who": "G96",
+     "where": "example.com/flaky-demo/registry.dial ./example.com/flaky-demo/registry/registry.go:35",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "crashFail": [],
+   "crashPass": []
+  }
+ ],
+ "runs": 101,
+ "secs": 134
+}

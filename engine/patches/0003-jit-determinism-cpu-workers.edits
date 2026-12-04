@@ -1,0 +1,27 @@
+# Exhumo fork of unkernel 0.3.0-261129-61519ce, patch 0003: JIT determinism in the minified JIT host copies
+# Files: dist/_chunks/node.mjs and dist/web.mjs (unkernel's JavaScript SDK, MIT; notices unchanged)
+#
+# The same two edits as 0002, in the minified copies of the JIT host that the SDK embeds as worker sources (the Node
+# CPU and kernel workers in _chunks/node.mjs, the web CPU and kernel workers in web.mjs; 3 copies per file). The SMP
+# engine (lib/smp/detsmp.mjs) runs the CPU-worker copy in-thread, the share viewer runs web.mjs in the browser.
+# These lines are 12 KB to 540 KB long, so a unified diff would not be reviewable: this file uses Exhumo's edit
+# format (engine/apply.mjs): "replace <file> <count>" then one "-" line (exact text, must occur <count> times) and one
+# "+" line (its replacement); "delete <file> <sha256>" removes a file whose content has that hash.
+#
+# Origin: lib/patch-unkernel.mjs (JIT_EDITS, node.mjs/web.mjs part); same bytes as that script produced.
+
+# 1. the nudge's patience counter counts nudges (no performance.now() read)
+replace dist/_chunks/node.mjs 3
+-#v(){let e=performance.now();this.stats.collected
++#v(){let e=this.stats.gcNudges;this.stats.collected
+replace dist/web.mjs 3
+-#v(){let e=performance.now();this.stats.collected
++#v(){let e=this.stats.gcNudges;this.stats.collected
+
+# 2. compile() never refuses (the refusal depends on GC timing)
+replace dist/_chunks/node.mjs 3
+-i.retained>=this.#s)return
++!1&&i.retained>=this.#s)return
+replace dist/web.mjs 3
+-i.retained>=this.#s)return
++!1&&i.retained>=this.#s)return

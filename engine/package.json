@@ -1,0 +1,23 @@
+{
+  "name": "@exhumo/engine",
+  "version": "0.3.0-261129-61519ce-exhumo.1",
+  "private": true,
+  "description": "Exhumo's engine layer: frozen fork of unkernel (vendored upstream tarball + patch series), the SMP kernel rewriter, and the interface Exhumo's own layer uses (docs/engine-interface.md)",
+  "type": "module",
+  "license": "Apache-2.0 AND MIT AND GPL-2.0-only",
+  "exports": {
+    ".": "./index.mjs",
+    "./apply": "./apply.mjs",
+    "./tar": "./tar.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "apply.mjs",
+    "tar.mjs",
+    "fork.json",
+    "smp",
+    "patches",
+    "gpl",
+    "upstream"
+  ]
+}

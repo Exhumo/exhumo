@@ -1,0 +1,29 @@
+{
+  "event": {
+    "id": "01FSW3D6JQB8NQ5X5Y7Z8A9B0C",
+    "event_type": "incident.triggered",
+    "resource_type": "incident",
+    "occurred_at": "2026-12-02T09:24:10.000Z",
+    "agent": { "html_url": "https://example.pagerduty.com/services/PSV1234", "id": "PSV1234", "self": "https://api.pagerduty.com/services/PSV1234", "summary": "edge-gateway", "type": "service_reference" },
+    "client": null,
+    "data": {
+      "id": "Q2ABCDEF0GHIJK",
+      "type": "incident",
+      "self": "https://api.pagerduty.com/incidents/Q2ABCDEF0GHIJK",
+      "html_url": "https://example.pagerduty.com/incidents/Q2ABCDEF0GHIJK",
+      "number": 1417,
+      "status": "triggered",
+      "incident_key": "9b2f7e1c4d5a",
+      "created_at": "2026-12-02T09:24:10Z",
+      "title": "edge-gateway: 5xx rate above 2% (pod restarts)",
+      "service": { "html_url": "https://example.pagerduty.com/services/PSV1234", "id": "PSV1234", "self": "https://api.pagerduty.com/services/PSV1234", "summary": "edge-gateway", "type": "service_reference" },
+      "assignees": [ { "html_url": "https://example.pagerduty.com/users/PU5678", "id": "PU5678", "self": "https://api.pagerduty.com/users/PU5678", "summary": "On-call Engineer", "type": "user_reference" } ],
+      "escalation_policy": { "html_url": "https://example.pagerduty.com/escalation_policies/PEP901", "id": "PEP901", "self": "https://api.pagerduty.com/escalation_policies/PEP901", "summary": "Edge on-call", "type": "escalation_policy_reference" },
+      "teams": [],
+      "priority": { "html_url": "https://example.pagerduty.com/account/incident_priorities", "id": "PPRI1", "self": "https://api.pagerduty.com/priorities/PPRI1", "summary": "P2", "type": "priority" },
+      "urgency": "high",
+      "conference_bridge": null,
+      "resolve_reason": null
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# one test per line; trailing "# key=value" metadata is optional
+./internal/queue TestDrainConcurrent   # rate=0.002
+github.com/acme/svc/internal/cache.TestEvictRace
+tests/test_client.py::test_reconnect
+test/upload.test.js
+TestRootFlake

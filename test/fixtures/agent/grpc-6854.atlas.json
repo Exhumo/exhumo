@@ -1,0 +1,248 @@
+{
+ "schema": "exhumo.atlas/1",
+ "exhumo": "0.2.1",
+ "ok": true,
+ "command": "atlas",
+ "exitCode": 0,
+ "query": {
+  "lang": "go",
+  "kind": "go",
+  "msgClass": "panic: send on closed channel",
+  "frames": [
+   "grpc.Server.serveStreams.func",
+   "transport.http2Server.operateHeaders"
+  ],
+  "goroutines": 1,
+  "versions": {}
+ },
+ "verdict": "known family",
+ "matches": [
+  {
+   "id": "grpc-go#6854",
+   "score": 0.821,
+   "parts": {
+    "msg": 1,
+    "frames": 0.762,
+    "modules": 1,
+    "tfidf": 0.722,
+    "test": 0
+   },
+   "sig": "bc9937039ddf",
+   "title": "grpc-go #6854: panic: send on closed channel after GracefulStop",
+   "visibility": "public",
+   "status": "fixed",
+   "library": {
+    "module": "google.golang.org/grpc",
+    "affected": {
+     "firstBad": null,
+     "lastBadSeen": "v1.60.0",
+     "firstFixed": "v1.60.1"
+    },
+    "fixCommit": "6e384cfd",
+    "fixRef": "grpc-go #6856 (cherry-picked to v1.60.x as #6864)"
+   },
+   "issue": {
+    "ref": "grpc-go #6854",
+    "url": "https://github.com/grpc/grpc-go/issues/6854"
+   },
+   "replay": {
+    "image": "grpc6854-buggy.cpio.gz",
+    "digest": "sha256:80f16b32ca7b2ab8867f0a00024a4ed2d6ca047d88341db23337ce4ebbbcc179",
+    "seed": 138,
+    "args": [
+     "1",
+     "1",
+     "4",
+     "1000"
+    ],
+    "hash": "860a2ea8aa97",
+    "clock": "exhumo-clock-1",
+    "version": "v1.60.0",
+    "verified": "published gallery"
+   },
+   "fixCheck": {
+    "fixedImage": "grpc6854-fixed.cpio.gz",
+    "digest": "sha256:62342e96b133557d007d5088d9362aafbeb8c63f4de8875991cf7163e7716380",
+    "seeds": 101,
+    "failed": 0
+   },
+   "siblings": [
+    {
+     "family": "grpc-go#6854/sibling:stopServerWorkers-close-closed",
+     "relation": "same race, other order (explain ddmin)",
+     "fixKills": true,
+     "fixKillsEvidence": "refs.json fixed image: 0/101 seeds fail; buggy: 81 close-of-closed"
+    },
+    {
+     "family": "grpc-go/hang:shutdown-did-not-return",
+     "relation": "same scenario space",
+     "fixKills": null
+    }
+   ],
+   "prior": {
+    "kind": "harness-args",
+    "harness": "real-bug program (examples/real-bugs/grpc-go-6854)",
+    "args": [
+     "1",
+     "1",
+     "4",
+     "1000"
+    ],
+    "clock": {
+     "model": "exhumo-clock-1",
+     "mode": "boot",
+     "chaos": 0.05,
+     "jump": 4,
+     "step": 0.02,
+     "jitter": 1,
+     "mem": 256
+    }
+   }
+  },
+  {
+   "id": "gobench:nonblocking-serving-3068",
+   "score": 0.279,
+   "parts": {
+    "msg": 1,
+    "frames": 0.081,
+    "modules": 0,
+    "tfidf": 0.078,
+    "test": 0
+   },
+   "sig": "3caced40c2aa",
+   "title": "GoBench/GoKer serving #3068: Go-Specific (Misuse channel)",
+   "visibility": "public",
+   "status": "benchmark",
+   "library": {
+    "module": "goker/nonblocking/serving/3068",
+    "upstream": "serving",
+    "affected": {}
+   },
+   "replay": {
+    "image": "bench/img/nonblocking-serving-3068.cpio.gz",
+    "digest": "sha256:915f2e0f17d4d89b64cd0fa2fab6c225b4f118229ebd4ec9d649fbc9907442d8",
+    "seed": 1,
+    "args": [
+     "-test.v",
+     "-test.timeout",
+     "30s"
+    ],
+    "hash": "6a4e265edb44",
+    "clock": "chaos=0.05 jump=4",
+    "mode": "m1",
+    "replay": "det"
+   },
+   "siblings": []
+  },
+  {
+   "id": "gobench:nonblocking-serving-5865",
+   "score": 0.275,
+   "parts": {
+    "msg": 1,
+    "frames": 0.081,
+    "modules": 0,
+    "tfidf": 0.048,
+    "test": 0
+   },
+   "sig": "36eb2226ed9e",
+   "title": "GoBench/GoKer serving #5865: Go-Specific (Misuse channel)",
+   "visibility": "public",
+   "status": "benchmark",
+   "library": {
+    "module": "goker/nonblocking/serving/5865",
+    "upstream": "serving",
+    "affected": {}
+   },
+   "replay": {
+    "image": "bench/img/nonblocking-serving-5865.cpio.gz",
+    "digest": "sha256:7c9cf6fdf18f0c3676f7b1d80377bb5b79ce8fc95a2d953d1bb915a4ad5e69b3",
+    "seed": 1,
+    "args": [
+     "-test.v",
+     "-test.timeout",
+     "30s"
+    ],
+    "hash": "a7791e1df7b3",
+    "clock": "chaos=0.05 jump=4",
+    "mode": "m1",
+    "replay": "det"
+   },
+   "siblings": []
+  },
+  {
+   "id": "gobench:nonblocking-grpc-1687",
+   "score": 0.263,
+   "parts": {
+    "msg": 1,
+    "frames": 0,
+    "modules": 0,
+    "tfidf": 0.329,
+    "test": 0
+   },
+   "sig": "2c0567563a76",
+   "title": "GoBench/GoKer grpc #1687: Go-Specific (Misuse channel)",
+   "visibility": "public",
+   "status": "benchmark",
+   "library": {
+    "module": "goker/nonblocking/grpc/1687",
+    "upstream": "grpc",
+    "affected": {}
+   },
+   "replay": {
+    "image": "bench/img/nonblocking-grpc-1687.cpio.gz",
+    "digest": "sha256:26769f7ac0746014f0303d391c0ec744326b56913db1ab4effb1e79d07889f6e",
+    "seed": 1,
+    "args": [
+     "-test.v",
+     "-test.timeout",
+     "30s"
+    ],
+    "hash": "871f65d17b55",
+    "clock": "chaos=0.05 jump=4",
+    "mode": "m1",
+    "replay": "det"
+   },
+   "siblings": []
+  },
+  {
+   "id": "nats.go/app:send-on-closed-after-SubscriptionClosed",
+   "score": 0.229,
+   "parts": {
+    "msg": 1,
+    "frames": 0,
+    "modules": 0,
+    "tfidf": 0.071,
+    "test": 0
+   },
+   "sig": "ba46b6f93c48",
+   "title": "nats.go: app message handler sends on a channel the app closed on StatusChanged(SubscriptionClosed): messages still delivered after the SubscriptionClosed event",
+   "visibility": "public",
+   "status": "unconfirmed",
+   "library": {
+    "module": "github.com/nats-io/nats.go",
+    "affected": {
+     "lastBadSeen": "v1.43.0"
+    }
+   },
+   "replay": {
+    "image": "closedloop/img/nats-b.cpio.gz",
+    "digest": "sha256:687ccff8022c7cdbed66dc3f6decc34638516569bd31b19c146e2f543451514d",
+    "seed": 1,
+    "args": [
+     "nsubs=1",
+     "kind=queue",
+     "sub_stop=unsub",
+     "listener=yes",
+     "conn_stop=flush_close",
+     "timing=concurrent",
+     "load=100"
+    ],
+    "hash": "493e0535dc29",
+    "clock": "chaos=0.05 jump=4",
+    "version": "v1.43.0"
+   },
+   "siblings": []
+  }
+ ],
+ "ms": 11.55
+}

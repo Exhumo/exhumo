@@ -1,0 +1,33 @@
+name: Capture report
+description: You ran Exhumo on a real flaky test. Tell us what happened, caught or not.
+labels: ["capture-report"]
+body:
+  - type: input
+    id: test
+    attributes: { label: Test name, placeholder: "TestWatchNotHangingOnStartupFailure" }
+    validations: { required: true }
+  - type: textarea
+    id: message
+    attributes: { label: Failure message from CI, render: text }
+    validations: { required: true }
+  - type: textarea
+    id: command
+    attributes: { label: What you ran, placeholder: "exhumo flaky -- go test ./pkg", render: sh }
+    validations: { required: true }
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options: ["caught, with the exact CI message", "caught, with another failure", "not caught"]
+    validations: { required: true }
+  - type: input
+    id: time
+    attributes: { label: How long it took (seeds and minutes) }
+  - type: textarea
+    id: logs
+    attributes:
+      label: CI log and summary.json (if not caught)
+      description: Attach the CI log and the summary.json of the hunt directory. Do not attach code you may not share; a capsule contains your compiled test binary.
+  - type: input
+    id: env
+    attributes: { label: "OS, Go version, exhumo --version" }

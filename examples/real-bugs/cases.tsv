@@ -1,0 +1,5 @@
+# case-dir	image	args
+grpc-go-6854	grpc6854	1 1 4 1000
+quic-go-4705	quic4705	4 3 3
+nats.go-1882	nats1882	4 50 1 3
+fasthttp-1205	fh1205	8 50 1

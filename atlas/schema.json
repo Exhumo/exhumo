@@ -1,0 +1,57 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Crash Atlas records (families.jsonl: one family per line; obs.jsonl: one observation per line)",
+ "$defs": {
+  "signature": {
+   "type": "object",
+   "description": "normalized, version-independent crash signature (lib/normalize.mjs)",
+   "properties": {
+    "sigId": {"type": ["string", "null"], "description": "sha1/12 of lang|msgClass|top-5 frame keys (or sorted goroutine chains for leaks/deadlocks)"},
+    "lang": {"enum": ["go", "python", "node", "java", "text"]},
+    "kind": {"type": "string", "description": "go | go-leak | go-race | py-exc | node-exc | java-exc | text"},
+    "msgClass": {"type": "string", "description": "panic/exception/symptom message with numbers, hex, durations and quoted strings replaced"},
+    "frames": {"type": "array", "items": {"type": "string"}, "description": "innermost-first app frames of the crashing goroutine/thread: '<pkg-last>.<Recv>.<func>', no args/addresses/lines/paths, closures .funcN -> .func, generics stripped, vendor/ and /vN removed, %2e decoded; runtime/stdlib/test-harness frames dropped"},
+    "goroutines": {"type": "array", "items": {"type": "object", "properties": {"state": {"type": "string"}, "frames": {"type": "array", "items": {"type": "string"}}}}},
+    "modules": {"type": "array", "items": {"type": "string"}},
+    "tests": {"type": "array", "items": {"type": "string"}},
+    "from": {"type": "string", "description": "source evidence (path#record)"}
+   }
+  },
+  "replay": {
+   "type": "object",
+   "properties": {
+    "image": {"type": "string"}, "digest": {"type": ["string", "null"], "description": "sha256 of the initrd"},
+    "seed": {"type": ["integer", "null"]}, "args": {"type": "array"}, "hash": {"type": ["string", "null"], "description": "expected output hash of the deterministic replay"},
+    "clock": {"type": "string"}, "version": {"type": "string"}, "crashState": {"type": "string", "description": "crash-consistency: flush-boundary k : subset/torn state"}
+   }
+  }
+ },
+ "type": "object",
+ "required": ["id", "title", "visibility", "sigs"],
+ "properties": {
+  "id": {"type": "string", "description": "<project>#<issue> for public bugs, <project>/<slug> for unfiled families, gobench:<kernel>, new:<slug> for embargoed, env/<slug> for harness/environment noise"},
+  "title": {"type": "string"},
+  "visibility": {"enum": ["public", "embargoed", "embargoed-security", "private"], "description": "public -> public atlas; everything else -> the team atlas only"},
+  "status": {"type": "string", "description": "fixed | reproduced | unconfirmed | unreported | draft-not-sent | benchmark | synthetic | environment"},
+  "sigs": {"type": "array", "items": {"$ref": "#/$defs/signature"}, "maxItems": 8},
+  "library": {"type": "object", "properties": {
+    "module": {"type": "string"},
+    "affected": {"type": "object", "properties": {"firstBad": {"type": ["string", "null"]}, "lastBadSeen": {"type": "string"}, "firstFixed": {"type": "string"}}},
+    "fixCommit": {"type": "string"}, "fixRef": {"type": "string"}, "introducedCommit": {"type": "string"}, "introducedRef": {"type": "string"}}},
+  "issue": {"type": "object", "properties": {"ref": {"type": "string"}, "url": {"type": "string"}}},
+  "capsule": { "description": "The family's canonical capsule (exhumo.capsule/2, docs/capsule.md): the run that reproduces it, by run id (sha256 of image, seed, args, schedule, engine build and expected hash). exhumo atlas build-site --capsules <dir> links its page to the capsule replayed in the browser; make builds the file.", "type": "object", "required": ["format", "file", "id", "seed", "hash", "image"], "properties": { "format": { "const": "exhumo.capsule/2" }, "file": { "type": "string" }, "id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }, "seed": { "type": "integer" }, "hash": { "type": "string", "pattern": "^[0-9a-f]{12}$" }, "image": { "type": "string" }, "clock": { "type": "string" }, "url": { "type": "string" }, "make": { "type": "string" } } },
+  "replays": {"type": "array", "items": {"$ref": "#/$defs/replay"}},
+  "fixCheck": {"type": "object", "description": "fixed image digest + seeds run + failures (verify-fix evidence)"},
+  "siblings": {"type": "array", "items": {"type": "object", "properties": {"family": {"type": "string"}, "relation": {"type": "string"}, "fixKills": {"type": ["boolean", "null"]}, "fixKillsEvidence": {"type": "string"}}}},
+  "scenario": {"type": "object", "description": "harness + args that reproduce it"},
+  "scenarioSpace": {"type": "string", "description": "closed-loop knob space (spaces/<name>.json); the prior is computed from obs in that space"},
+  "clockProfile": {"type": "object", "description": "per clock mode {chaos, jump, fails, runs} (GoBench)"},
+  "bisect": {"type": "object"},
+  "category": {"type": "object"},
+  "stats": {"type": "object"},
+  "sources": {"type": "array", "items": {"type": "string"}}
+ },
+ "obs": {
+  "description": "obs.jsonl line: {fam|null, src, version, image, digest, seed, knobs, clock, status, hash, sigId, space, crashState} - misses (fam=null) are kept: they turn the knob prior into a rate"
+ }
+}

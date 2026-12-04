@@ -1,0 +1,61 @@
+{
+ "state": "done",
+ "dir": "/FIXTURE/.exhumo/flaky/example.com_flaky-demo_registry",
+ "results": "/FIXTURE/.exhumo/flaky/example.com_flaky-demo_registry/results.jsonl",
+ "runs": 10,
+ "total": 10,
+ "fail": 2,
+ "matched": 2,
+ "oracle": false,
+ "failRate": 0.2,
+ "firstMatch": {
+  "seed": 2,
+  "status": "FAIL",
+  "hash": "6514aa287864",
+  "sig": null,
+  "tests": [
+   "TestGetDialsOnce"
+  ],
+  "output": "/FIXTURE/.exhumo/flaky/example.com_flaky-demo_registry/out/seed-2.txt",
+  "replay": "exhumo replay /FIXTURE/.exhumo/flaky/build/example.com_flaky-demo_registry.test.cpio.gz --seed 2 --chaos 0.05 --jump 4 --expect 6514aa287864 -- -test.timeout 120s"
+ },
+ "matchSeeds": [
+  2,
+  4
+ ],
+ "failSeeds": [
+  2,
+  4
+ ],
+ "byTest": {
+  "TestGetDialsOnce": [
+   2,
+   4
+  ]
+ },
+ "bySignature": {
+  "exit 256": [
+   2,
+   4
+  ]
+ },
+ "params": {
+  "mode": "boot",
+  "at": null,
+  "clock": "exhumo-clock-1",
+  "chaos": 0.05,
+  "jump": 4,
+  "step": 0.02,
+  "jitter": 1,
+  "mem": 256,
+  "kenv": ""
+ },
+ "clock": "exhumo-clock-1",
+ "engineModel": "exhumo-clock-1",
+ "snapshot": null,
+ "unkernel": "0.3.0-261129-61519ce",
+ "cpuSeconds": 2.2,
+ "wallSeconds": 10.3,
+ "errors": [],
+ "warnings": []
+}

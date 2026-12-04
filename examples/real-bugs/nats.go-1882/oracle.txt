@@ -1,0 +1,11 @@
+panic: send on closed channel
+github.com/nats-io/nats%2ego.(*Subscription).sendStatusEvent(...)
+nats.go:4665
+github.com/nats-io/nats%2ego.(*Subscription).changeSubStatus(...)
+nats.go:4689
+github.com/nats-io/nats%2ego.(*Conn).removeSub(
+nats.go:4537
+github.com/nats-io/nats%2ego.(*Conn).checkDrained(
+nats.go:4767
+created by github.com/nats-io/nats%2ego.(*Conn).unsubscribe
+nats.go:4849

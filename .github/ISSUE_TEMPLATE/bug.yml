@@ -1,0 +1,18 @@
+name: Bug
+description: Exhumo did something wrong (a crash, a wrong verdict, a replay that differs).
+labels: ["bug"]
+body:
+  - type: textarea
+    id: command
+    attributes: { label: Command, render: sh }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: Expected }
+  - type: textarea
+    id: actual
+    attributes: { label: Actual, render: text }
+    validations: { required: true }
+  - type: textarea
+    id: doctor
+    attributes: { label: Output of exhumo doctor, render: text }

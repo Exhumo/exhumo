@@ -1,0 +1,60 @@
+{
+ "schema": "exhumo.verify-fix/1",
+ "exhumo": "0.2.1",
+ "ok": false,
+ "command": "verify-fix",
+ "exitCode": 1,
+ "verdict": "not-fixed",
+ "clock": "exhumo-clock-1",
+ "params": {
+  "mode": "boot",
+  "at": null,
+  "clock": "exhumo-clock-1",
+  "chaos": 0.05,
+  "jump": 4,
+  "step": 0.02,
+  "jitter": 1,
+  "mem": 256,
+  "kenv": ""
+ },
+ "buggy": {
+  "from": ".exhumo/flaky/example.com_flaky-demo_registry/results.jsonl",
+  "runs": 8,
+  "matched": 2,
+  "failRate": 0.25,
+  "failingSeeds": [
+   2,
+   4
+  ]
+ },
+ "fixed": {
+  "runs": 4,
+  "failing": [
+   2,
+   4
+  ],
+  "results": "/work/flaky-demo/.exhumo/verify-1796244144123/fixed/results.jsonl",
+  "failingDetail": [
+   {
+    "seed": 2,
+    "status": "FAIL",
+    "tests": [
+     "TestGetDialsOnce"
+    ],
+    "sig": null,
+    "replay": "exhumo replay /work/flaky-demo/.exhumo/flaky/build/example.com_flaky-demo_registry.test.cpio.gz --seed 2 --chaos 0.05 --jump 4 -- -test.timeout 120s"
+   },
+   {
+    "seed": 4,
+    "status": "FAIL",
+    "tests": [
+     "TestGetDialsOnce"
+    ],
+    "sig": null,
+    "replay": "exhumo replay /work/flaky-demo/.exhumo/flaky/build/example.com_flaky-demo_registry.test.cpio.gz --seed 4 --chaos 0.05 --jump 4 -- -test.timeout 120s"
+   }
+  ]
+ },
+ "pAllPassByChance": 0.316406,
+ "note": "A seed is a schedule of ONE binary image; on the fixed build the same seed is a different schedule, so this check is statistical: it runs the buggy-failing seeds plus K fresh ones."
+}

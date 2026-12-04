@@ -1,0 +1,1299 @@
+{
+ "schema": "exhumo.explain/1",
+ "exhumo": "0.5.0-rc.1",
+ "ok": true,
+ "command": "explain",
+ "exitCode": 0,
+ "seed": 6,
+ "sig": "FAIL|--- FAIL: TestConcurrentDeposits",
+ "budgetHit": false,
+ "jumpsBefore": 100,
+ "prefix": 74,
+ "fixed": 0,
+ "fixedUntil": null,
+ "jumpsAfter": 10,
+ "min": [
+  114,
+  132,
+  215,
+  1018,
+  1039,
+  1070,
+  1196,
+  1214,
+  1226,
+  1234
+ ],
+ "essential": [
+  {
+   "read": 1039,
+   "why": "kernel wasm_cpu_clock_get_monotonic<wasm_sched_clock_read<sched_clock_noinstr<psi_task_switch (timer/scheduler path)",
+   "tid": 26,
+   "comm": "prog",
+   "outLines": 1,
+   "frames": [
+    {
+     "a": "0x898a0",
+     "fn": "runtime.futex.abi0",
+     "fl": "./runtime/sys_linux_arm64.s:652",
+     "s": "runtime.futex.abi0 ./runtime/sys_linux_arm64.s:652"
+    },
+    {
+     "a": "0x46fa8",
+     "fn": "runtime.futexsleep",
+     "fl": "./runtime/os_linux.go:75",
+     "s": "runtime.futexsleep ./runtime/os_linux.go:75"
+    },
+    {
+     "a": "0x20d48",
+     "fn": "runtime.notesleep",
+     "fl": "./runtime/lock_futex.go:47",
+     "s": "runtime.notesleep ./runtime/lock_futex.go:47"
+    },
+    {
+     "a": "0x527c0",
+     "fn": "runtime.mPark",
+     "fl": "./runtime/proc.go:1919",
+     "s": "runtime.mPark ./runtime/proc.go:1919"
+    },
+    {
+     "a": "0x527c0",
+     "fn": "runtime.stopm",
+     "fl": "./runtime/proc.go:2950",
+     "s": "runtime.stopm ./runtime/proc.go:2950"
+    },
+    {
+     "a": "0x53248",
+     "fn": "runtime.startlockedm",
+     "fl": "./runtime/proc.go:3233",
+     "s": "runtime.startlockedm ./runtime/proc.go:3233"
+    },
+    {
+     "a": "0x55944",
+     "fn": "runtime.schedule",
+     "fl": "./runtime/proc.go:4123",
+     "s": "runtime.schedule ./runtime/proc.go:4123"
+    },
+    {
+     "a": "0x55e5c",
+     "fn": "runtime.park_m",
+     "fl": "./runtime/proc.go:4201",
+     "s": "runtime.park_m ./runtime/proc.go:4201"
+    },
+    {
+     "a": "0x86030",
+     "fn": "runtime.mcall",
+     "fl": "./runtime/asm_arm64.s:193",
+     "s": "runtime.mcall ./runtime/asm_arm64.s:193"
+    }
+   ],
+   "passStatus": "ok",
+   "passHash": "54566c79f524",
+   "passSig": "ok|",
+   "afterLine": "init: lo up",
+   "divergeAt": 1043,
+   "race": {
+    "victim": {
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "how": "switched-out",
+     "read": 1433
+    },
+    "interlopers": [
+     {
+      "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:13",
+      "who": [
+       "G8"
+      ]
+     },
+     {
+      "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+      "who": [
+       "G8"
+      ]
+     },
+     {
+      "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+      "who": [
+       "G8"
+      ]
+     }
+    ],
+    "resumes": null
+   },
+   "failSide": [
+    {
+     "read": 1401,
+     "tid": 24,
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1403,
+     "tid": 24,
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1433,
+     "tid": 24,
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1433,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:13",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1434,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1436,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1438,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "outDiff": {
+    "common": 1,
+    "fail": [
+     "--- FAIL: TestConcurrentDeposits (0.03s)",
+     "    bank_test.go:22: balance = 200000, want 800000",
+     "FAIL"
+    ],
+    "pass": [
+     "PASS"
+    ]
+   },
+   "crashFail": [],
+   "crashPass": []
+  },
+  {
+   "read": 1070,
+   "why": "kernel wasm_cpu_clock_get_monotonic<wasm_poll_irqs<user_mode_loop<__ret_from_fork (timer/scheduler path)",
+   "tid": 24,
+   "comm": "prog",
+   "outLines": 1,
+   "frames": [
+    {
+     "a": "0x122ab4",
+     "fn": "example.com/tinybank/bank.(*Account).Deposit",
+     "fl": "./example.com/tinybank/bank/bank.go:10",
+     "s": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10"
+    },
+    {
+     "a": "0x122ab4",
+     "fn": "example.com/tinybank/bank.TestConcurrentDeposits.func1",
+     "fl": "./example.com/tinybank/bank/bank_test.go:16",
+     "s": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16"
+    }
+   ],
+   "passStatus": "ok",
+   "passHash": "54566c79f524",
+   "passSig": "ok|",
+   "afterLine": "init: lo up",
+   "divergeAt": 1071,
+   "race": {
+    "victim": {
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "how": "switched-out",
+     "read": 1433
+    },
+    "interlopers": [
+     {
+      "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:13",
+      "who": [
+       "G8"
+      ]
+     },
+     {
+      "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+      "who": [
+       "G8"
+      ]
+     },
+     {
+      "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+      "who": [
+       "G8"
+      ]
+     },
+     {
+      "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16",
+      "who": [
+       "G8"
+      ]
+     }
+    ],
+    "resumes": null
+   },
+   "failSide": [
+    {
+     "read": 1401,
+     "tid": 24,
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1403,
+     "tid": 24,
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1433,
+     "tid": 24,
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1433,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:13",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1434,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1436,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1438,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1440,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1444,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1446,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1466,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "outDiff": {
+    "common": 1,
+    "fail": [
+     "--- FAIL: TestConcurrentDeposits (0.03s)",
+     "    bank_test.go:22: balance = 200000, want 800000",
+     "FAIL"
+    ],
+    "pass": [
+     "PASS"
+    ]
+   },
+   "crashFail": [],
+   "crashPass": []
+  },
+  {
+   "read": 1196,
+   "why": "syscall clock_gettime (the program read the clock)",
+   "tid": 25,
+   "comm": "prog",
+   "outLines": 1,
+   "frames": [
+    {
+     "a": "0x894e4",
+     "fn": "runtime.nanotime1.abi0",
+     "fl": "./runtime/sys_linux_arm64.s:377",
+     "s": "runtime.nanotime1.abi0 ./runtime/sys_linux_arm64.s:377"
+    },
+    {
+     "a": "0x50b44",
+     "fn": "runtime.mstart1",
+     "fl": "./runtime/proc.go:1887",
+     "s": "runtime.mstart1 ./runtime/proc.go:1887"
+    },
+    {
+     "a": "0x50a74",
+     "fn": "runtime.mstart0",
+     "fl": "./runtime/proc.go:1840",
+     "s": "runtime.mstart0 ./runtime/proc.go:1840"
+    },
+    {
+     "a": "0x85fbc",
+     "fn": "runtime.mstart.abi0",
+     "fl": "./runtime/asm_arm64.s:129",
+     "s": "runtime.mstart.abi0 ./runtime/asm_arm64.s:129"
+    },
+    {
+     "a": "0x8993c",
+     "fn": "runtime.clone.abi0",
+     "fl": "./runtime/sys_linux_arm64.s:715",
+     "s": "runtime.clone.abi0 ./runtime/sys_linux_arm64.s:715"
+    },
+    {
+     "a": "0x83170",
+     "fn": "runtime.growslice",
+     "fl": "./runtime/slice.go:272",
+     "s": "runtime.growslice ./runtime/slice.go:272"
+    },
+    {
+     "a": "0x6aa08",
+     "fn": "runtime.gostringnocopy",
+     "fl": "./runtime/string.go:601",
+     "s": "runtime.gostringnocopy ./runtime/string.go:601"
+    },
+    {
+     "a": "0x6aa08",
+     "fn": "runtime.(*moduledata).funcName",
+     "fl": "./runtime/symtab.go:733",
+     "s": "runtime.(*moduledata).funcName ./runtime/symtab.go:733"
+    }
+   ],
+   "passStatus": "FAIL",
+   "passHash": "9bf36fbc9ef0",
+   "passSig": "FAIL|--- FAIL: TestConcurrentDeposits",
+   "afterLine": "init: lo up",
+   "divergeAt": 1199,
+   "race": {
+    "victim": {
+     "who": "G6",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits ./example.com/tinybank/bank/bank_test.go:22",
+     "how": "switched-out",
+     "read": 1511
+    },
+    "interlopers": [
+     {
+      "where": "main.main ./_testmain.go:45",
+      "who": [
+       "G1"
+      ]
+     }
+    ],
+    "resumes": null
+   },
+   "failSide": [
+    {
+     "read": 1502,
+     "tid": 24,
+     "who": "G10",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1502,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits ./example.com/tinybank/bank/bank_test.go:22",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1511,
+     "tid": 24,
+     "who": "G6",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits ./example.com/tinybank/bank/bank_test.go:22",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1511,
+     "tid": 24,
+     "who": "G1",
+     "where": "main.main ./_testmain.go:45",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "outDiff": {
+    "common": 4,
+    "fail": [],
+    "pass": []
+   },
+   "crashFail": [],
+   "crashPass": []
+  },
+  {
+   "read": 1214,
+   "why": "kernel wasm_cpu_clock_get_monotonic<wasm_sched_clock_read<sched_clock_noinstr<psi_task_change (timer/scheduler path)",
+   "tid": 24,
+   "comm": "prog",
+   "outLines": 1,
+   "frames": [
+    {
+     "a": "0x122abc",
+     "fn": "example.com/tinybank/bank.TestConcurrentDeposits.func1",
+     "fl": "./example.com/tinybank/bank/bank_test.go:16",
+     "s": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16"
+    }
+   ],
+   "passStatus": "ok",
+   "passHash": "54566c79f524",
+   "passSig": "ok|",
+   "afterLine": "init: lo up",
+   "divergeAt": 1227,
+   "race": {
+    "victim": {
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "how": "switched-out",
+     "read": 1433
+    },
+    "interlopers": [
+     {
+      "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:13",
+      "who": [
+       "G8"
+      ]
+     },
+     {
+      "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+      "who": [
+       "G8",
+       "G9",
+       "G10"
+      ]
+     },
+     {
+      "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+      "who": [
+       "G8",
+       "G9",
+       "G10"
+      ]
+     },
+     {
+      "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16",
+      "who": [
+       "G8",
+       "G9"
+      ]
+     }
+    ],
+    "resumes": null
+   },
+   "failSide": [
+    {
+     "read": 1401,
+     "tid": 24,
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1403,
+     "tid": 24,
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1433,
+     "tid": 24,
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1433,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:13",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1434,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1436,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1438,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1440,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1444,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1446,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1466,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1471,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1471,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1473,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1480,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1482,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1484,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1486,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1490,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1493,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1493,
+     "tid": 24,
+     "who": "G10",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1495,
+     "tid": 24,
+     "who": "G10",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1497,
+     "tid": 24,
+     "who": "G10",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1499,
+     "tid": 24,
+     "who": "G10",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "outDiff": {
+    "common": 1,
+    "fail": [
+     "--- FAIL: TestConcurrentDeposits (0.03s)",
+     "    bank_test.go:22: balance = 200000, want 800000",
+     "FAIL"
+    ],
+    "pass": [
+     "PASS"
+    ]
+   },
+   "crashFail": [],
+   "crashPass": []
+  },
+  {
+   "read": 1226,
+   "why": "kernel wasm_cpu_clock_get_monotonic<wasm_poll_irqs<user_mode_loop<__ret_from_fork (timer/scheduler path)",
+   "tid": 24,
+   "comm": "prog",
+   "outLines": 1,
+   "frames": [
+    {
+     "a": "0x122ab8",
+     "fn": "example.com/tinybank/bank.TestConcurrentDeposits.func1",
+     "fl": "./example.com/tinybank/bank/bank_test.go:15",
+     "s": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15"
+    }
+   ],
+   "passStatus": "ok",
+   "passHash": "54566c79f524",
+   "passSig": "ok|",
+   "afterLine": "init: lo up",
+   "divergeAt": 1227,
+   "race": {
+    "victim": {
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "how": "switched-out",
+     "read": 1433
+    },
+    "interlopers": [
+     {
+      "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:13",
+      "who": [
+       "G8"
+      ]
+     },
+     {
+      "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+      "who": [
+       "G8",
+       "G9",
+       "G10"
+      ]
+     },
+     {
+      "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+      "who": [
+       "G8",
+       "G9",
+       "G10"
+      ]
+     },
+     {
+      "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16",
+      "who": [
+       "G8",
+       "G9"
+      ]
+     }
+    ],
+    "resumes": null
+   },
+   "failSide": [
+    {
+     "read": 1401,
+     "tid": 24,
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1403,
+     "tid": 24,
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1433,
+     "tid": 24,
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1433,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:13",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1434,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1436,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1438,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1440,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1444,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1446,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1466,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1471,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1471,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1473,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1480,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1482,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1484,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1486,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1490,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1493,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1493,
+     "tid": 24,
+     "who": "G10",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1495,
+     "tid": 24,
+     "who": "G10",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1497,
+     "tid": 24,
+     "who": "G10",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1499,
+     "tid": 24,
+     "who": "G10",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "outDiff": {
+    "common": 1,
+    "fail": [
+     "--- FAIL: TestConcurrentDeposits (0.03s)",
+     "    bank_test.go:22: balance = 200000, want 800000",
+     "FAIL"
+    ],
+    "pass": [
+     "PASS"
+    ]
+   },
+   "crashFail": [],
+   "crashPass": []
+  },
+  {
+   "read": 1234,
+   "why": "kernel wasm_cpu_clock_get_monotonic<wasm_clocksource_read<random_get_entropy_fallback<add_interrupt_randomness (timer/scheduler path)",
+   "tid": 24,
+   "comm": "prog",
+   "outLines": 1,
+   "frames": [
+    {
+     "a": "0x122ab8",
+     "fn": "example.com/tinybank/bank.TestConcurrentDeposits.func1",
+     "fl": "./example.com/tinybank/bank/bank_test.go:15",
+     "s": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15"
+    }
+   ],
+   "passStatus": "FAIL",
+   "passHash": "9bf36fbc9ef0",
+   "passSig": "FAIL|--- FAIL: TestConcurrentDeposits",
+   "afterLine": "init: lo up",
+   "divergeAt": 1413,
+   "race": {
+    "victim": {
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "how": "switched-out",
+     "read": 1433
+    },
+    "interlopers": [
+     {
+      "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:13",
+      "who": [
+       "G8"
+      ]
+     },
+     {
+      "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+      "who": [
+       "G8",
+       "G9",
+       "G10"
+      ]
+     },
+     {
+      "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+      "who": [
+       "G8",
+       "G9",
+       "G10"
+      ]
+     },
+     {
+      "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16",
+      "who": [
+       "G8",
+       "G9"
+      ]
+     }
+    ],
+    "resumes": null
+   },
+   "failSide": [
+    {
+     "read": 1401,
+     "tid": 24,
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1403,
+     "tid": 24,
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1433,
+     "tid": 24,
+     "who": "G7",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1433,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:13",
+     "kind": "resume",
+     "jump": false
+    },
+    {
+     "read": 1434,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1436,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1438,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1440,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1444,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1446,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1466,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1471,
+     "tid": 24,
+     "who": "G8",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1471,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:16",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1473,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1480,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1482,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1484,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1486,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1490,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1493,
+     "tid": 24,
+     "who": "G9",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "switched-out",
+     "jump": false
+    },
+    {
+     "read": 1493,
+     "tid": 24,
+     "who": "G10",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1495,
+     "tid": 24,
+     "who": "G10",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1497,
+     "tid": 24,
+     "who": "G10",
+     "where": "example.com/tinybank/bank.(*Account).Deposit ./example.com/tinybank/bank/bank.go:10",
+     "kind": "run",
+     "jump": false
+    },
+    {
+     "read": 1499,
+     "tid": 24,
+     "who": "G10",
+     "where": "example.com/tinybank/bank.TestConcurrentDeposits.func1 ./example.com/tinybank/bank/bank_test.go:15",
+     "kind": "run",
+     "jump": false
+    }
+   ],
+   "outDiff": {
+    "common": 4,
+    "fail": [],
+    "pass": []
+   },
+   "crashFail": [],
+   "crashPass": []
+  }
+ ],
+ "runs": 78,
+ "runsStarted": 84,
+ "jobs": 2,
+ "secs": 9,
+ "hash": "0ffe239a94b9",
+ "run": {
+  "initrd": "/work/tinybank/.exhumo/flaky/build/example.com_tinybank_bank.test.cpio.gz",
+  "args": [
+   "-test.timeout",
+   "120s"
+  ],
+  "params": {
+   "mode": "boot",
+   "at": null,
+   "clock": "exhumo-clock-1",
+   "chaos": 0.05,
+   "jump": 4,
+   "step": 0.02,
+   "jitter": 1,
+   "mem": 256,
+   "kenv": ""
+  }
+ }
+}

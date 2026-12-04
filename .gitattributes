@@ -1,0 +1,5 @@
+# Exhumo engine fork: patch files and the vendored tarball are byte-exact inputs (sha256 in engine/fork.json)
+engine/patches/* -text
+engine/upstream/*.tgz binary
+engine/gpl/*.sha256 -text
+engine/gpl/*.SHA256SUMS -text

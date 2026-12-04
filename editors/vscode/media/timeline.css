@@ -1,0 +1,67 @@
+/* Exhumo timeline (time-travel view). Shared by `exhumo ui` and the editor extension's webview.
+   Carmine only for the failure, prussian for passing futures and the seal; Literata prose, Geist Mono for machine text. */
+.tt{--bg:#fff;--ink:#10131A;--ink2:#2B303B;--mut:#4B5262;--sur:#F5F6F8;--line:#DADDE3;--line2:#E3E6EB;--red:#C1121F;--redd:#A3101C;--redt:#FBEBEC;--blu:#0B4F8A;--blut:#E8F0F8;--term:#0F1217;--tink:#E8EAEE;--tmut:#8B919D;--trule:#262B35;--thot:#FF7A80}
+.tt *{box-sizing:border-box;min-width:0}
+.tt code,.tt .tt-ids,.tt pre,.tt ol,.tt .tt-st,.tt .tt-csub{font-family:"Geist Mono",ui-monospace,Menlo,Consolas,monospace}
+.tt-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.tt-cap{font-size:15px;color:var(--mut);margin:0;max-width:46em}
+.tt-cap b{color:var(--ink);font-weight:600}
+.tt-ctl{display:flex;flex-wrap:wrap;gap:8px}
+.tt button{font:600 14px Literata,Georgia,serif;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.tt button:hover:not(:disabled){background:var(--sur)}
+.tt button:disabled{opacity:.4;cursor:default}
+.tt button.tt-go{background:var(--ink);color:#fff}
+.tt button:focus-visible,.tt input:focus-visible,.tt-fig:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+.tt-fig{position:relative;height:230px;background:var(--sur);border:1px solid var(--line2);border-radius:12px;touch-action:none;cursor:ew-resize;overflow:hidden}
+.tt-fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tt-fig svg text{font:13px Literata,Georgia,serif;fill:var(--mut);paint-order:stroke;stroke:var(--sur);stroke-width:4px}
+.tt-fig svg text.red{fill:var(--red)}.tt-fig svg text.blu{fill:var(--blu)}
+.tt-scrub{width:100%;margin:12px 0 0;accent-color:var(--ink);height:28px}
+.tt-now{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;margin-top:4px}
+.tt-now b{font-weight:600;font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tt-now span{color:var(--mut);font-size:15px}
+.tt-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:24px}
+.tt-side{display:grid;gap:24px;align-content:start}
+.tt-panel{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.tt-ph{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:8px 14px;background:var(--sur);border-bottom:1px solid var(--line);font-size:15px;color:var(--mut)}
+.tt-ph b{color:var(--ink);font-weight:600}
+.tt-phr{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tt-term{background:var(--term);color:var(--tink);border-color:var(--term)}
+.tt-term .tt-ph{background:var(--term);border-color:var(--trule);color:var(--tmut)}.tt-term .tt-ph b{color:var(--tink)}
+.tt-csub{font-size:13px}
+pre.tt-con{margin:0;padding:12px 14px;max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.55}
+pre.tt-con .new{color:#fff;background:#232833}
+pre.tt-con .hot{color:var(--thot)}
+pre.tt-con .dim{color:var(--tmut)}
+.tt-gs{max-height:640px;overflow:auto}
+.tt-g{padding:10px 14px;border-bottom:1px solid var(--line2)}
+.tt-g header{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.tt-n{font-weight:600;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tt-st{font-size:12.5px;font-weight:500;padding:1px 9px;border-radius:99px;border:1px solid var(--line)}
+.tt-st.cpu{border-color:var(--ink);background:var(--ink);color:#fff}
+.tt-ids{color:var(--mut);font-size:12.5px}
+.tt-d{font-size:14px;white-space:nowrap;color:var(--mut)}
+.tt-g ol{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px;line-height:1.6}
+.tt-g li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline}
+.tt-fn{overflow-wrap:anywhere}
+.tt-at{color:var(--mut);white-space:nowrap}
+.tt button.tt-link{font:inherit;min-height:0;padding:0 4px;border:0;border-radius:4px;background:none;color:var(--blu);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.tt button.tt-link:hover{background:var(--blut)}
+.tt-g li.rt{color:var(--tmut)}
+.tt-g li.cr{color:var(--mut);font-style:italic}
+.tt-g li.key .tt-fn{color:var(--ink);font-weight:600}
+.tt-g.oncpu{background:var(--sur)}
+.tt-tog{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--mut);min-height:28px}
+.tt-load{padding:22px 14px;color:var(--mut)}
+.tt-fk{padding:12px 14px}
+.tt-fk p{font-size:15px;color:var(--mut);margin:0 0 10px}
+.tt-chips{display:grid;gap:6px;margin-top:12px}
+.tt-chip{display:grid;grid-template-columns:5em minmax(0,1fr) auto;gap:10px;align-items:baseline;font-size:15px;padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
+.tt-chip.same{border-color:var(--red);background:var(--redt)}.tt-chip.same .v{color:var(--redd)}
+.tt-chip.ok{border-color:var(--blu);background:var(--blut)}.tt-chip.ok .v{color:var(--blu)}
+.tt-chip .v{font-weight:600}.tt-chip code{color:var(--mut);font-size:12.5px}
+.tt-verdict{font-weight:600;font-size:17px;margin-top:12px;line-height:1.35}
+.tt .bad{color:var(--red)}.tt .good{color:var(--blu)}
+@media(max-width:900px){.tt-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tt-g li{grid-template-columns:minmax(0,1fr)}.tt-fig{height:200px}}
+@media(prefers-reduced-motion:reduce){.tt *{transition:none!important}}

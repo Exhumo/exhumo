@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/flaky.schema.json",
+  "title": "exhumo flaky --json",
+  "description": "Flaky-test report for `go test` packages (also <out>/flaky.json, without the envelope). exitCode 1 = at least one failing test.",
+  "allOf": [
+    {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "schema": {
+              "const": "exhumo.flaky/1"
+            },
+            "command": {
+              "const": "flaky"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "seeds": {
+          "type": "string"
+        },
+        "clock": {
+          "type": "string"
+        },
+        "testArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tags": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "packages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "pkg": {
+                "type": "string"
+              },
+              "initrd": {
+                "type": "string"
+              },
+              "runs": {
+                "type": "integer"
+              },
+              "fail": {
+                "type": "integer"
+              },
+              "results": {
+                "type": "string"
+              },
+              "tests": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/flakyTest"
+                }
+              },
+              "error": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "pkg"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "flaky": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/flakyTest"
+          }
+        },
+        "broken": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/flakyTest"
+          }
+        },
+        "summaryMarkdown": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "seeds",
+        "testArgs",
+        "packages",
+        "flaky",
+        "broken"
+      ],
+      "additionalProperties": true
+    }
+  ]
+}

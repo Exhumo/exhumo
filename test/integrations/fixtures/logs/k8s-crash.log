@@ -1,0 +1,25 @@
+2026-12-02T09:21:40.112Z INFO  edge-gateway listening on :8443 (grpc v1.60.0)
+2026-12-02T09:21:43.401Z INFO  received SIGTERM, calling GracefulStop()
+2026-12-02T09:21:43.482Z panic: send on closed channel
+
+goroutine 25 [running]:
+google.golang.org/grpc.(*Server).serveStreams.func2(0x400022f200)
+	google.golang.org/grpc@v1.60.0/server.go:1021 +0x118
+google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders(0x40000d0ea0, {0x5baf18, 0x4000117290}, 0x40002324b0, 0x40001172c0)
+	google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:603 +0x20e4
+google.golang.org/grpc/internal/transport.(*http2Server).HandleStreams(0x40000d0ea0, {0x5baf18, 0x4000117290}, 0x40001172c0)
+	google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:648 +0x2b8
+google.golang.org/grpc.(*Server).serveStreams(0x40000ec1e0, {0x5baee0?, 0x955bc0?}, {0x5be880, 0x40000d0ea0}, {0x5be238?, 0x400002e418?})
+	google.golang.org/grpc@v1.60.0/server.go:1012 +0x2f4
+google.golang.org/grpc.(*Server).handleRawConn.func1()
+	google.golang.org/grpc@v1.60.0/server.go:939 +0x5c
+created by google.golang.org/grpc.(*Server).handleRawConn in goroutine 19
+	google.golang.org/grpc@v1.60.0/server.go:938 +0x168
+2026-12-02T09:21:44.010Z INFO  container restarted (exit code 2)
+2026-12-02T09:30:02.551Z worker-py Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/app/worker.py", line 88, in handle
+    rows = self.pool.fetch(order_id)
+  File "/app/pool.py", line 41, in fetch
+    return self._conns[key].query(sql)
+KeyError: 'o-03-00'

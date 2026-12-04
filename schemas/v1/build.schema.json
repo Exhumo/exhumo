@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/build.schema.json",
+  "title": "exhumo build --json",
+  "description": "Build result: the initrd to pass to hunt/replay/verify-fix.",
+  "allOf": [
+    {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "schema": {
+              "const": "exhumo.build/1"
+            },
+            "command": {
+              "const": "build"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "go",
+                "binary",
+                "initrd"
+              ]
+            },
+            "pkg": {
+              "type": "string"
+            },
+            "binary": {
+              "type": "string"
+            },
+            "initrd": {
+              "type": "string"
+            },
+            "next": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "initrd"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "const": false
+            },
+            "error": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "error"
+          ],
+          "additionalProperties": true
+        }
+      ]
+    }
+  ]
+}

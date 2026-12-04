@@ -1,0 +1,84 @@
+{
+ "lib": "grpc-go",
+ "title": "grpc-go",
+ "module": "google.golang.org/grpc",
+ "aliases": [
+  "grpc",
+  "grpc-go"
+ ],
+ "companions": [],
+ "status": "unvalidated",
+ "patterns": [
+  {
+   "id": "close-conn-during-rpc",
+   "family": "close-during-use",
+   "title": "ClientConn.Close during in-flight RPCs",
+   "file": "close_during_rpc_test.go",
+   "test": "TestCloseDuringRPC",
+   "about": "Closes a ClientConn while unary and server-streaming RPCs are in flight on it, at a different offset in every round.",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|DATA RACE",
+   "params": {
+    "rounds": "default 30; windows per run, a fresh ClientConn in each",
+    "inflight": "default 4; RPC loops running when Close is called",
+    "spreadUS": "default 3000; Close lands 0..spreadUS microseconds after the RPCs start",
+    "useStream": "default true; odd loops keep a server-streaming RPC (Watch) open across the Close",
+    "hangAfter": "default 20 * time.Second; watchdog per round"
+   }
+  },
+  {
+   "id": "server-stop-under-load",
+   "family": "send-on-closed",
+   "title": "GracefulStop / Stop while clients send RPCs",
+   "file": "server_stop_under_load_test.go",
+   "test": "TestServerStopUnderLoad",
+   "about": "Shuts the server down (GracefulStop, Stop, both at once, or GracefulStop then Stop) while several connections send RPCs; NumStreamWorkers is on by default because the worker channels are a classic send-on-closed window.",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|DATA RACE",
+   "params": {
+    "rounds": "default 20",
+    "clients": "default 4; client connections",
+    "loopsPerConn": "default 2; RPC loops per connection",
+    "streamWorkers": "default 4; grpc.NumStreamWorkers(n) on the server; 0 = not set",
+    "spreadUS": "default 20000; the shutdown starts 0..spreadUS microseconds into the traffic",
+    "shutdownMode": "default \"graceful+stop\"; \"graceful\" | \"stop\" | \"graceful+stop\" (both at once) | \"graceful-then-stop\"",
+    "hangAfter": "default 30 * time.Second; watchdog per shutdown"
+   }
+  },
+  {
+   "id": "cancel-during-stream",
+   "family": "close-during-use",
+   "title": "context cancel while the server sends on streams",
+   "file": "cancel_during_stream_test.go",
+   "test": "TestCancelDuringStream",
+   "about": "Cancels the context of several streaming RPCs while the server keeps sending on them.",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|DATA RACE",
+   "params": {
+    "rounds": "default 40",
+    "streams": "default 4; streams open on the same connection when the cancel happens",
+    "spreadUS": "default 3000; the cancel lands 0..spreadUS microseconds after the streams start",
+    "hangAfter": "default 20 * time.Second; watchdog per round"
+   }
+  }
+ ],
+ "notes": [
+  "Templates are written for the API of recent releases; for an old commit, adjust the few calls the compiler rejects (the window and the checks stay the same).",
+  "Every template runs natively too (go test -run TestName -count 20): a template that fails on the fixed version is a harness bug, not a capture."
+ ]
+}

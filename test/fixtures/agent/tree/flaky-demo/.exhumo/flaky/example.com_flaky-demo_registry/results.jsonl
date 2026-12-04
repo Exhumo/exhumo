@@ -1,0 +1,8 @@
+{"seed":1,"rep":0,"clock":"exhumo-clock-1","status":"ok","match":false,"hash":"54566c79f524","exit":0,"sig":null,"tests":[],"secs":2.201,"cpu":0.408,"vms":372,"last":"PASS"}
+{"seed":2,"rep":0,"clock":"exhumo-clock-1","status":"FAIL","match":true,"hash":"6514aa287864","exit":256,"sig":null,"tests":["TestGetDialsOnce"],"secs":1.182,"cpu":0.214,"vms":309,"last":"FAIL","output":"/work/flaky-demo/.exhumo/flaky/example.com_flaky-demo_registry/out/seed-2.txt"}
+{"seed":3,"rep":0,"clock":"exhumo-clock-1","status":"ok","match":false,"hash":"54566c79f524","exit":0,"sig":null,"tests":[],"secs":1.202,"cpu":0.169,"vms":424,"last":"PASS"}
+{"seed":4,"rep":0,"clock":"exhumo-clock-1","status":"FAIL","match":true,"hash":"3cb8537c3442","exit":256,"sig":null,"tests":["TestGetDialsOnce"],"secs":1.216,"cpu":0.189,"vms":371,"last":"FAIL","output":"/work/flaky-demo/.exhumo/flaky/example.com_flaky-demo_registry/out/seed-4.txt"}
+{"seed":5,"rep":0,"clock":"exhumo-clock-1","status":"ok","match":false,"hash":"54566c79f524","exit":0,"sig":null,"tests":[],"secs":1.16,"cpu":0.173,"vms":463,"last":"PASS"}
+{"seed":6,"rep":0,"clock":"exhumo-clock-1","status":"ok","match":false,"hash":"54566c79f524","exit":0,"sig":null,"tests":[],"secs":0.971,"cpu":0.161,"vms":482,"last":"PASS"}
+{"seed":7,"rep":0,"clock":"exhumo-clock-1","status":"ok","match":false,"hash":"54566c79f524","exit":0,"sig":null,"tests":[],"secs":1.415,"cpu":0.217,"vms":442,"last":"PASS"}
+{"seed":8,"rep":0,"clock":"exhumo-clock-1","status":"ok","match":false,"hash":"54566c79f524","exit":0,"sig":null,"tests":[],"secs":1.252,"cpu":0.192,"vms":413,"last":"PASS"}

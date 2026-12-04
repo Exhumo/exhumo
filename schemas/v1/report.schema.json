@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/report.schema.json",
+  "title": "exhumo report --json (proof bundle)",
+  "description": "exhumo report on a result directory prints that result's own document (schema exhumo.<command>/1); on a CI proof bundle or an exhumo:// reference it prints this document. exitCode 2 = a bundle file does not match its sha256.",
+  "allOf": [
+    {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "schema": {
+              "const": "exhumo.report/1"
+            },
+            "command": {
+              "const": "report"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "bundleDir": {
+          "type": "string"
+        },
+        "bundleId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "test": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tampered": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "manifest": {
+          "$ref": "proof-bundle.schema.json"
+        }
+      },
+      "required": [
+        "source",
+        "bundleDir",
+        "tampered",
+        "manifest"
+      ],
+      "additionalProperties": true
+    }
+  ]
+}

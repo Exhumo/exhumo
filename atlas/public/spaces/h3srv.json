@@ -1,0 +1,58 @@
+{
+ "class": "h3srv",
+ "title": "HTTP/3 server (quic-go http3): clients send requests over QUIC, then the server is closed",
+ "knobs": [
+  {
+   "name": "clients",
+   "values": [
+    "1",
+    "4"
+   ],
+   "desc": "concurrent clients per wave"
+  },
+  {
+   "name": "reqs",
+   "values": [
+    "1",
+    "3"
+   ],
+   "desc": "requests per client"
+  },
+  {
+   "name": "waves",
+   "values": [
+    "1",
+    "3"
+   ],
+   "desc": "number of successive waves of clients"
+  },
+  {
+   "name": "cmode",
+   "values": [
+    "shared",
+    "per_client",
+    "per_client_noclose",
+    "per_request"
+   ],
+   "desc": "transport: one shared for the process; one per client closed at its end; one per client never closed; a new one (new QUIC connection) per request"
+  },
+  {
+   "name": "gap",
+   "values": [
+    "0",
+    "50"
+   ],
+   "desc": "milliseconds of pause between waves"
+  },
+  {
+   "name": "shut",
+   "values": [
+    "close",
+    "shutdown",
+    "shutdown_close",
+    "none"
+   ],
+   "desc": "server end: Close(); Shutdown(ctx); Shutdown(ctx) then Close(); nothing"
+  }
+ ]
+}

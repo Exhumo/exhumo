@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/init.schema.json",
+  "title": "exhumo init --agents --json",
+  "description": "Files written (or left unchanged) by `exhumo init --agents [--mcp]`.",
+  "allOf": [
+    {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "schema": {
+              "const": "exhumo.init/1"
+            },
+            "command": {
+              "const": "init"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "root": {
+          "type": "string"
+        },
+        "blockVersion": {
+          "type": "integer"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "file",
+              "action"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "mcp": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "files"
+      ],
+      "additionalProperties": true
+    }
+  ]
+}

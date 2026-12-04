@@ -1,0 +1,81 @@
+{
+ "lib": "gin",
+ "title": "gin",
+ "module": "github.com/gin-gonic/gin",
+ "aliases": [
+  "gin-gonic"
+ ],
+ "companions": [],
+ "status": "unvalidated",
+ "patterns": [
+  {
+   "id": "context-copy-goroutine",
+   "family": "use-after-release",
+   "title": "goroutine on c.Copy() after the handler returned",
+   "file": "context_copy_goroutine_test.go",
+   "test": "TestContextCopyGoroutine",
+   "about": "Each handler gives c.Copy() to a goroutine that reads it after the handler returned, while short requests recycle contexts.",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|STALE-COPY|DATA RACE",
+   "params": {
+    "rounds": "default 10",
+    "clients": "default 6",
+    "requests": "default 50",
+    "spreadUS": "default 2000; the goroutine uses the copy 0..spreadUS microseconds after the handler returned",
+    "hangAfter": "default 30 * time.Second; watchdog per round"
+   }
+  },
+  {
+   "id": "keys-concurrent",
+   "family": "map-no-lock",
+   "title": "one Context used from several goroutines",
+   "file": "keys_concurrent_test.go",
+   "test": "TestKeysConcurrent",
+   "about": "A handler fans out goroutines that Set/Get keys on the same Context and checks no update is lost.",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|LOST-UPDATE|DATA RACE",
+   "params": {
+    "rounds": "default 10",
+    "fanout": "default 4; goroutines per request using the same Context",
+    "requests": "default 40; per round",
+    "spreadUS": "default 200; each goroutine starts 0..spreadUS microseconds late",
+    "hangAfter": "default 30 * time.Second; watchdog per round"
+   }
+  },
+  {
+   "id": "shutdown-during-requests",
+   "family": "close-during-use",
+   "title": "http.Server.Shutdown during streamed responses",
+   "file": "shutdown_during_requests_test.go",
+   "test": "TestShutdownDuringRequests",
+   "about": "Shuts down the http.Server of a gin engine while clients receive streamed responses.",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|DATA RACE",
+   "params": {
+    "rounds": "default 15",
+    "clients": "default 6",
+    "spreadUS": "default 20000; Shutdown lands 0..spreadUS microseconds into the traffic",
+    "hangAfter": "default 30 * time.Second; watchdog per round"
+   }
+  }
+ ],
+ "notes": [
+  "Templates are written for the API of recent releases; for an old commit, adjust the few calls the compiler rejects (the window and the checks stay the same).",
+  "Every template runs natively too (go test -run TestName -count 20): a template that fails on the fixed version is a harness bug, not a capture."
+ ]
+}

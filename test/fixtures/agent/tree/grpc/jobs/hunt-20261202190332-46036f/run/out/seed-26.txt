@@ -1,0 +1,23 @@
+init: lo up
+start 1 1 4
+round 0 load start
+round 0 gracefulstop after 1.003256988s ok=80
+graceful deadline passed: calling Stop()
+panic: send on closed channel
+
+goroutine 25 [running]:
+google.golang.org/grpc.(*Server).serveStreams.func2(0x400025c360)
+	/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1021 +0x118
+google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders(0x40000daea0, {0x5baf38, 0x4000129170}, 0x4000258450, 0x40001291a0)
+	/go/pkg/mod/google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:603 +0x20e4
+google.golang.org/grpc/internal/transport.(*http2Server).HandleStreams(0x40000daea0, {0x5baf38, 0x4000129170}, 0x40001291a0)
+	/go/pkg/mod/google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:648 +0x2b8
+google.golang.org/grpc.(*Server).serveStreams(0x40000fe1e0, {0x5baf00?, 0x955be0?}, {0x5be8a0, 0x40000daea0}, {0x5be258?, 0x400002e420?})
+	/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1012 +0x2f4
+google.golang.org/grpc.(*Server).handleRawConn.func1()
+	/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:939 +0x5c
+created by google.golang.org/grpc.(*Server).handleRawConn in goroutine 22
+	/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:938 +0x168
+
+KA_DONE status=512
+[   11.374209] reboot: Power down

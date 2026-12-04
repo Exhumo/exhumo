@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites><testsuite name="github.com/acme/svc/internal/queue" tests="2" timestamp="2026-12-01T10:00:00Z">
+<testcase classname="github.com/acme/svc/internal/queue" name="TestDrainConcurrent" time="0.05"></testcase>
+<testcase classname="github.com/acme/svc/internal/queue" name="TestSteady" time="0.01"></testcase>
+</testsuite></testsuites>

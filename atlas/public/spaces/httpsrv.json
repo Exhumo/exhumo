@@ -1,0 +1,53 @@
+{
+ "class": "httpsrv",
+ "title": "HTTP/1.1 server (fasthttp): client goroutines send requests to a handler, then the server shuts down",
+ "knobs": [
+  {
+   "name": "clients",
+   "values": [
+    "1",
+    "8"
+   ],
+   "desc": "concurrent client goroutines (50 requests each)"
+  },
+  {
+   "name": "conn",
+   "values": [
+    "keepalive",
+    "close",
+    "pipeline"
+   ],
+   "desc": "client connections: keep-alive reuse; Connection: close (new connection per request); pipelined client"
+  },
+  {
+   "name": "hctx",
+   "values": [
+    "none",
+    "withcancel",
+    "withtimeout",
+    "value",
+    "deadline"
+   ],
+   "desc": "handler use of the request ctx as context.Context: none; context.WithCancel(ctx); context.WithTimeout(ctx); context.WithValue(ctx); ctx.Deadline()/Err()"
+  },
+  {
+   "name": "sopt",
+   "values": [
+    "default",
+    "concurrency",
+    "idle",
+    "reducemem"
+   ],
+   "desc": "server option: defaults; Concurrency=4; IdleTimeout=10ms; ReduceMemoryUsage"
+  },
+  {
+   "name": "shut",
+   "values": [
+    "after",
+    "during",
+    "none"
+   ],
+   "desc": "server Shutdown(): after the traffic; during the traffic; never"
+  }
+ ]
+}

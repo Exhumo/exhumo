@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/error.schema.json",
+  "title": "exhumo error document",
+  "description": "Printed instead of the command's document when a command fails before producing a result (exitCode 3; 5 with imageDoesNotStart, reason and hint when the image's program never starts; 64 with notMain and hint when build is given a package that is not main without --test).",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "exhumo.error/1"
+        },
+        "ok": {
+          "const": false
+        },
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": true
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+ "flaky-demo.flaky": {
+  "file": "flaky-demo.flaky.json",
+  "command": "flaky",
+  "argv": [
+   "--seeds",
+   "1..8",
+   "--",
+   "go",
+   "test",
+   "./registry"
+  ],
+  "cwd": "/work/flaky-demo"
+ },
+ "flaky-demo.replay": {
+  "file": "flaky-demo.replay.json",
+  "command": "replay",
+  "argv": [
+   "--from",
+   ".exhumo/flaky/example.com_flaky-demo_registry",
+   "--seed",
+   "2"
+  ],
+  "cwd": "/work/flaky-demo"
+ },
+ "flaky-demo.explain": {
+  "file": "flaky-demo.explain.json",
+  "command": "explain",
+  "argv": [
+   "--from",
+   ".exhumo/flaky/example.com_flaky-demo_registry",
+   "--seed",
+   "2",
+   "-o",
+   ".exhumo/explain-2"
+  ],
+  "cwd": "/work/flaky-demo"
+ },
+ "flaky-demo.verify-fix": {
+  "file": "flaky-demo.verify-fix.json",
+  "command": "verify-fix",
+  "argv": [
+   ".exhumo/flaky/build/example.com_flaky-demo_registry.test.cpio.gz",
+   ".exhumo/fixed/registry.test.cpio.gz",
+   "--from",
+   ".exhumo/flaky/example.com_flaky-demo_registry/results.jsonl",
+   "--others",
+   "6",
+   "--",
+   "-test.timeout",
+   "120s"
+  ],
+  "cwd": "/work/flaky-demo"
+ },
+ "flaky-demo.verify-fix-notfixed": {
+  "file": "flaky-demo.verify-fix-notfixed.json",
+  "command": "verify-fix",
+  "argv": [
+   ".exhumo/flaky/build/example.com_flaky-demo_registry.test.cpio.gz",
+   ".exhumo/flaky/build/example.com_flaky-demo_registry.test.cpio.gz",
+   "--from",
+   ".exhumo/flaky/example.com_flaky-demo_registry/results.jsonl",
+   "--others",
+   "2",
+   "--",
+   "-test.timeout",
+   "120s"
+  ],
+  "cwd": "/work/flaky-demo"
+ },
+ "flaky-demo.build": {
+  "file": "flaky-demo.build.json",
+  "command": "build",
+  "argv": [
+   "./registry",
+   "--test",
+   "--tags",
+   "fixed",
+   "-o",
+   ".exhumo/fixed"
+  ],
+  "cwd": "/work/flaky-demo"
+ },
+ "grpc-6854.hunt": {
+  "file": "grpc-6854.hunt.json",
+  "command": "hunt",
+  "argv": [
+   "/work/grpc/img/grpc6854-buggy.cpio.gz",
+   "--seeds",
+   "1..32",
+   "--chaos",
+   "0.05",
+   "--jump",
+   "4",
+   "--oracle",
+   "/work/e2e/out/grpc-go-6854/home/oracles/oracle-1796238212866.txt",
+   "--json",
+   "-o",
+   "/work/grpc/jobs/hunt-20261202190332-46036f/run",
+   "--",
+   "1",
+   "1",
+   "4",
+   "1000"
+  ],
+  "cwd": "/work/grpc"
+ },
+ "grpc-6854.replay": {
+  "file": "grpc-6854.replay.json",
+  "command": "replay",
+  "argv": [
+   "--seed",
+   "26",
+   "--from",
+   "/work/grpc/jobs/hunt-20261202190332-46036f/run",
+   "--expect",
+   "bc10e4ccfb5d",
+   "--reps",
+   "2",
+   "--json",
+   "-o",
+   "/work/grpc/jobs/replay-20261202191300-6814e1/run"
+  ],
+  "cwd": "/work/grpc"
+ },
+ "grpc-6854.explain": {
+  "file": "grpc-6854.explain.json",
+  "command": "explain",
+  "argv": [
+   "--from",
+   "/work/grpc/jobs/hunt-20261202190332-46036f/run",
+   "--seed",
+   "26",
+   "--json",
+   "-o",
+   "/work/grpc/jobs/explain-20261202192626-ac66e7/run"
+  ],
+  "cwd": "/work/grpc"
+ },
+ "grpc-6854.verify-fix": {
+  "file": "grpc-6854.verify-fix.json",
+  "command": "verify-fix",
+  "argv": [
+   "/work/grpc/img/grpc6854-buggy.cpio.gz",
+   "/work/grpc/img-fixed/load.cpio.gz",
+   "--chaos",
+   "0.05",
+   "--jump",
+   "4",
+   "--failing",
+   "1,2,3,4,10,12,15,16,17,18,19,20,21,22,23,24,25,26",
+   "--others",
+   "20",
+   "--json",
+   "-o",
+   "/work/grpc/jobs/verify-fix-20261202191324-bfb15d/run",
+   "--",
+   "1",
+   "1",
+   "4",
+   "1000"
+  ],
+  "cwd": "/work/grpc"
+ },
+ "grpc-6854.gallery-replay": {
+  "file": "grpc-6854.gallery-replay.json",
+  "command": "gallery",
+  "argv": [
+   "replay",
+   "grpc-go-6854"
+  ],
+  "cwd": "/work"
+ },
+ "grpc-6854.atlas": {
+  "file": "grpc-6854.atlas.json",
+  "command": "atlas",
+  "argv": [
+   "lookup",
+   "grpc-panic.txt"
+  ],
+  "cwd": "/work"
+ },
+ "doctor": {
+  "file": "doctor.json",
+  "command": "doctor",
+  "argv": [],
+  "cwd": "/work"
+ },
+ "gallery-list": {
+  "file": "gallery-list.json",
+  "command": "gallery",
+  "argv": [
+   "list"
+  ],
+  "cwd": "/work"
+ },
+ "atlas-stats": {
+  "file": "atlas-stats.json",
+  "command": "atlas",
+  "argv": [
+   "stats"
+  ],
+  "cwd": "/work"
+ },
+ "tinybank-12.explain": {
+  "file": "tinybank-12.explain.json",
+  "command": "explain",
+  "argv": [
+   "--from",
+   ".exhumo/flaky/example.com_tinybank_bank",
+   "--seed",
+   "12"
+  ],
+  "cwd": "/work/tinybank"
+ },
+ "tinybank-6.explain": {
+  "file": "tinybank-6.explain.json",
+  "command": "explain",
+  "argv": [
+   "--from",
+   ".exhumo/flaky/example.com_tinybank_bank",
+   "--seed",
+   "6"
+  ],
+  "cwd": "/work/tinybank"
+ },
+ "tinybank-13.explain": {
+  "file": "tinybank-13.explain.json",
+  "command": "explain",
+  "argv": [
+   "--from",
+   ".exhumo/flaky/example.com_tinybank_bank",
+   "--seed",
+   "13"
+  ],
+  "cwd": "/work/tinybank"
+ },
+ "tinybank-race.explain": {
+  "file": "tinybank-race.explain.json",
+  "command": "explain",
+  "argv": [
+   "--from",
+   ".exhumo/flaky-race/example.com_tinybank_bank",
+   "--seed",
+   "1"
+  ],
+  "cwd": "/work/tinybank"
+ }
+}

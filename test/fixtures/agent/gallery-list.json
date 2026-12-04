@@ -1,0 +1,45 @@
+{
+ "schema": "exhumo.gallery/1",
+ "exhumo": "0.2.1",
+ "ok": true,
+ "command": "gallery",
+ "exitCode": 0,
+ "cases": [
+  {
+   "case": "grpc-go-6854",
+   "issue": "grpc-go #6854",
+   "crash": "`panic: send on closed channel` after `GracefulStop`",
+   "seed": 138,
+   "hash": "860a2ea8aa97",
+   "buggyImage": "ok",
+   "fixedImage": "ok"
+  },
+  {
+   "case": "quic-go-4705",
+   "issue": "quic-go #4705",
+   "crash": "`panic: close of closed channel` in `http3.Server`",
+   "seed": 1,
+   "hash": "8fa3f07d3a86",
+   "buggyImage": "not here",
+   "fixedImage": "not here"
+  },
+  {
+   "case": "nats.go-1882",
+   "issue": "nats.go #1882",
+   "crash": "`panic: send on closed channel` at shutdown, with a concurrent `Drain`",
+   "seed": 1,
+   "hash": "67fc5407d141",
+   "buggyImage": "not here",
+   "fixedImage": "not here"
+  },
+  {
+   "case": "fasthttp-1205",
+   "issue": "fasthttp #1205",
+   "crash": "nil pointer dereference in `RequestCtx.Done`",
+   "seed": 1,
+   "hash": "c47ec216e1ce",
+   "buggyImage": "not here",
+   "fixedImage": "not here"
+  }
+ ]
+}

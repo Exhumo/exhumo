@@ -1,0 +1,7 @@
+init: lo up
+--- FAIL: TestGetDialsOnce (0.12s)
+    registry_test.go:21: round 45: dialed 2 times, want 1
+FAIL
+
+KA_DONE status=256
+[    0.371264] reboot: Power down

@@ -1,0 +1,4 @@
+{"seed":2,"rep":0,"clock":"exhumo-clock-1","status":"FAIL","match":true,"hash":"6514aa287864","exit":256,"sig":null,"tests":["TestGetDialsOnce"],"secs":2.473,"cpu":0.405,"vms":309,"last":"FAIL","output":"/work/flaky-demo/.exhumo/verify-1796244144123/fixed/out/seed-2.txt"}
+{"seed":4,"rep":0,"clock":"exhumo-clock-1","status":"FAIL","match":true,"hash":"3cb8537c3442","exit":256,"sig":null,"tests":["TestGetDialsOnce"],"secs":1.183,"cpu":0.199,"vms":371,"last":"FAIL","output":"/work/flaky-demo/.exhumo/verify-1796244144123/fixed/out/seed-4.txt"}
+{"seed":5,"rep":0,"clock":"exhumo-clock-1","status":"ok","match":false,"hash":"54566c79f524","exit":0,"sig":null,"tests":[],"secs":1.144,"cpu":0.183,"vms":463,"last":"PASS"}
+{"seed":6,"rep":0,"clock":"exhumo-clock-1","status":"ok","match":false,"hash":"54566c79f524","exit":0,"sig":null,"tests":[],"secs":1.025,"cpu":0.187,"vms":482,"last":"PASS"}

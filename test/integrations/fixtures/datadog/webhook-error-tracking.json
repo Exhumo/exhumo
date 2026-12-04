@@ -1,0 +1,16 @@
+{
+  "source": "datadog",
+  "id": "7480123456789012345",
+  "alert_id": "131415161",
+  "title": "[Triggered] New error in edge-gateway: panic: send on closed channel",
+  "msg": "%%%\nError Tracking monitor: new issue in service:edge-gateway\n\n```\npanic: send on closed channel\n\ngoroutine 25 [running]:\ngoogle.golang.org/grpc.(*Server).serveStreams.func2(0x400022f200)\n\tgoogle.golang.org/grpc@v1.60.0/server.go:1021 +0x118\ngoogle.golang.org/grpc/internal/transport.(*http2Server).operateHeaders(0x40000d0ea0, {0x5baf18, 0x4000117290}, 0x40002324b0, 0x40001172c0)\n\tgoogle.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:603 +0x20e4\ngoogle.golang.org/grpc/internal/transport.(*http2Server).HandleStreams(0x40000d0ea0, {0x5baf18, 0x4000117290}, 0x40001172c0)\n\tgoogle.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:648 +0x2b8\ngoogle.golang.org/grpc.(*Server).serveStreams(0x40000ec1e0, {0x5baee0?, 0x955bc0?}, {0x5be880, 0x40000d0ea0}, {0x5be238?, 0x400002e418?})\n\tgoogle.golang.org/grpc@v1.60.0/server.go:1012 +0x2f4\ngoogle.golang.org/grpc.(*Server).handleRawConn.func1()\n\tgoogle.golang.org/grpc@v1.60.0/server.go:939 +0x5c\ncreated by google.golang.org/grpc.(*Server).handleRawConn in goroutine 19\n\tgoogle.golang.org/grpc@v1.60.0/server.go:938 +0x168\n```\n%%%",
+  "date": "1796203304000",
+  "last_updated": "1796203304000",
+  "event_type": "error_tracking_alert",
+  "alert_transition": "Triggered",
+  "priority": "P2",
+  "hostname": "edge-gateway-7d9f8c6b5-x2kqp",
+  "tags": "env:production,service:edge-gateway,version:4f1c2d9e8b7a,git.commit.sha:4f1c2d9e8b7a,git.repository_url:https://github.com/example-org/edge-gateway",
+  "link": "https://app.datadoghq.com/monitors/131415161",
+  "aggreg_key": "a6c1f2e3d4b5"
+}

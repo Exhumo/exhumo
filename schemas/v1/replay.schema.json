@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/replay.schema.json",
+  "title": "exhumo replay --json",
+  "description": "Deterministic replay of one seed. exitCode 0 ok, 1 the run failed, 2 hash differs from --expect or repetitions differ.",
+  "allOf": [
+    {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "schema": {
+              "const": "exhumo.replay/1"
+            },
+            "command": {
+              "const": "replay"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "seed": {
+          "type": "integer"
+        },
+        "status": {
+          "$ref": "common.schema.json#/$defs/status"
+        },
+        "match": {
+          "type": "boolean"
+        },
+        "hash": {
+          "$ref": "common.schema.json#/$defs/hash12"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/hash12"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hashMatches": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reps": {
+          "type": "integer"
+        },
+        "repsIdentical": {
+          "type": "boolean"
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sig": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output": {
+          "type": "string"
+        },
+        "outputFile": {
+          "type": "string"
+        },
+        "clock": {
+          "type": "string"
+        },
+        "params": {
+          "$ref": "common.schema.json#/$defs/params"
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "seed",
+        "status",
+        "hash",
+        "reps",
+        "repsIdentical",
+        "params",
+        "args"
+      ],
+      "additionalProperties": true
+    }
+  ]
+}

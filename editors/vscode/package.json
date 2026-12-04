@@ -1,0 +1,182 @@
+{
+  "name": "exhumo-vscode",
+  "displayName": "Exhumo",
+  "description": "Replay flaky Go tests bit for bit, see why they fail, and check your fix, with the exhumo CLI.",
+  "version": "0.1.0",
+  "publisher": "cyberwael",
+  "license": "Apache-2.0",
+  "private": true,
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Testing",
+    "Debuggers"
+  ],
+  "keywords": [
+    "flaky",
+    "go",
+    "concurrency",
+    "race",
+    "replay"
+  ],
+  "main": "./out/src/extension.js",
+  "activationEvents": [
+    "onLanguage:go",
+    "workspaceContains:**/.exhumo/**"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In an untrusted workspace Exhumo only reads .exhumo/ (diagnostics, timeline). It runs the exhumo CLI only in trusted workspaces.",
+      "restrictedConfigurations": [
+        "exhumo.cliPath",
+        "exhumo.nodePath"
+      ]
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "exhumo.replayTest",
+        "title": "Replay with Exhumo",
+        "category": "Exhumo"
+      },
+      {
+        "command": "exhumo.huntTest",
+        "title": "Hunt flaky",
+        "category": "Exhumo"
+      },
+      {
+        "command": "exhumo.huntTestItem",
+        "title": "Hunt this test with Exhumo",
+        "category": "Exhumo"
+      },
+      {
+        "command": "exhumo.explainSeed",
+        "title": "Explain the failing seed",
+        "category": "Exhumo"
+      },
+      {
+        "command": "exhumo.recordSeed",
+        "title": "Record the failing seed's timeline",
+        "category": "Exhumo"
+      },
+      {
+        "command": "exhumo.verifyFix",
+        "title": "Verify my fix",
+        "category": "Exhumo"
+      },
+      {
+        "command": "exhumo.openTimeline",
+        "title": "Open the Exhumo timeline",
+        "category": "Exhumo"
+      },
+      {
+        "command": "exhumo.refresh",
+        "title": "Reload .exhumo results",
+        "category": "Exhumo"
+      }
+    ],
+    "menus": {
+      "testing/item/context": [
+        {
+          "command": "exhumo.huntTestItem",
+          "when": "testId =~ /Test/"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "exhumo.huntTestItem",
+          "when": "false"
+        },
+        {
+          "command": "exhumo.replayTest",
+          "when": "false"
+        },
+        {
+          "command": "exhumo.huntTest",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Exhumo",
+      "properties": {
+        "exhumo.cliPath": {
+          "type": "string",
+          "default": "exhumo",
+          "scope": "machine-overridable",
+          "markdownDescription": "The exhumo CLI: a command on the PATH (`exhumo`), or the path to `bin/exhumo.mjs` (then run with `#exhumo.nodePath#`)."
+        },
+        "exhumo.nodePath": {
+          "type": "string",
+          "default": "node",
+          "scope": "machine-overridable",
+          "markdownDescription": "Node.js 24 or later, used when `#exhumo.cliPath#` is a `.mjs` file."
+        },
+        "exhumo.clock": {
+          "type": "string",
+          "default": "exhumo-clock-1",
+          "enum": [
+            "exhumo-clock-1",
+            "faithful",
+            "explore"
+          ],
+          "enumDescriptions": [
+            "Default clock; seeds can be explained and recorded.",
+            "Instruction clock, closer to real timing.",
+            "Instruction clock with more preemption pressure."
+          ],
+          "description": "Virtual clock profile for hunts (replays and fix checks reuse the hunt's clock)."
+        },
+        "exhumo.seeds": {
+          "type": "string",
+          "default": "1..20",
+          "pattern": "^\\d+(\\.\\.\\d+)?(,\\d+(\\.\\.\\d+)?)*$",
+          "description": "Seeds budget of a hunt, e.g. 1..20 or 1..200."
+        },
+        "exhumo.verifyOthers": {
+          "type": "number",
+          "default": 20,
+          "minimum": 0,
+          "description": "Fresh seeds that Verify my fix runs on the fixed build, besides the seeds that failed."
+        },
+        "exhumo.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Replay / Hunt flaky above Go test functions."
+        }
+      }
+    },
+    "taskDefinitions": [
+      {
+        "type": "exhumo",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "internal id of an Exhumo run"
+          }
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/copy-media.mjs && tsc -p .",
+    "test": "npm run build && node --test out/test/unit/*.test.js",
+    "test:integration": "npm run build && node out/test/integration/run.js",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository --skip-license -o exhumo-vscode-0.1.0.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.0",
+    "@types/vscode": "1.90.0",
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.1.1",
+    "typescript": "5.8.3"
+  }
+}

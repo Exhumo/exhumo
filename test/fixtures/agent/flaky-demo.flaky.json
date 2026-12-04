@@ -1,0 +1,65 @@
+{
+ "schema": "exhumo.flaky/1",
+ "exhumo": "0.2.1",
+ "ok": false,
+ "command": "flaky",
+ "exitCode": 1,
+ "seeds": "1..8",
+ "clock": "exhumo-clock-1",
+ "testArgs": [
+  "-test.timeout",
+  "120s"
+ ],
+ "tags": null,
+ "packages": [
+  {
+   "pkg": "example.com/flaky-demo/registry",
+   "initrd": "/work/flaky-demo/.exhumo/flaky/build/example.com_flaky-demo_registry.test.cpio.gz",
+   "runs": 8,
+   "fail": 2,
+   "results": "/work/flaky-demo/.exhumo/flaky/example.com_flaky-demo_registry/results.jsonl",
+   "tests": [
+    {
+     "replay": "exhumo replay .exhumo/flaky/build/example.com_flaky-demo_registry.test.cpio.gz --seed 2 --chaos 0.05 --jump 4 --expect 6514aa287864 -- -test.timeout 120s",
+     "pkg": "example.com/flaky-demo/registry",
+     "test": "TestGetDialsOnce",
+     "failSeeds": [
+      2,
+      4
+     ],
+     "runs": 8,
+     "rate": 0.25,
+     "kind": "flaky",
+     "hash": "6514aa287864",
+     "initrd": "/work/flaky-demo/.exhumo/flaky/build/example.com_flaky-demo_registry.test.cpio.gz",
+     "results": "/work/flaky-demo/.exhumo/flaky/example.com_flaky-demo_registry/results.jsonl",
+     "huntDir": "/work/flaky-demo/.exhumo/flaky/example.com_flaky-demo_registry",
+     "assert": "registry_test.go:21: round 14: dialed 2 times, want 1",
+     "sig": "exit 256"
+    }
+   ]
+  }
+ ],
+ "flaky": [
+  {
+   "replay": "exhumo replay .exhumo/flaky/build/example.com_flaky-demo_registry.test.cpio.gz --seed 2 --chaos 0.05 --jump 4 --expect 6514aa287864 -- -test.timeout 120s",
+   "pkg": "example.com/flaky-demo/registry",
+   "test": "TestGetDialsOnce",
+   "failSeeds": [
+    2,
+    4
+   ],
+   "runs": 8,
+   "rate": 0.25,
+   "kind": "flaky",
+   "hash": "6514aa287864",
+   "initrd": "/work/flaky-demo/.exhumo/flaky/build/example.com_flaky-demo_registry.test.cpio.gz",
+   "results": "/work/flaky-demo/.exhumo/flaky/example.com_flaky-demo_registry/results.jsonl",
+   "huntDir": "/work/flaky-demo/.exhumo/flaky/example.com_flaky-demo_registry",
+   "assert": "registry_test.go:21: round 14: dialed 2 times, want 1",
+   "sig": "exit 256"
+  }
+ ],
+ "broken": [],
+ "summaryMarkdown": "/work/flaky-demo/.exhumo/flaky/summary.md"
+}

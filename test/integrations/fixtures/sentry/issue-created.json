@@ -1,0 +1,24 @@
+{
+  "action": "created",
+  "actor": { "id": "sentry", "name": "Sentry", "type": "application" },
+  "data": {
+    "issue": {
+      "id": "5512093374",
+      "shortId": "EDGE-GATEWAY-3F",
+      "title": "runtime.plainError: send on closed channel",
+      "culprit": "google.golang.org/grpc in (*Server).serveStreams.func2",
+      "level": "fatal",
+      "status": "unresolved",
+      "platform": "go",
+      "project": { "id": "4507", "name": "edge-gateway", "slug": "edge-gateway", "platform": "go" },
+      "type": "error",
+      "metadata": { "type": "runtime.plainError", "value": "send on closed channel", "filename": "server.go", "function": "(*Server).serveStreams.func2" },
+      "permalink": "https://sentry.io/organizations/example-org/issues/5512093374/",
+      "firstSeen": "2026-12-02T09:21:43.482000Z",
+      "lastSeen": "2026-12-02T09:21:43.482000Z",
+      "count": "1",
+      "userCount": 0
+    }
+  },
+  "installation": { "uuid": "7a1d3c52-90b4-4e2f-9c1a-2b6d8e4f0a17" }
+}

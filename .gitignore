@@ -1,0 +1,14 @@
+*.cpio.gz
+.exhumo/
+dist/
+examples/real-bugs/*/out-*/
+examples/real-bugs/images/
+gallery/NOTICES-examples.txt
+node_modules/
+test/work/
+!editors/vscode/test/fixtures/flaky-demo/.exhumo/
+editors/vscode/out/
+editors/vscode/.vscode-test/
+*.vsix
+!test/fixtures/agent/tree/**/.exhumo/
+test/integrations/work/

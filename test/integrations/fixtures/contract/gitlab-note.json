@@ -1,0 +1,17 @@
+{
+ "recorded": "from the vendor's public documentation examples, 2026-12; no request was sent to the vendor",
+ "contract": "GitLab POST /projects/:id/merge_requests/:iid/notes {body<=1000000}; PRIVATE-TOKEN",
+ "docs": "https://docs.gitlab.com/api/notes/#create-new-merge-request-note",
+ "url": "^https://[^/]+/api/v4/projects/[^/]+/merge_requests/\\d+/notes$",
+ "required": [
+  "body"
+ ],
+ "response": {
+  "status": 201,
+  "contentType": "application/json",
+  "body": {
+   "id": 302,
+   "noteable_type": "MergeRequest"
+  }
+ }
+}

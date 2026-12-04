@@ -1,0 +1,5 @@
+*Clickable bug report:* [Watch this crash happen in your browser|https://exhumo.github.io/exhumo/demo/grpc-go-6854/]
+||failure|{{panic: send on closed channel}}|
+||seed|138 (exhumo-clock-1, chaos 0.05, jump 4)|
+||output hash|{{860a2ea8aa97}}|
+{code:bash}exhumo gallery replay grpc-go-6854{code}

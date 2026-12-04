@@ -1,0 +1,509 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/common.schema.json",
+  "title": "exhumo common definitions",
+  "description": "Shared definitions of the exhumo JSON documents (schema family exhumo.*/1).",
+  "$defs": {
+    "hash12": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{12}$",
+      "description": "fingerprint: first 12 hex digits of the SHA-256 of the full guest output"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "seeds": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "params": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "boot",
+            "fork"
+          ]
+        },
+        "at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clock": {
+          "enum": [
+            "exhumo-clock-1",
+            "faithful",
+            "explore",
+            "exhumo-park-1",
+            "exhumo-smp-1"
+          ]
+        },
+        "chaos": {
+          "type": "number"
+        },
+        "jump": {
+          "type": "number"
+        },
+        "step": {
+          "type": "number"
+        },
+        "jitter": {
+          "type": "number"
+        },
+        "mem": {
+          "type": "number"
+        },
+        "kenv": {
+          "type": "string"
+        },
+        "tmo": {
+          "type": "number"
+        },
+        "park": {
+          "type": "object",
+          "properties": {
+            "every": {
+              "type": "integer"
+            },
+            "unit": {
+              "enum": [
+                "reads"
+              ]
+            }
+          },
+          "required": [
+            "every",
+            "unit"
+          ],
+          "additionalProperties": true
+        },
+        "zeroFree": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "chaos",
+        "jump"
+      ],
+      "additionalProperties": true
+    },
+    "envelope": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "type": "string",
+          "pattern": "^exhumo\\.[a-z-]+/1$",
+          "description": "schema of this document: exhumo.<command>/1 -> schemas/v1/<command>.schema.json"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "command": {
+          "type": "string"
+        },
+        "exitCode": {
+          "type": "integer"
+        },
+        "exhumo": {
+          "type": "string",
+          "description": "exhumo version"
+        },
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "ok",
+        "command",
+        "exitCode",
+        "exhumo"
+      ],
+      "additionalProperties": true
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "FAIL",
+        "TOUT"
+      ]
+    },
+    "record": {
+      "type": "object",
+      "properties": {
+        "seed": {
+          "type": "integer"
+        },
+        "rep": {
+          "type": "integer"
+        },
+        "clock": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "common.schema.json#/$defs/status"
+        },
+        "match": {
+          "type": "boolean"
+        },
+        "hash": {
+          "$ref": "common.schema.json#/$defs/hash12"
+        },
+        "exit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sig": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "secs": {
+          "type": "number"
+        },
+        "cpu": {
+          "type": "number"
+        },
+        "vms": {
+          "type": "number"
+        },
+        "last": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "seed",
+        "status",
+        "match",
+        "hash"
+      ],
+      "additionalProperties": true
+    },
+    "step": {
+      "type": "object",
+      "properties": {
+        "read": {
+          "type": "integer"
+        },
+        "tid": {
+          "type": "integer"
+        },
+        "who": {
+          "type": "string"
+        },
+        "where": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "run",
+            "resume",
+            "switched-out",
+            "PREEMPTED"
+          ]
+        },
+        "jump": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "read",
+        "who",
+        "where",
+        "kind"
+      ],
+      "additionalProperties": true
+    },
+    "location": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "fn": {
+              "type": "string"
+            },
+            "short": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            },
+            "module": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "dependency": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "fn",
+            "file",
+            "line"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rootCause": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "preemption",
+                "crash-race",
+                "data-race",
+                "schedule-independent",
+                "unlocated"
+              ]
+            },
+            "location": {
+              "$ref": "#/$defs/location"
+            },
+            "sentence": {
+              "type": "string"
+            },
+            "who": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "how": {
+              "type": "string"
+            },
+            "support": {
+              "type": "string"
+            },
+            "callers": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/location"
+              }
+            },
+            "others": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "other": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "crashStack": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "otherOrderStack": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "otherOrderDiffers": {
+              "type": "boolean"
+            },
+            "jump": {
+              "type": "integer"
+            },
+            "passing": {
+              "type": "boolean"
+            },
+            "uncertain": {
+              "type": "boolean",
+              "description": "true: no location is named with confidence (location is null); candidates lists where to look"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/location"
+              }
+            },
+            "basis": {
+              "enum": [
+                "victim",
+                "shared",
+                "crash-stack",
+                "race-detector",
+                "none"
+              ],
+              "description": "victim: a goroutine is preempted in non-test code; shared: the non-test code the interrupted goroutine runs and other goroutines run meanwhile; race-detector: the accesses of a -race report"
+            },
+            "victimAt": {
+              "$ref": "#/$defs/location"
+            },
+            "raceKey": {
+              "type": "string"
+            },
+            "access": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "testCode": {
+              "type": "boolean"
+            },
+            "needsPreemption": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "location"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "flakyTest": {
+      "type": "object",
+      "properties": {
+        "pkg": {
+          "type": "string"
+        },
+        "test": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "flaky",
+            "always-fails"
+          ]
+        },
+        "failSeeds": {
+          "$ref": "#/$defs/seeds"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "rate": {
+          "type": "number"
+        },
+        "hash": {
+          "$ref": "#/$defs/hash12"
+        },
+        "replay": {
+          "type": "string"
+        },
+        "initrd": {
+          "type": "string"
+        },
+        "results": {
+          "type": "string"
+        },
+        "huntDir": {
+          "type": "string"
+        },
+        "assert": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sig": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "baselineChaos0": {
+          "enum": [
+            "fails",
+            "passes"
+          ]
+        }
+      },
+      "required": [
+        "pkg",
+        "test",
+        "kind",
+        "failSeeds",
+        "runs",
+        "rate",
+        "hash",
+        "replay"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

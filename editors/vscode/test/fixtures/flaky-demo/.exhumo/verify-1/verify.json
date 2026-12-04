@@ -1,0 +1,44 @@
+{
+ "tool": "exhumo",
+ "kind": "verify-fix",
+ "created": "2026-12-02T20:13:04.800Z",
+ "buggyInitrd": "/FIXTURE/.exhumo/flaky/build/example.com_flaky-demo_registry.test.cpio.gz",
+ "fixedInitrd": "/FIXTURE/.exhumo/fixed/registry.test.cpio.gz",
+ "args": [
+  "-test.timeout",
+  "120s"
+ ],
+ "others": 8,
+ "from": "/FIXTURE/.exhumo/flaky/example.com_flaky-demo_registry/results.jsonl",
+ "verdict": "fixed",
+ "clock": "exhumo-clock-1",
+ "params": {
+  "mode": "boot",
+  "at": null,
+  "clock": "exhumo-clock-1",
+  "chaos": 0.05,
+  "jump": 4,
+  "step": 0.02,
+  "jitter": 1,
+  "mem": 256,
+  "kenv": ""
+ },
+ "buggy": {
+  "from": ".exhumo/flaky/example.com_flaky-demo_registry/results.jsonl",
+  "runs": 10,
+  "matched": 2,
+  "failRate": 0.2,
+  "failingSeeds": [
+   2,
+   4
+  ]
+ },
+ "fixed": {
+  "runs": 10,
+  "failing": [],
+  "results": "/FIXTURE/.exhumo/verify-1796242369360/fixed/results.jsonl",
+  "failingDetail": []
+ },
+ "pAllPassByChance": 0.107374,
+ "note": "A seed is a schedule of ONE binary image; on the fixed build the same seed is a different schedule, so this check is statistical: it runs the buggy-failing seeds plus K fresh ones."
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="4" failures="1" errors="0" time="3.912">
+	<testsuite tests="3" failures="1" time="3.410" name="git.example.com/acme/ledger-sync/internal/batch" timestamp="2026-12-01T14:02:11Z">
+		<properties>
+			<property name="go.version" value="go1.23.4 linux/amd64"></property>
+		</properties>
+		<testcase classname="git.example.com/acme/ledger-sync/internal/batch" name="TestFlushSize" time="0.010"></testcase>
+		<testcase classname="git.example.com/acme/ledger-sync/internal/batch" name="TestFlushOnClose" time="3.120">
+			<failure message="Failed" type="">=== RUN   TestFlushOnClose&#xA;panic: send on closed channel&#xA;&#xA;goroutine 34 [running]:&#xA;git.example.com/acme/ledger-sync/internal/batch.(*Batcher).flush(0xc000124000)&#xA;&#x9;/builds/acme/ledger-sync/internal/batch/batcher.go:142 +0x1b4&#xA;git.example.com/acme/ledger-sync/internal/batch.(*Batcher).run(0xc000124000)&#xA;&#x9;/builds/acme/ledger-sync/internal/batch/batcher.go:97 +0x85&#xA;created by git.example.com/acme/ledger-sync/internal/batch.New in goroutine 33&#xA;&#x9;/builds/acme/ledger-sync/internal/batch/batcher.go:51 +0x13d&#xA;FAIL&#x9;git.example.com/acme/ledger-sync/internal/batch&#x9;3.410s&#xA;</failure>
+		</testcase>
+		<testcase classname="git.example.com/acme/ledger-sync/internal/batch" name="TestFlushOnClose/drain" time="0.000">
+			<skipped message="=== RUN   TestFlushOnClose/drain&#xA;"></skipped>
+		</testcase>
+	</testsuite>
+	<testsuite tests="1" failures="0" time="0.502" name="git.example.com/acme/ledger-sync/internal/store" timestamp="2026-12-01T14:02:11Z">
+		<testcase classname="git.example.com/acme/ledger-sync/internal/store" name="TestPut" time="0.500"></testcase>
+	</testsuite>
+</testsuites>

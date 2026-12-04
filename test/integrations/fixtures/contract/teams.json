@@ -1,0 +1,15 @@
+{
+ "recorded": "from the vendor's public documentation examples, 2026-12; no request was sent to the vendor",
+ "contract": "Teams Workflows webhook: message with one Adaptive Card 1.4 attachment",
+ "docs": "https://learn.microsoft.com/en-us/connectors/teams/?tabs=text1#microsoft-teams-webhook",
+ "url": "^https://[a-z0-9.-]+\\.logic\\.azure\\.com/|^https://[a-z0-9.-]+\\.environment\\.api\\.powerplatform\\.com/",
+ "required": [
+  "type",
+  "attachments"
+ ],
+ "response": {
+  "status": 202,
+  "contentType": "text/plain",
+  "body": ""
+ }
+}

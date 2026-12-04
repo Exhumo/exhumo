@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/proof-bundle.schema.json",
+  "title": "CI proof bundle manifest.json",
+  "description": "manifest.json of a proof bundle written by the CI action (lib/repro.mjs repro). files: sha256 of every bundle file that a verifier checks.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "enum": [
+        "exhumo-proof/1"
+      ]
+    },
+    "created": {
+      "type": "string"
+    },
+    "ci": {
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "string"
+        },
+        "sha": {
+          "type": "string"
+        },
+        "runId": {
+          "type": "string"
+        },
+        "attempt": {
+          "type": "string"
+        },
+        "artifact": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo",
+        "sha",
+        "runId",
+        "artifact"
+      ],
+      "additionalProperties": true
+    },
+    "engine": {
+      "type": "object"
+    },
+    "meter": {
+      "type": "object",
+      "properties": {
+        "seeds": {
+          "type": "integer"
+        },
+        "cpuSeconds": {
+          "type": "number"
+        },
+        "seedMinutes": {
+          "type": "number"
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pkg": {
+            "type": "string"
+          },
+          "test": {
+            "type": "string"
+          },
+          "found": {
+            "type": "boolean"
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "seeds": {
+            "type": "string"
+          },
+          "runs": {
+            "type": "integer"
+          },
+          "params": {
+            "$ref": "common.schema.json#/$defs/params"
+          },
+          "goVersion": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "initrdSha256": {
+            "$ref": "common.schema.json#/$defs/sha256"
+          },
+          "cpuSeconds": {
+            "type": "number"
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "hash": {
+            "$ref": "common.schema.json#/$defs/hash12"
+          },
+          "sig": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "failSeeds": {
+            "$ref": "common.schema.json#/$defs/seeds"
+          },
+          "failRate": {
+            "type": "number"
+          },
+          "reps": {
+            "type": "integer"
+          },
+          "repsIdentical": {
+            "type": "boolean"
+          },
+          "pointer": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outputTail": {
+            "type": "string"
+          },
+          "dir": {
+            "type": "string"
+          },
+          "replayCmd": {
+            "type": "string"
+          },
+          "replayOneLine": {
+            "type": "string"
+          },
+          "replayFromSource": {
+            "type": "string"
+          },
+          "replayPublic": {
+            "type": "string"
+          },
+          "wallSeconds": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "pkg",
+          "test",
+          "found",
+          "runs",
+          "params",
+          "image",
+          "initrdSha256"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/sha256"
+      }
+    },
+    "bundleId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "uri": {
+      "type": "string",
+      "pattern": "^exhumo://"
+    }
+  },
+  "required": [
+    "schema",
+    "created",
+    "ci",
+    "tests",
+    "files",
+    "bundleId"
+  ],
+  "additionalProperties": true
+}

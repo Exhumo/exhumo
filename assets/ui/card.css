@@ -1,0 +1,28 @@
+/* The result card (lib/integrations/out/card.mjs cardHtml): the same card in the dashboard, the share viewer and
+   anywhere a page shows one result. Carmine only for a failure that is still open, prussian for proven. Uses the
+   page's variables when it has them (--ink, --red, --blu, ...), the brand values otherwise. */
+.xcard{--c-ink:var(--ink,#10131A);--c-mut:var(--mut,#4B5262);--c-line:var(--line,#DADDE3);--c-red:var(--red,#C1121F);--c-blu:var(--blu,#0B4F8A);--c-sur:var(--sur,#F5F6F8);--c-term:#0F1217;--c-tink:#E8EAEE;
+  border:1.5px solid var(--c-line);border-left:6px solid var(--c-red);border-radius:10px;padding:16px 18px 14px;background:var(--bg,#fff);color:var(--c-ink);font-family:Literata,Georgia,serif;min-width:0}
+.xcard.pass{border-left-color:var(--c-blu)}
+.xcard.pending{border-left-color:var(--c-line)}
+.xcard-st{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--c-red)}
+.xcard.pass .xcard-st{color:var(--c-blu)}.xcard.pending .xcard-st{color:var(--c-mut)}
+.xcard-st .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px;background:currentColor}
+.xcard.pending .xcard-st .dot{background:transparent;border:1.5px solid currentColor}
+.xcard-h{margin:0 0 10px;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.01em;overflow-wrap:anywhere}
+.xcard-ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;list-style:none;margin:0 0 12px;padding:0;counter-reset:s}
+.xcard-ladder li{font-size:12.5px;line-height:1.25;color:var(--c-mut);padding-top:9px;position:relative}
+.xcard-ladder li::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:2px;background:var(--c-line)}
+.xcard-ladder li.on{color:var(--c-ink)}
+.xcard-ladder li.on::before{background:var(--c-red)}
+.xcard.pass .xcard-ladder li.on::before{background:var(--c-blu)}
+.xcard-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:6px 18px;margin:0 0 10px}
+.xcard-facts div{min-width:0}
+.xcard-facts dt{font-size:12.5px;color:var(--c-mut)}
+.xcard-facts dd{margin:0;font-family:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
+.xcard-rl{margin:4px 0 4px;font-size:13px;color:var(--c-mut)}
+.xcard-cmd{margin:0 0 10px;background:var(--c-term);color:var(--c-tink);border-radius:7px;padding:9px 11px;font:12.5px/1.5 "Geist Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.xcard-next{margin:0 0 6px;font-size:15px}
+.xcard-links{margin:0;font-size:14px}
+.xcard-links a{color:var(--c-blu)}
+.xcard-next code{font-family:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.86em}

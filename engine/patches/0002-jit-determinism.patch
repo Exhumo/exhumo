@@ -1,0 +1,46 @@
+Exhumo fork of unkernel 0.3.0-261129-61519ce, patch 0002: JIT determinism (CPU 0's JIT host)
+File: dist/_chunks/core.mjs (unkernel's JavaScript SDK, MIT; its notice is unchanged)
+
+unkernel's JIT host (JitHost) has two side effects that depend on when V8's GC collects freed compiled modules (a
+FinalizationRegistry callback), not on the guest:
+  1. #nudge() (called on each compile once >= 256 freed modules are still uncollected) reads performance.now(), which
+     is exhumo-clock-1's virtual clock: every such read advances the clock and draws the seeded RNG, so the number of
+     nudges (GC timing) changes every later timer interrupt. Measured: LangGraph #8382, same seed, 4 processes: the
+     runs with gcNudges=1 gave another hash than the runs with gcNudges=0.
+  2. compile() refuses (returns -1) while >= 2048 freed modules are uncollected: the guest block then never compiles,
+     which changes the clock reads and interrupt points.
+The fix: the nudge's patience counter counts nudges, not milliseconds (no clock read), and compile() never refuses
+(the nudges still push V8 to collect). compile()'s own two clock reads stay: their count is a function of the guest's
+blocks, and every published JIT-on hash (gallery, references) includes them. globalThis.__unkernelJitDet marks the
+patch (lib/unkernel-pin.mjs reports it).
+
+Origin: lib/patch-unkernel.mjs (JIT_EDITS, core.mjs part); same bytes as that script produced.
+
+--- a/dist/_chunks/core.mjs
++++ b/dist/_chunks/core.mjs
+@@ -19499,6 +19499,7 @@
+ const NUDGE_BYTES = 64 << 20;
+ const NUDGE_MAX = 2 ** 32;
+ const NUDGE_PATIENCE_MS = 250;
++globalThis.__unkernelJitDet = 1; // [exhumo patch: JIT determinism]
+ var JitHost = class {
+ 	stats;
+ 	#opts;
+@@ -19594,7 +19595,7 @@
+ 	compile(ptr, len, slot, flags = 0) {
+ 		const st = this.stats;
+ 		if (st.retained >= this.#nudgeAt) this.#nudge();
+-		if (st.retained >= this.#limit) {
++		if (false && st.retained >= this.#limit) { // [exhumo patch: JIT determinism] never refuse (GC-timed)
+ 			if (st.refused++ === 0) this.#opts.log?.(`[jit] ${st.retained} freed modules not collected by the engine yet; refusing compiles until it catches up`);
+ 			this.#publish();
+ 			return -1;
+@@ -19667,7 +19668,7 @@
+ 		this.#publish();
+ 	}
+ 	#nudge() {
+-		const now = performance.now();
++		const now = this.stats.gcNudges; // [exhumo patch: JIT determinism] no clock read (was performance.now())
+ 		if (this.stats.collected !== this.#nudgeCheckCollected) {
+ 			this.#nudgeCheckCollected = this.stats.collected;
+ 			this.#nudgeCheckAt = now;

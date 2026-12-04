@@ -1,0 +1,13 @@
+{
+  "source": "newrelic",
+  "issueId": "0f7a2c1e-5b3d-4e8f-9a6b-1c2d3e4f5a6b",
+  "title": "notifier: error rate > 1% (TransactionError)",
+  "description": "panic: runtime error: invalid memory address or nil pointer dereference\n[signal SIGSEGV: segmentation violation code=0x1 addr=0x18 pc=0x6a1b2c]\n\ngoroutine 112 [running]:\ngit.example.com/acme/notifier/retry.(*Backoff).Next(0x0)\n\t/src/retry/backoff.go:63 +0x2c\ngit.example.com/acme/notifier/deliver.(*Worker).send(0xc0001a2000, {0xc0003b4000, 0x1f4})\n\t/src/deliver/worker.go:88 +0x1d0\ncreated by git.example.com/acme/notifier/deliver.Start in goroutine 1\n\t/src/deliver/worker.go:41 +0x9a",
+  "priority": "CRITICAL",
+  "state": "ACTIVATED",
+  "issueUrl": "https://one.newrelic.com/alerts-ai/issues/0f7a2c1e",
+  "createdAt": 1796204700000,
+  "updatedAt": 1796204700000,
+  "entityNames": ["notifier"],
+  "tags": { "appName": ["notifier"], "environment": ["production"], "tags.commit": ["5e6f70819a2b"] }
+}

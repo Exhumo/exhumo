@@ -1,0 +1,7 @@
+panic: close of closed channel
+github.com/quic-go/quic-go/http3.(*Server).decreaseConnCount(...)
+http3/server.go:289
+github.com/quic-go/quic-go/http3.(*Server).serveListener.func1()
+http3/server.go:340
+created by github.com/quic-go/quic-go/http3.(*Server).serveListener
+http3/server.go:333

@@ -1,0 +1,67 @@
+{
+ "class": "grpcsrv",
+ "title": "gRPC server (grpc-go): N client connections send RPCs to a server, which is then shut down",
+ "knobs": [
+  {
+   "name": "clients",
+   "values": [
+    "1",
+    "4"
+   ],
+   "desc": "number of client connections"
+  },
+  {
+   "name": "conc",
+   "values": [
+    "1",
+    "4"
+   ],
+   "desc": "concurrent RPC loops per connection"
+  },
+  {
+   "name": "rpc",
+   "values": [
+    "unary",
+    "stream"
+   ],
+   "desc": "RPC type: unary call or server-streaming call"
+  },
+  {
+   "name": "sopt",
+   "values": [
+    "none",
+    "workers",
+    "maxstreams",
+    "conntimeout"
+   ],
+   "desc": "server option: none; NumStreamWorkers(4) worker pool; MaxConcurrentStreams(2); ConnectionTimeout(50ms)"
+  },
+  {
+   "name": "load",
+   "values": [
+    "20",
+    "300"
+   ],
+   "desc": "milliseconds of traffic before shutdown"
+  },
+  {
+   "name": "shut",
+   "values": [
+    "graceful",
+    "stop",
+    "graceful_deadline",
+    "graceful_stop_race",
+    "stop_graceful"
+   ],
+   "desc": "shutdown sequence: GracefulStop(); Stop(); GracefulStop() with a 1 s deadline then Stop(); GracefulStop() and Stop() called concurrently; Stop() then GracefulStop()"
+  },
+  {
+   "name": "during",
+   "values": [
+    "keep",
+    "quiesce"
+   ],
+   "desc": "keep: clients keep sending RPCs during shutdown; quiesce: clients stop before shutdown"
+  }
+ ]
+}

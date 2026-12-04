@@ -1,0 +1,65 @@
+{
+ "class": "pubsub",
+ "title": "pub/sub client (nats.go with an embedded nats-server): subscriptions receive published messages, then the app shuts down (3 rounds)",
+ "knobs": [
+  {
+   "name": "nsubs",
+   "values": [
+    "1",
+    "4"
+   ],
+   "desc": "number of subscriptions"
+  },
+  {
+   "name": "kind",
+   "values": [
+    "plain",
+    "queue"
+   ],
+   "desc": "plain Subscribe or QueueSubscribe (queue group)"
+  },
+  {
+   "name": "sub_stop",
+   "values": [
+    "none",
+    "unsub",
+    "drain"
+   ],
+   "desc": "per-subscription shutdown: none; sub.Unsubscribe(); sub.Drain()"
+  },
+  {
+   "name": "listener",
+   "values": [
+    "no",
+    "yes"
+   ],
+   "desc": "yes: register sub.StatusChanged(SubscriptionClosed), wait for it, then close the app's message channel"
+  },
+  {
+   "name": "conn_stop",
+   "values": [
+    "close",
+    "drain",
+    "flush_close"
+   ],
+   "desc": "connection shutdown: nc.Close(); nc.Drain(); nc.Flush() then nc.Close()"
+  },
+  {
+   "name": "timing",
+   "values": [
+    "after",
+    "concurrent",
+    "before"
+   ],
+   "desc": "connection shutdown after the subscriptions are stopped, concurrently with them, or before them"
+  },
+  {
+   "name": "load",
+   "values": [
+    "10",
+    "100"
+   ],
+   "desc": "milliseconds of publishing before shutdown"
+  }
+ ]
+}

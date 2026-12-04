@@ -1,0 +1,66 @@
+{
+ "tool": "exhumo",
+ "version": 1,
+ "created": "2026-12-03T15:25:38.347Z",
+ "initrd": "/work/tinybank/.exhumo/flaky-race/build/example.com_tinybank_bank.test.race.cpio.gz",
+ "initrdSha": "bd7b69c9350d",
+ "goVersion": "go1.24.7",
+ "args": [
+  "-test.timeout",
+  "120s"
+ ],
+ "clock": "exhumo-clock-1",
+ "params": {
+  "mode": "boot",
+  "at": null,
+  "clock": "exhumo-clock-1",
+  "chaos": 0.05,
+  "jump": 4,
+  "step": 0.02,
+  "jitter": 1,
+  "mem": 256,
+  "kenv": ""
+ },
+ "oracle": null,
+ "match": null,
+ "seeds": "1..2",
+ "label": "example.com/tinybank/bank",
+ "target": {
+  "pkg": "example.com/tinybank/bank",
+  "arg": "example.com/tinybank/bank",
+  "tags": null,
+  "test": true
+ },
+ "memAuto": {
+  "tried": [
+   256
+  ],
+  "mem": 256
+ },
+ "engine": {
+  "hdr": 1,
+  "mode": "boot",
+  "at": null,
+  "snap": null,
+  "V": 0,
+  "chaos": 0.05,
+  "jump": 4,
+  "step": 0.02,
+  "jitter": 1,
+  "mem": 256,
+  "initrd": "bd7b69c9350d",
+  "args": [
+   "-test.timeout",
+   "120s"
+  ],
+  "node": "v24.22.3",
+  "unkernel": "0.3.0-261129-61519ce",
+  "unkernelWasm": "041e9575851a",
+  "pinned": true,
+  "model": "exhumo-clock-1",
+  "patched": true,
+  "reapV2": true,
+  "jit": true,
+  "jitDet": true
+ }
+}

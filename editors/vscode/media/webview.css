@@ -1,0 +1,13 @@
+@font-face{font-family:Literata;font-style:normal;font-weight:300 800;src:url(fonts/literata.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:400 600;src:url(fonts/geistmono.woff2) format("woff2")}
+body{margin:0;padding:18px 22px 40px;background:#fff;color:#10131A;font:16px/1.55 Literata,Georgia,serif}
+.wv-h h1{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0 0 6px}
+.wv-h p{margin:0 0 18px;color:#2B303B;max-width:60em}
+.wv-h code{font:13.5px "Geist Mono",ui-monospace,monospace}
+.wv-h .dim{color:#4B5262;font:12.5px "Geist Mono",ui-monospace,monospace}
+body.vscode-dark,body.vscode-high-contrast{background:#16181D;color:#E8EAEE}
+body.vscode-dark .wv-h p,body.vscode-high-contrast .wv-h p{color:#C9CED7}
+body.vscode-dark .wv-h .dim{color:#A3A9B6}
+body.vscode-dark .tt,body.vscode-high-contrast .tt{--bg:#16181D;--ink:#E8EAEE;--ink2:#C9CED7;--mut:#A3A9B6;--sur:#1F2229;--line:#343844;--line2:#2C3039;--red:#F0525C;--redd:#FF8A90;--redt:#3A1D21;--blu:#7CB4E8;--blut:#18283A;--term:#0F1217}
+body.vscode-dark .tt button.tt-go{color:#16181D}
+body.vscode-dark .tt-st.cpu{color:#16181D}

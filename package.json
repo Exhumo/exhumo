@@ -1,0 +1,93 @@
+{
+  "name": "exhumo",
+  "version": "0.5.0-rc.6",
+  "description": "Replay a flaky Go test bit for bit, then prove the fix: seeded schedules of your test in Linux compiled to WebAssembly, local, with re-checkable fix certificates",
+  "homepage": "https://exhumo.github.io/exhumo/",
+  "bugs": {
+    "url": "https://github.com/Exhumo/exhumo/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Exhumo/exhumo.git"
+  },
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Cyberwael",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "exhumo": "bin/exhumo.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "engine",
+    "assets",
+    "action",
+    "contrib",
+    "examples",
+    "docs",
+    "gallery",
+    "atlas",
+    "templates",
+    "site",
+    "agents",
+    "viewer",
+    "schemas",
+    "llms.txt",
+    "llms-full.txt",
+    "README.md",
+    "THIRD-PARTY.md",
+    "LICENSE",
+    "NOTICE",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "!examples/real-bugs/images",
+    "!examples/**/.exhumo",
+    "!engine/upstream",
+    "!**/*.test"
+  ],
+  "scripts": {
+    "postinstall": "node engine/apply.mjs",
+    "test": "node test/engine.mjs && node test/unit.mjs && node test/firstrun.mjs && node test/agent.mjs && node test/rt.mjs && node test/cert.mjs && node test/quarantine.mjs && node test/security.mjs && node test/rules.mjs && node tools/check-hygiene.mjs",
+    "test:security": "node test/security.mjs",
+    "test:cert": "node test/cert.mjs",
+    "test:quarantine": "node test/quarantine.mjs",
+    "test:rules": "node test/rules.mjs",
+    "test:capsule": "nice -n 10 node test/capsule.mjs",
+    "test:agent": "node test/agent.mjs",
+    "test:rt": "node test/rt.mjs",
+    "test:e2e": "nice -n 10 node test/e2e.mjs",
+    "test:gallery": "nice -n 10 node test/gallery.mjs",
+    "test:rss": "nice -n 10 node test/rss.mjs",
+    "test:ui": "node test/ui.mjs",
+    "test:gosdk": "node test/gosdk.mjs",
+    "test:firstrun": "node test/firstrun.mjs",
+    "test:action": "python3 test/action-local.py --workdir examples/flaky-demo --input seeds=1..6 --input comment=false",
+    "test:integrations": "node --test test/integrations/unit.test.mjs test/integrations/contract.test.mjs test/integrations/setup.test.mjs test/integrations/e2e.test.mjs",
+    "prepack": "node engine/apply.mjs --check && node tools/check-gpl-source.mjs --tree . --channel npm-prepack",
+    "test:engine": "node test/engine.mjs",
+    "upstream-watch": "node tools/upstream-watch.mjs",
+    "check:gpl": "node tools/check-gpl-source.mjs",
+    "check:hygiene": "node tools/check-hygiene.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "unkernel": "file:engine/upstream/unkernel-0.3.0-261129-61519ce-stripped.tgz",
+    "zod": "^4"
+  },
+  "bundleDependencies": [
+    "unkernel"
+  ],
+  "keywords": [
+    "flaky-tests",
+    "heisenbug",
+    "concurrency",
+    "race",
+    "deterministic",
+    "replay",
+    "go",
+    "mcp"
+  ]
+}

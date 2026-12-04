@@ -1,0 +1,162 @@
+name: exhumo certify
+description: >
+  Certify a fix on a pull request ("Proven by Exhumo"): build the base and head commits reproducibly, run the failing
+  test under deterministic schedules on both, and post one PR comment with a badge, the before/after counts and a
+  certificate anyone can re-check with `exhumo check-cert`. Also creates an "Exhumo certificate" check run.
+author: exhumo
+branding: { icon: check-circle, color: green }
+
+inputs:
+  package:
+    description: Go package of the test (e.g. ./cache)
+    required: true
+  test-args:
+    description: Test binary arguments, e.g. "-test.run ^TestConcurrentGet$ -test.timeout 60s"
+    required: true
+  buggy-commit:
+    description: The commit with the bug (default the PR base)
+    default: ""
+  fixed-commit:
+    description: The commit with the fix (default the PR head)
+    default: ""
+  seeds:
+    description: Seeds of the buggy image (the free plan runs up to 60)
+    default: "1..30"
+  fresh:
+    description: Fresh seeds on the fixed image (empty = enough to beat the buggy rate, at least 20)
+    default: ""
+  race:
+    description: Build with the Go race detector (needs an aarch64 C cross compiler on the runner)
+    default: "false"
+  license:
+    description: Exhumo licence (pass it from a secret) for Team / Business; empty = Free (public repositories). docs/plans.md
+    default: ""
+  confidence:
+    description: 0.95 (0.99 and 0.999 on the team plan)
+    default: "0.95"
+  sign-key-secret:
+    description: Optional ed25519 private key (PEM) from a secret, to sign the certificate; the proof is the re-execution either way
+    default: ""
+  exhumo-package:
+    description: npm spec to install exhumo from; empty packs the exhumo checkout this action comes from
+    default: ""
+  node-version:
+    description: "Node.js version (>= 24)"
+    default: "24"
+  comment:
+    description: Post (or edit) the PR comment
+    default: "true"
+  check-run:
+    description: Create a check run with the certificate (needs checks write permission)
+    default: "true"
+  pr-number:
+    description: PR to comment on (defaults to the triggering PR)
+    default: ""
+  fail-unless-proven:
+    description: Fail the step unless the certificate is "fixed" (proven)
+    default: "false"
+
+outputs:
+  level:
+    description: fixed | passes | reduced | not-fixed (empty if no certificate)
+    value: ${{ steps.cert.outputs.level }}
+  certificate:
+    description: Path of certificate.json
+    value: ${{ steps.cert.outputs.certificate }}
+  id:
+    description: Content id of the certificate (sha256:...)
+    value: ${{ steps.cert.outputs.id }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with: { node-version: "${{ inputs.node-version }}" }
+
+    - name: Install exhumo
+      shell: bash
+      env:
+        EXHUMO_PKG: ${{ inputs.exhumo-package }}
+        ACTION_ROOT: ${{ github.action_path }}/../..
+      run: |
+        if [ -z "$EXHUMO_PKG" ]; then
+          EXHUMO_PKG="$(cd "$ACTION_ROOT" && npm pack --silent --pack-destination "$RUNNER_TEMP")"
+          EXHUMO_PKG="$RUNNER_TEMP/$EXHUMO_PKG"
+        fi
+        mkdir -p "$RUNNER_TEMP/exhumo"
+        npm install --no-fund --no-audit --prefix "$RUNNER_TEMP/exhumo" "$EXHUMO_PKG"
+        echo "$RUNNER_TEMP/exhumo/node_modules/.bin" >> "$GITHUB_PATH"
+
+    - name: Certify
+      id: cert
+      shell: bash
+      env:
+        BUGGY: ${{ inputs.buggy-commit || github.event.pull_request.base.sha }}
+        FIXED: ${{ inputs.fixed-commit || github.event.pull_request.head.sha || github.sha }}
+        SIGN_KEY: ${{ inputs.sign-key-secret }}
+        EXHUMO_LICENSE: ${{ inputs.license }}
+        EXHUMO_REPO_VISIBILITY: ${{ github.event.repository.private && 'private' || 'public' }}
+      run: |
+        set +e
+        out="$RUNNER_TEMP/exhumo-cert"
+        sign=""
+        if [ -n "$SIGN_KEY" ]; then umask 077; printf '%s\n' "$SIGN_KEY" > "$RUNNER_TEMP/cert-key.pem"; sign="--sign-key $RUNNER_TEMP/cert-key.pem"; fi
+        git fetch --no-tags --depth=200 origin "$BUGGY" "$FIXED" 2>/dev/null || true
+        exhumo certify --repo . --buggy-commit "$BUGGY" --fixed-commit "$FIXED" --pkg "${{ inputs.package }}" \
+          --repo-url "${{ github.server_url }}/${{ github.repository }}" --pr "${{ inputs.pr-number || github.event.pull_request.number }}" \
+          --seeds "${{ inputs.seeds }}" ${{ inputs.fresh && format('--fresh {0}', inputs.fresh) || '' }} --confidence "${{ inputs.confidence }}" \
+          ${{ inputs.race == 'true' && '--race' || '' }} $sign --nice 10 -o "$out" --json -- ${{ inputs.test-args }} > "$out.json"
+        code=$?
+        rm -f "$RUNNER_TEMP/cert-key.pem"
+        set -e
+        if [ "$code" -ge 3 ]; then echo "::error::exhumo certify failed (exit $code)"; cat "$out.json"; exit "$code"; fi
+        if [ -f "$out/certificate.json" ]; then
+          echo "certificate=$out/certificate.json" >> "$GITHUB_OUTPUT"
+          echo "dir=$out" >> "$GITHUB_OUTPUT"
+          echo "level=$(node -e 'console.log(require(process.argv[1]).claim.level)' "$out/certificate.json")" >> "$GITHUB_OUTPUT"
+          echo "id=$(node -e 'console.log(require(process.argv[1]).id)' "$out/certificate.json")" >> "$GITHUB_OUTPUT"
+          cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"
+        else
+          node -e 'const r=require(process.argv[1]);console.log("exhumo certify: "+(r.reason||r.error||"no certificate"))' "$out.json" | tee -a "$GITHUB_STEP_SUMMARY"
+        fi
+
+    - name: Upload the certificate and both images
+      if: always() && steps.cert.outputs.dir
+      uses: actions/upload-artifact@v4
+      with:
+        name: exhumo-certificate-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ steps.cert.outputs.dir }}/certificate.json
+          ${{ steps.cert.outputs.dir }}/summary.md
+          ${{ steps.cert.outputs.dir }}/badge.svg
+          ${{ steps.cert.outputs.dir }}/images/*.cpio.gz
+        retention-days: 30
+
+    - name: Comment on the PR and create the check run
+      if: steps.cert.outputs.certificate && (inputs.pr-number != '' || github.event.pull_request.number)
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR: ${{ inputs.pr-number || github.event.pull_request.number }}
+      run: |
+        dir="${{ steps.cert.outputs.dir }}"
+        # Free plan on a private repository: the certificate is saved (artifact) but not posted (docs/plans.md)
+        if [ ! -f "$dir/comment.md" ]; then echo "::notice::$(head -1 "$dir/summary.md" | sed 's/^> //')"; exit 0; fi
+        body="$RUNNER_TEMP/exhumo-cert-comment.md"
+        { cat "$dir/comment.md"
+          echo; echo "<sub>Certificate and both images: artifact exhumo-certificate-${{ github.run_id }}-${{ github.run_attempt }}. Download it, then: \`exhumo check-cert certificate.json --images images\`.</sub>"; } > "$body"
+        if [ "${{ inputs.comment }}" = "true" ]; then
+          # one comment per PR: edit the one that carries the <!-- exhumo-certificate --> marker, else add it
+          id=$(gh api "repos/${{ github.repository }}/issues/$PR/comments" --paginate --jq '.[] | select(.body | contains("<!-- exhumo-certificate -->")) | .id' | tail -1)
+          if [ -n "$id" ]; then gh api -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -F body=@"$body" > /dev/null
+          else gh pr comment "$PR" --repo "${{ github.repository }}" --body-file "$body"; fi
+        fi
+        if [ "${{ inputs.check-run }}" = "true" ]; then
+          exhumo cert-notify "${{ steps.cert.outputs.certificate }}" --to github-check --repo "${{ github.repository }}" --sha "${{ github.event.pull_request.head.sha || github.sha }}" --json > /dev/null
+          gh api -X POST "repos/${{ github.repository }}/check-runs" --input <(node -e 'console.log(JSON.stringify(require(process.argv[1]).body))' "$dir/notify/github-check.json") > /dev/null || echo "::warning::check run not created (the token needs checks: write)"
+        fi
+
+    - name: Fail unless proven
+      if: inputs.fail-unless-proven == 'true' && steps.cert.outputs.level != 'fixed'
+      shell: bash
+      run: echo "::error::the fix is not proven (certificate level '${{ steps.cert.outputs.level }}')" && exit 1

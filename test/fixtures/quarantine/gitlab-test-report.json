@@ -1,0 +1,5 @@
+{"total_time":3.1,"total_count":3,"success_count":3,"failed_count":0,"skipped_count":0,"error_count":0,"test_suites":[
+ {"name":"go","total_time":3.1,"total_count":3,"success_count":3,"failed_count":0,"skipped_count":0,"error_count":0,"suite_error":null,"test_cases":[
+  {"status":"success","name":"TestBalancerSwitch","classname":"gitlab.com/acme/rpc/balancer","file":"balancer/switch_test.go","execution_time":0.2,"system_output":null,"stack_trace":null,"recent_failures":{"count":3,"base_branch":"main"}},
+  {"status":"success","name":"TestStable","classname":"gitlab.com/acme/rpc/balancer","execution_time":0.1,"system_output":null,"stack_trace":null,"recent_failures":null}
+ ]}]}

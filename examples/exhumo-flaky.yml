@@ -1,0 +1,69 @@
+# Example workflow: copy to .github/workflows/exhumo-flaky.yml.
+# - nightly: hunt every package for flaky tests
+# - when the "CI" workflow fails on a PR: hunt again on the PR's head commit and comment the seeds + replay commands
+#
+# Security: workflow_run executes with the base repository's privileges, and the hunt RUNS THE PR'S CODE.
+# So the hunt job gets a read-only token and no secrets; a separate job with pull-requests: write only reads the
+# hunt's summary.md artifact (treated as text) and posts it.
+name: exhumo flaky hunt
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+    inputs:
+      seeds: { description: "seed range", default: "1..50" }
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: exhumo-${{ github.event.workflow_run.head_sha || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hunt:
+    if: >
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'pull_request')
+    runs-on: ubuntu-latest   # 4 vCPU / 16 GB on public repos: -j 4 fits (each engine process ~350 MB)
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      flaky: ${{ steps.exhumo.outputs.flaky-count }}
+      broken: ${{ steps.exhumo.outputs.broken-count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - id: exhumo
+        uses: OWNER/exhumo/action@v0.3.0   # not published yet: or vendor the repository and use ./path/to/exhumo/action
+        with:
+          packages: ./...
+          seeds: ${{ inputs.seeds || (github.event_name == 'schedule' && '1..50' || '1..20') }}
+          comment: "false"
+
+  comment:
+    needs: hunt
+    if: github.event_name == 'workflow_run' && (needs.hunt.outputs.flaky != '0' || needs.hunt.outputs.broken != '0')
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "exhumo-flaky-${{ github.run_id }}-*", merge-multiple: true, path: report }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+        if: env.PR != ''
+        run: |
+          { echo "<!-- exhumo-flaky -->"; cat report/summary.md; echo;
+            echo "Artifact: exhumo-flaky-${{ github.run_id }}-* (initrds + outputs; run the replay command next to the initrd)."; } > body.md
+          gh pr comment "$PR" --repo "${{ github.repository }}" --body-file body.md

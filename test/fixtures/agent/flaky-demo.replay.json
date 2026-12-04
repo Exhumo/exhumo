@@ -1,0 +1,38 @@
+{
+ "schema": "exhumo.replay/1",
+ "exhumo": "0.2.1",
+ "ok": false,
+ "command": "replay",
+ "exitCode": 1,
+ "seed": 2,
+ "status": "FAIL",
+ "match": true,
+ "hash": "6514aa287864",
+ "expected": null,
+ "hashMatches": null,
+ "reps": 1,
+ "repsIdentical": true,
+ "tests": [
+  "TestGetDialsOnce"
+ ],
+ "sig": null,
+ "exit": 256,
+ "output": "init: lo up\r\n--- FAIL: TestGetDialsOnce (0.03s)\r\n    registry_test.go:21: round 14: dialed 2 times, want 1\r\nFAIL\r\n\r\nKA_DONE status=256\r\n[    0.308410] reboot: Power down\r\n",
+ "outputFile": "/work/flaky-demo/.exhumo/flaky/example.com_flaky-demo_registry/replay-2-1796243926843/out/seed-2.txt",
+ "clock": "exhumo-clock-1",
+ "params": {
+  "mode": "boot",
+  "at": null,
+  "clock": "exhumo-clock-1",
+  "chaos": 0.05,
+  "jump": 4,
+  "step": 0.02,
+  "jitter": 1,
+  "mem": 256,
+  "kenv": ""
+ },
+ "args": [
+  "-test.timeout",
+  "120s"
+ ]
+}

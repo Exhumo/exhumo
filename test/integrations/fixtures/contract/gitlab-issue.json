@@ -1,0 +1,18 @@
+{
+ "recorded": "from the vendor's public documentation examples, 2026-12; no request was sent to the vendor",
+ "contract": "GitLab POST /projects/:id/issues {title, description, labels (comma separated)}",
+ "docs": "https://docs.gitlab.com/api/issues/#new-issue",
+ "url": "^https://[^/]+/api/v4/projects/[^/]+/issues$",
+ "required": [
+  "title",
+  "description"
+ ],
+ "response": {
+  "status": 201,
+  "contentType": "application/json",
+  "body": {
+   "iid": 7,
+   "web_url": "https://gitlab.com/acme/edge/-/issues/7"
+  }
+ }
+}

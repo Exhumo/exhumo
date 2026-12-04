@@ -1,0 +1,11 @@
+# Exhumo fork of unkernel 0.3.0-261129-61519ce, patch 0004: do not ship the GL and Vulkan renderers
+#
+# dist/virgl.wasm (virglrenderer) and dist/kwvk-naga.wasm (naga shader translator) are GPL-2.0-or-later glue around
+# MIT code, loaded only when a guest uses virtio-gpu 3D or Vulkan. Exhumo never enables those devices, and its GPL
+# corresponding-source kit (engine/gpl/) covers unkernel.wasm only. Removing them keeps every artifact that carries
+# the engine (npm package, share viewer, self-hosted bundles) to the one GPL binary whose source we hold.
+# The vendored upstream tarball (engine/upstream/) still contains them: see docs/licensing.md (git repository).
+# dist/virgl.mjs (the JS loader) stays: without the wasm it is never reached.
+
+delete dist/virgl.wasm 8d0fa5ff9ac7c9360f82fd3d88b530e2d9510076d0d6fef0a7ff2cb344d35979
+delete dist/kwvk-naga.wasm 03231fb0ca6ce2214b9152739e6589c7713c6c2dba1f1226d0fb974ca8731f63

@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/verify-record.schema.json",
+  "title": "verify.json",
+  "description": "<verify dir>/verify.json (when written): the verify-fix result plus its inputs.",
+  "type": "object",
+  "properties": {
+    "verdict": {
+      "enum": [
+        "fixed",
+        "not-fixed",
+        "inconclusive"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "incomplete": {
+      "type": "boolean"
+    },
+    "planned": {
+      "type": "integer"
+    },
+    "completed": {
+      "type": "integer"
+    },
+    "lost": {
+      "$ref": "common.schema.json#/$defs/seeds"
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "clock": {
+      "type": "string"
+    },
+    "params": {
+      "$ref": "common.schema.json#/$defs/params"
+    },
+    "buggy": {
+      "type": "object",
+      "properties": {
+        "given": {
+          "type": "boolean"
+        },
+        "from": {
+          "type": "string"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "matched": {
+          "type": "integer"
+        },
+        "failRate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "results": {
+          "type": "string"
+        },
+        "failingSeeds": {
+          "$ref": "common.schema.json#/$defs/seeds"
+        }
+      },
+      "required": [],
+      "additionalProperties": true
+    },
+    "fixed": {
+      "type": "object",
+      "properties": {
+        "runs": {
+          "type": "integer"
+        },
+        "planned": {
+          "type": "integer"
+        },
+        "lost": {
+          "$ref": "common.schema.json#/$defs/seeds"
+        },
+        "failing": {
+          "$ref": "common.schema.json#/$defs/seeds"
+        },
+        "results": {
+          "type": "string"
+        },
+        "failingDetail": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "seed": {
+                "type": "integer"
+              },
+              "status": {
+                "$ref": "common.schema.json#/$defs/status"
+              },
+              "tests": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "sig": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "replay": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "seed",
+              "replay"
+            ],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "runs",
+        "failing"
+      ],
+      "additionalProperties": true
+    },
+    "pAllPassByChance": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "note": {
+      "type": "string"
+    },
+    "warning": {
+      "type": "string"
+    },
+    "tool": {
+      "const": "exhumo"
+    },
+    "kind": {
+      "const": "verify-fix"
+    },
+    "created": {
+      "type": "string"
+    },
+    "buggyInitrd": {
+      "type": "string"
+    },
+    "fixedInitrd": {
+      "type": "string"
+    },
+    "args": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "others": {
+      "type": "integer"
+    },
+    "from": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "verdict",
+    "buggyInitrd",
+    "fixedInitrd"
+  ],
+  "additionalProperties": true
+}

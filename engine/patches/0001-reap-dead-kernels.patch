@@ -1,0 +1,49 @@
+Exhumo fork of unkernel 0.3.0-261129-61519ce, patch 0001: reap dead kernels (leak fix v2)
+File: dist/_chunks/core.mjs (unkernel's JavaScript SDK, MIT; its notice is unchanged)
+
+Without it every finished kernel stays reachable: its suspended JSPI stacks are V8 GC roots (+256 MiB virtual /
+~35 MiB RSS per run, CPU per run grows ~2x over 40 runs, long loops get OOM-killed). never() parks its promise in
+NEVER_REJ, and globalThis.__unkernelReap(kernel) (called by Exhumo's engines after a run) rejects every parked stack
+with STACK_DROPPED. v2: a guest still running when the host stopped it (timeout) reaches "if (k.result) return
+never()" only after the reap, so after the first reap never() drops its stack at once (NEVER_DROP).
+The idle poller of a dead kernel resolves with stackDropped() instead of returning without resolving.
+
+Origin: lib/patch-unkernel.mjs (Exhumo 0.1.0 v1, 0.1.1 v2); same bytes as that script produced.
+Status: candidate for upstream (dead kernels stay reachable through parked JSPI stacks).
+
+--- a/dist/_chunks/core.mjs
++++ b/dist/_chunks/core.mjs
+@@ -19715,9 +19715,23 @@
+ const OFLAGS_DIRECTORY = 2;
+ const encoder$1 = new TextEncoder();
+ const decoder$2 = new TextDecoder();
++const NEVER_REJ = /* @__PURE__ */ new Set();
++let NEVER_DROP = false; // [exhumo patch v2] set by the first reap: later never() calls drop their stack at once
+ function never() {
+-	return new Promise(() => {});
++	if (NEVER_DROP) return Promise.reject(STACK_DROPPED);
++	return new Promise((_, rej) => NEVER_REJ.add(rej));
+ }
++globalThis.__unkernelReapV2 = true;
++// [exhumo patch] release every JSPI stack of dead kernels: a suspended wasm stack is a V8 GC root that keeps its kernel alive
++globalThis.__unkernelReap = (k) => {
++	if (k?.resumers) for (const [t, r] of [...k.resumers]) { k.resumers.delete(t); r(Promise.reject(STACK_DROPPED)); }
++	k?.idleWake?.();
++	NEVER_DROP = true;
++	const n = NEVER_REJ.size;
++	for (const r of NEVER_REJ) r(STACK_DROPPED);
++	NEVER_REJ.clear();
++	return n;
++};
+ const STACK_DROPPED = Symbol("unkernel stack dropped");
+ function stackDropped() {
+ 	return Promise.reject(STACK_DROPPED);
+@@ -20068,7 +20082,7 @@
+ 						if (timer !== null) clearTimeout(timer);
+ 						k.idleWake = null;
+ 						k.poller?.awake();
+-						if (k.result) return;
++						if (k.result) { resolve(stackDropped()); return; }
+ 						w.writeEvents(out, nevents, w.ready(subs));
+ 						resolve(ERRNO.SUCCESS);
+ 					};

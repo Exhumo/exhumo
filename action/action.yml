@@ -1,0 +1,145 @@
+name: exhumo flaky-test hunt
+description: >
+  Run Go tests under many deterministic schedules (seeds) in Linux-in-WebAssembly, report flaky tests with the
+  seed and the exact command that replays each failure bit-for-bit. Uploads results.jsonl and posts a summary.
+author: exhumo
+branding: { icon: repeat, color: purple }
+
+inputs:
+  packages:
+    description: Go package patterns to test (space separated)
+    default: ./...
+  go-test-flags:
+    description: Extra `go test` flags, e.g. "-run ^TestCache -short" (-race needs an aarch64 C cross compiler on the runner, else it is ignored; -timeout is virtual time)
+    default: ""
+  seeds:
+    description: Seed range per package (1..N)
+    default: "1..20"
+  jobs:
+    description: Parallel engine processes (empty = by CPU count and free memory; each needs ~350 MB)
+    default: ""
+  clock:
+    description: >
+      Virtual clock: exhumo-clock-1 (default), faithful or explore (instruction-clock profiles, see the README).
+      Recorded in flaky.json and in every result; replay commands carry it.
+    default: "exhumo-clock-1"
+  chaos:
+    description: Preemption pressure (probability of a clock jump per guest clock read). Empty = the clock's default (0.05 for exhumo-clock-1, 0 for faithful/explore)
+    default: ""
+  jump:
+    description: Clock jump size in ms
+    default: "4"
+  working-directory:
+    description: Go module directory
+    default: .
+  exhumo-package:
+    description: >
+      npm spec to install exhumo from (registry name, tarball path or URL). Empty (the default) packs and installs
+      the exhumo checkout this action comes from, so the action and the CLI are always the same version.
+    default: ""
+  node-version:
+    description: "Node.js version (>= 24 required, the engine uses WebAssembly JSPI)"
+    default: "24"
+  comment:
+    description: Post (or update) a PR comment with the report when a PR number is known
+    default: "true"
+  pr-number:
+    description: PR to comment on (defaults to the triggering PR, if any)
+    default: ""
+  fail-on-flaky:
+    description: Fail the step when flaky or always-failing tests are found
+    default: "false"
+
+outputs:
+  flaky-count:
+    description: Number of flaky tests found
+    value: ${{ steps.hunt.outputs.flaky }}
+  broken-count:
+    description: Number of tests that failed on every seed
+    value: ${{ steps.hunt.outputs.broken }}
+  report:
+    description: Path of flaky.json
+    value: ${{ steps.hunt.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with: { node-version: "${{ inputs.node-version }}" }
+
+    - name: Install exhumo
+      shell: bash
+      env:
+        EXHUMO_PKG: ${{ inputs.exhumo-package }}
+        ACTION_ROOT: ${{ github.action_path }}/..
+      run: |
+        if [ -z "$EXHUMO_PKG" ]; then
+          EXHUMO_PKG="$(cd "$ACTION_ROOT" && npm pack --silent --pack-destination "$RUNNER_TEMP")"
+          EXHUMO_PKG="$RUNNER_TEMP/$EXHUMO_PKG"
+        fi
+        mkdir -p "$RUNNER_TEMP/exhumo"
+        npm install --no-fund --no-audit --prefix "$RUNNER_TEMP/exhumo" "$EXHUMO_PKG"
+        echo "$RUNNER_TEMP/exhumo/node_modules/.bin" >> "$GITHUB_PATH"
+        "$RUNNER_TEMP/exhumo/node_modules/.bin/exhumo" doctor
+
+    - name: Cache Go build for linux/arm64
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/go-build
+        key: exhumo-go-arm64-${{ runner.os }}-${{ hashFiles('**/go.sum') }}
+        restore-keys: exhumo-go-arm64-${{ runner.os }}-
+
+    - name: Hunt flaky tests
+      id: hunt
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        set +e
+        out="$RUNNER_TEMP/exhumo-flaky"
+        # the artifact name goes into summary.md's machine-readable block (exhumo://gh/<repo>/runs/<id>/<artifact>)
+        export EXHUMO_ARTIFACT="exhumo-flaky-${{ github.run_id }}-${{ github.run_attempt }}"
+        exhumo flaky --json --nice 10 -o "$out" --seeds "${{ inputs.seeds }}" \
+          ${{ inputs.jobs && format('-j {0}', inputs.jobs) || '' }} --clock "${{ inputs.clock }}" ${{ inputs.chaos && format('--chaos "{0}"', inputs.chaos) || '' }} --jump "${{ inputs.jump }}" \
+          -- go test ${{ inputs.go-test-flags }} ${{ inputs.packages }} > "$out.json"
+        code=$?
+        set -e
+        if [ "$code" -gt 1 ]; then echo "::error::exhumo failed (exit $code)"; cat "$out.json"; exit "$code"; fi
+        echo "report=$out/flaky.json" >> "$GITHUB_OUTPUT"
+        echo "dir=$out" >> "$GITHUB_OUTPUT"
+        echo "flaky=$(node -e 'const r=require(process.argv[1]);console.log(r.flaky.length)' "$out/flaky.json")" >> "$GITHUB_OUTPUT"
+        echo "broken=$(node -e 'const r=require(process.argv[1]);console.log(r.broken.length)' "$out/flaky.json")" >> "$GITHUB_OUTPUT"
+        cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload results
+      if: always() && steps.hunt.outputs.dir
+      uses: actions/upload-artifact@v4
+      with:
+        name: exhumo-flaky-${{ github.run_id }}-${{ github.run_attempt }}
+        # results.jsonl per package, guest outputs of failing seeds, the initrds needed to replay them
+        path: |
+          ${{ steps.hunt.outputs.dir }}/flaky.json
+          ${{ steps.hunt.outputs.dir }}/summary.md
+          ${{ steps.hunt.outputs.dir }}/*/results.jsonl
+          ${{ steps.hunt.outputs.dir }}/*/run.json
+          ${{ steps.hunt.outputs.dir }}/*/out/
+          ${{ steps.hunt.outputs.dir }}/build/*.cpio.gz
+        retention-days: 14
+
+    - name: Comment on the PR
+      if: inputs.comment == 'true' && (inputs.pr-number != '' || github.event.pull_request.number) && (steps.hunt.outputs.flaky != '0' || steps.hunt.outputs.broken != '0')
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR: ${{ inputs.pr-number || github.event.pull_request.number }}
+      run: |
+        body="$RUNNER_TEMP/exhumo-comment.md"
+        { echo "<!-- exhumo-flaky -->"; cat "${{ steps.hunt.outputs.dir }}/summary.md";
+          echo; echo "Artifacts: exhumo-flaky-${{ github.run_id }}-${{ github.run_attempt }} (download it, then run the replay command next to the initrd)."
+          echo; echo "<sub>For agents and scripts: \`exhumo report exhumo://gh/${{ github.repository }}/runs/${{ github.run_id }}/exhumo-flaky-${{ github.run_id }}-${{ github.run_attempt }} --format agent\` (needs the gh CLI); the hidden exhumo-data block holds the same facts as JSON.</sub>"; } > "$body"
+        gh pr comment "$PR" --repo "${{ github.repository }}" --body-file "$body" --edit-last 2>/dev/null \
+          || gh pr comment "$PR" --repo "${{ github.repository }}" --body-file "$body"
+
+    - name: Fail on flaky tests
+      if: inputs.fail-on-flaky == 'true' && (steps.hunt.outputs.flaky != '0' || steps.hunt.outputs.broken != '0')
+      shell: bash
+      run: echo "::error::exhumo found ${{ steps.hunt.outputs.flaky }} flaky and ${{ steps.hunt.outputs.broken }} always-failing test(s)" && exit 1

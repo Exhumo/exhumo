@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/proof-verify.schema.json",
+  "title": "CI fix check verify.json",
+  "description": "verify.json written by the CI action (lib/repro.mjs verify) on a fix commit.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "enum": [
+        "exhumo-verify/1"
+      ]
+    },
+    "created": {
+      "type": "string"
+    },
+    "sha": {
+      "type": "string"
+    },
+    "artifact": {
+      "type": "string"
+    },
+    "from": {
+      "type": "object",
+      "properties": {
+        "bundleId": {
+          "type": "string"
+        },
+        "sha": {
+          "type": "string"
+        },
+        "runId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "bundleId"
+      ],
+      "additionalProperties": true
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pkg": {
+            "type": "string"
+          },
+          "test": {
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "fixed",
+              "not-fixed",
+              "inconclusive",
+              "unchanged"
+            ]
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fromSha": {
+            "type": "string"
+          },
+          "sameSeeds": {
+            "$ref": "common.schema.json#/$defs/seeds"
+          },
+          "imageChanged": {
+            "type": "boolean"
+          },
+          "sameFail": {
+            "type": "integer"
+          },
+          "sameN": {
+            "type": "integer"
+          },
+          "freshFail": {
+            "type": "integer"
+          },
+          "freshN": {
+            "type": "integer"
+          },
+          "pLuck": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "newSeed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "newReplay": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "pkg",
+          "test",
+          "verdict"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "meter": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "sha",
+    "from",
+    "tests"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,13 @@
+{
+ "schema": "exhumo.atlas/1",
+ "exhumo": "0.2.1",
+ "ok": true,
+ "command": "atlas",
+ "exitCode": 0,
+ "dirs": [
+  "/opt/exhumo/atlas/public"
+ ],
+ "families": 124,
+ "signatures": 101,
+ "obs": 397
+}

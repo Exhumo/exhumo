@@ -1,0 +1,26 @@
+{
+ "recorded": "from the vendor's public documentation examples, 2026-12; no request was sent to the vendor",
+ "contract": "GitLab OAuth device authorization grant (GitLab 17.2+)",
+ "docs": "https://docs.gitlab.com/api/oauth2/#device-authorization-grant-flow",
+ "code": {
+  "status": 200,
+  "body": {
+   "device_code": "GmRhmhcxhwAzkoEqiMEg_DnyEysNkuNhszIySk9eS",
+   "user_code": "0A44L90H",
+   "verification_uri": "https://gitlab.com/oauth/device",
+   "verification_uri_complete": "https://gitlab.com/oauth/device?user_code=0A44L90H",
+   "expires_in": 300,
+   "interval": 5
+  }
+ },
+ "polls": [
+  {
+   "error": "authorization_pending",
+   "error_description": "The authorization request is still pending as the end user hasn't yet completed the user-interaction steps."
+  },
+  {
+   "error": "access_denied",
+   "error_description": "The resource owner or authorization server denied the request."
+  }
+ ]
+}

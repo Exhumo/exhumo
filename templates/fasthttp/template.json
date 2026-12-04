@@ -1,0 +1,86 @@
+{
+ "lib": "fasthttp",
+ "title": "fasthttp",
+ "module": "github.com/valyala/fasthttp",
+ "aliases": [
+  "fasthttp"
+ ],
+ "companions": [],
+ "status": "unvalidated",
+ "patterns": [
+  {
+   "id": "shutdown-while-serving",
+   "family": "close-during-use",
+   "title": "Server.Shutdown while clients send requests",
+   "file": "shutdown_while_serving_test.go",
+   "test": "TestShutdownWhileServing",
+   "about": "Shuts the server down while clients send requests on short (or keep-alive) connections; MaxConnsPerIP is a parameter because per-IP bookkeeping is closed by two paths.",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|DATA RACE",
+   "params": {
+    "rounds": "default 20",
+    "clients": "default 6",
+    "shortConns": "default true; Connection: close on every request (new connection per request)",
+    "maxConnsPerIP": "default 0; Server.MaxConnsPerIP; 0 = not set",
+    "spreadUS": "default 20000; Shutdown lands 0..spreadUS microseconds into the traffic",
+    "hangAfter": "default 30 * time.Second; watchdog per round"
+   }
+  },
+  {
+   "id": "timeout-handler",
+   "family": "use-after-release",
+   "title": "TimeoutHandler with handlers around the timeout",
+   "file": "timeout_handler_test.go",
+   "test": "TestTimeoutHandler",
+   "about": "Handlers wrapped in TimeoutHandler run about as long as the timeout, so the timeout answer races with the late handler using its RequestCtx; bodies are checked.",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|WRONG-BODY",
+   "params": {
+    "rounds": "default 10",
+    "clients": "default 6",
+    "requests": "default 50; per client and round",
+    "timeoutUS": "default 1000; TimeoutHandler timeout",
+    "spreadUS": "default 2000; the handler works 0..spreadUS microseconds (around the timeout)",
+    "hangAfter": "default 30 * time.Second; watchdog per round"
+   }
+  },
+  {
+   "id": "client-timeout-vs-response",
+   "family": "retry-vs-cancel",
+   "title": "client timeouts expiring as responses arrive",
+   "file": "client_timeout_vs_response_test.go",
+   "test": "TestClientTimeoutVsResponse",
+   "about": "Client timeouts expire about when the server answers, on a small pool; every body is checked against its request (a reused connection with a late response shows as WRONG-BODY).",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|WRONG-BODY",
+   "params": {
+    "rounds": "default 10",
+    "clients": "default 6",
+    "requests": "default 60",
+    "timeoutUS": "default 1000; DoTimeout timeout",
+    "spreadUS": "default 2000; the server answers after 0..spreadUS microseconds (around the timeout)",
+    "maxConns": "default 2; HostClient.MaxConns",
+    "hangAfter": "default 30 * time.Second; watchdog per round"
+   }
+  }
+ ],
+ "notes": [
+  "Templates are written for the API of recent releases; for an old commit, adjust the few calls the compiler rejects (the window and the checks stay the same).",
+  "Every template runs natively too (go test -run TestName -count 20): a template that fails on the fixed version is a harness bug, not a capture."
+ ]
+}

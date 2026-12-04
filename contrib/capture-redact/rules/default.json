@@ -1,0 +1,27 @@
+{
+  "_doc": "Default redaction rules for exhumo captures. Actions: drop | mask | pseudo. pseudo = format-preserving, consistent within one key (one incident).",
+  "headers": {
+    "authorization": "pseudo", "proxy-authorization": "pseudo", "cookie": "pseudo", "set-cookie": "pseudo",
+    "x-api-key": "pseudo", "x-auth-token": "pseudo", "x-csrf-token": "drop",
+    "x-forwarded-for": "pseudo", "x-real-ip": "pseudo"
+  },
+  "params": {
+    "user": "pseudo", "user_id": "pseudo", "email": "pseudo", "token": "pseudo", "access_token": "pseudo",
+    "api_key": "pseudo", "password": "mask", "session": "pseudo", "item": "pseudo"
+  },
+  "json_keys": { "email": "pseudo", "name": "pseudo", "phone": "pseudo", "address": "pseudo", "iban": "pseudo", "card": "pseudo", "pan": "pseudo", "cvv": "drop", "cvc": "drop", "ssn": "pseudo", "user": "pseudo", "sub": "pseudo" },
+  "json_key_contains": { "password": "mask", "passwd": "mask", "secret": "mask", "token": "pseudo", "apikey": "pseudo", "cardnumber": "pseudo", "email": "pseudo" },
+  "kv": [ { "prefix": "discount:", "action": "pseudo" }, { "prefix": "orders:", "action": "pseudo" }, { "prefix": "session:", "action": "pseudo" } ],
+  "paths": [ { "prefix": "/price/", "action": "pseudo" }, { "prefix": "/users/", "action": "pseudo" } ],
+  "patterns": [
+    { "name": "jwt",    "format": "jwt",   "action": "pseudo", "regex": "eyJ[A-Za-z0-9_-]+\\.eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]*" },
+    { "name": "email",  "format": "email", "action": "pseudo", "regex": "[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+" },
+    { "name": "card",   "format": "card",  "action": "pseudo", "regex": "\\b(?:\\d[ -]?){12,18}\\d\\b" },
+    { "name": "iban",   "format": "iban",  "action": "pseudo", "regex": "\\b[A-Z]{2}\\d{2}(?: ?[A-Z0-9]){11,30}\\b" },
+    { "name": "apikey", "format": "apikey", "action": "pseudo", "regex": "\\b(?:sk|pk|rk)_(?:live|test)_[A-Za-z0-9]{10,}\\b" },
+    { "name": "ipv4",   "format": "ipv4",  "action": "pseudo", "regex": "\\b(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b" },
+    { "name": "aws-key","format": "apikey", "action": "pseudo", "regex": "\\bAKIA[0-9A-Z]{16}\\b" }
+  ],
+  "propagate": true,
+  "propagate_min_len": 2
+}

@@ -1,0 +1,65 @@
+{
+ "lib": "etcd",
+ "title": "etcd",
+ "module": "go.etcd.io/etcd/server/v3",
+ "aliases": [
+  "etcd-io"
+ ],
+ "companions": [
+  {
+   "path": "go.etcd.io/etcd/client/v3",
+   "version": "SAME-AS-SERVER"
+  }
+ ],
+ "status": "unvalidated",
+ "patterns": [
+  {
+   "id": "maintenance-vs-op",
+   "family": "maintenance-vs-op",
+   "title": "Defrag / Compact / Snapshot during client traffic",
+   "file": "maintenance_vs_op_test.go",
+   "test": "TestMaintenanceVsOp",
+   "about": "An embedded member under puts/gets/deletes while a maintenance goroutine runs defrag, compaction and snapshots (70% of its ops by default) and the server snapshots every 20 writes.",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|DATA RACE",
+   "params": {
+    "clients": "default 4",
+    "ops": "default 150; per client",
+    "maintShare": "default 7; out of 10 ops of the maintenance goroutine: defrag/compact/snapshot",
+    "snapCount": "default 20; embed.Config.SnapshotCount: the server snapshots every snapCount writes",
+    "spreadUS": "default 2000; pauses 0..spreadUS microseconds between maintenance ops",
+    "hangAfter": "default 60 * time.Second; watchdog for the whole run"
+   }
+  },
+  {
+   "id": "watch-during-compaction",
+   "family": "maintenance-vs-op",
+   "title": "watchers while compaction runs right behind the writer",
+   "file": "watch_during_compaction_test.go",
+   "test": "TestWatchDuringCompaction",
+   "about": "Watchers check revision order while a compactor compacts right behind the writes.",
+   "fill": [
+    "replace the stand-in operation by the one the issue names (lines marked FILL)",
+    "copy the options/config the issue uses (lines marked FILL)",
+    "if the symptom is not a panic, a fatal error or a hang, add a check that prints a fixed marker (e.g. WRONG-BODY: ...) and exits non-zero, and hunt with --match on that marker",
+    "keep rounds high and the operations short: the window must be tried many times per run"
+   ],
+   "match": "panic:|fatal error:|HANG|WATCH-ORDER",
+   "params": {
+    "watchers": "default 4",
+    "writes": "default 300",
+    "spreadUS": "default 2000; compaction pauses 0..spreadUS microseconds",
+    "hangAfter": "default 60 * time.Second; watchdog for the whole run"
+   }
+  }
+ ],
+ "notes": [
+  "Templates are written for the API of recent releases; for an old commit, adjust the few calls the compiler rejects (the window and the checks stay the same).",
+  "Every template runs natively too (go test -run TestName -count 20): a template that fails on the fixed version is a harness bug, not a capture."
+ ]
+}

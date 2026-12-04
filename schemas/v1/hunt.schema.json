@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/hunt.schema.json",
+  "title": "exhumo hunt --json",
+  "description": "Seed search result (also <hunt dir>/summary.json, without the envelope). exitCode 1 = a matching seed was found.",
+  "allOf": [
+    {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "schema": {
+              "const": "exhumo.hunt/1"
+            },
+            "command": {
+              "const": "hunt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "done",
+            "running"
+          ]
+        },
+        "dir": {
+          "type": "string"
+        },
+        "results": {
+          "type": "string"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "fail": {
+          "type": "integer"
+        },
+        "matched": {
+          "type": "integer"
+        },
+        "oracle": {
+          "type": "boolean"
+        },
+        "failRate": {
+          "type": "number"
+        },
+        "firstMatch": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "seed": {
+                  "type": "integer"
+                },
+                "status": {
+                  "$ref": "common.schema.json#/$defs/status"
+                },
+                "hash": {
+                  "$ref": "common.schema.json#/$defs/hash12"
+                },
+                "sig": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "tests": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "output": {
+                  "type": "string"
+                },
+                "replay": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "seed",
+                "status",
+                "hash",
+                "replay"
+              ],
+              "additionalProperties": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "matchSeeds": {
+          "$ref": "common.schema.json#/$defs/seeds"
+        },
+        "failSeeds": {
+          "$ref": "common.schema.json#/$defs/seeds"
+        },
+        "byTest": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "common.schema.json#/$defs/seeds"
+          }
+        },
+        "bySignature": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "common.schema.json#/$defs/seeds"
+          }
+        },
+        "params": {
+          "$ref": "common.schema.json#/$defs/params"
+        },
+        "clock": {
+          "type": "string"
+        },
+        "engineModel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "snapshot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unkernel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cpuSeconds": {
+          "type": "number"
+        },
+        "wallSeconds": {
+          "type": "number"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "planned": {
+          "type": "integer"
+        },
+        "completed": {
+          "type": "integer"
+        },
+        "lost": {
+          "$ref": "common.schema.json#/$defs/seeds"
+        },
+        "retried": {
+          "$ref": "common.schema.json#/$defs/seeds"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "stopped": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "runs",
+        "total",
+        "fail",
+        "matched",
+        "failRate",
+        "firstMatch",
+        "matchSeeds",
+        "failSeeds",
+        "params"
+      ],
+      "additionalProperties": true
+    }
+  ]
+}

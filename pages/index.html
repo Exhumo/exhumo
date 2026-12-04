@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exhumo: replay a flaky Go test bit for bit, then prove the fix</title>
+<meta name="description" content="Exhumo turns a flaky Go test into a seed that replays the failure bit for bit, on any machine. Then it checks the fix and writes a certificate anyone can re-run. Open source, runs locally.">
+<meta name="theme-color" content="#F3F5F6">
+<link rel="canonical" href="https://exhumo.github.io/exhumo/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Exhumo">
+<meta property="og:title" content="Exhumo: your agent fixes, Exhumo proves">
+<meta property="og:description" content="A flaky Go test becomes a seed that replays the failure bit for bit, on any machine. Then the fix is checked and certified.">
+<meta property="og:url" content="https://exhumo.github.io/exhumo/">
+<meta property="og:image" content="https://exhumo.github.io/exhumo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Exhumo: your agent fixes, Exhumo proves. grpc-go #6854, seed 138: hash 860a2ea8aa97 FAIL on v1.60.0, hash 200ebbec5256 ok on v1.60.1.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exhumo: your agent fixes, Exhumo proves">
+<meta name="twitter:description" content="A flaky Go test becomes a seed that replays the failure bit for bit, on any machine. Then the fix is checked and certified.">
+<meta name="twitter:image" content="https://exhumo.github.io/exhumo/og-image.png">
+<meta name="twitter:image:alt" content="grpc-go #6854, seed 138: 860a2ea8aa97 FAIL on v1.60.0, 200ebbec5256 ok on v1.60.1.">
+<link rel="preload" href="assets/fonts/geistmono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Exhumo, home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="#10131A"><rect x="2" y="2" width="28" height="4" rx="1.4"/><rect x="2" y="10" width="8" height="4" rx="1.4"/><rect x="22" y="10" width="8" height="4" rx="1.4"/><rect x="2" y="18" width="6" height="4" rx="1.4"/><rect x="24" y="18" width="6" height="4" rx="1.4"/></g><rect x="2" y="26" width="28" height="4" rx="1.4" fill="#0B4F8A"/><circle cx="16" cy="16" r="5" fill="#C1121F"/></svg><span>exhumo</span></a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#demos">Demo</a>
+      <a href="#quickstart">Quickstart</a>
+      <a href="#numbers">Numbers</a>
+      <a href="https://github.com/Exhumo/exhumo">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1 id="hero-title"><span>Your agent fixes.</span><span>Exhumo proves.</span></h1>
+      <p class="lede">Exhumo turns a flaky Go test into a seed that replays the failure bit for bit, on any machine. Then it runs your fix on the failing seeds plus fresh ones and writes a certificate anyone can re-check. Open source, runs locally, nothing uploaded.</p>
+      <div class="install">
+        <div class="cmd"><code id="c-hero">npm install -g exhumo &amp;&amp; exhumo gallery replay grpc-go-6854</code><button class="copy" type="button" data-copy="c-hero" aria-label="Copy the install and replay command">Copy</button></div>
+        <p>Node.js 24+. Replays a real grpc-go panic in about 3 seconds. Without installing: <code>npx exhumo gallery replay grpc-go-6854</code></p>
+      </div>
+      <div class="ctas">
+        <a class="btn main" href="demo/grpc-go-6854/">Watch it replay in your browser</a>
+        <a class="gh" href="https://github.com/Exhumo/exhumo"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Star on GitHub</a>
+      </div>
+    </div>
+
+    <figure class="replay" aria-labelledby="replay-cap">
+      <div class="win" aria-hidden="true"><span></span><span></span><span></span><b>grpc-go #6854, seed 138</b></div>
+<pre class="term hero-term" tabindex="0" aria-label="Terminal output of two real runs"><span class="ln l1"><span class="p">$ </span>exhumo gallery replay grpc-go-6854</span><span class="ln l2">exhumo gallery: grpc-go #6854 reproduced bit for bit: seed 138, hash <mark class="h-bug">860a2ea8aa97</mark> (expected <mark class="h-bug">860a2ea8aa97</mark>), status <span class="f">FAIL</span></span><span class="ln l3">  <span class="f">panic: send on closed channel</span></span><span class="ln l4"><span class="c">    at google.golang.org/grpc@v1.60.0/server.go:1021  google.golang.org/grpc.(*Server).serveStreams.func2</span></span><span class="ln l5"><span class="p">$ </span>exhumo gallery replay grpc-go-6854 --fixed</span><span class="ln l6">exhumo gallery: grpc-go #6854 reproduced bit for bit: seed 138, hash <mark class="h-fix">200ebbec5256</mark> (expected <mark class="h-fix">200ebbec5256</mark>), status <span class="ok">ok</span></span></pre>
+      <figcaption id="replay-cap" class="prints">
+        <div><span>v1.60.0, seed 138</span><b class="h-bug">860a2ea8aa97</b><em>FAIL</em></div>
+        <div><span>v1.60.1, seed 138</span><b class="h-fix">200ebbec5256</b><em>ok</em></div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="problem" aria-label="The problem">
+  <div class="wrap">
+    <p>A test fails once in fifty CI runs. You re-run it. It passes.</p>
+    <p>Someone, or some agent, pushes a fix. It passes again.</p>
+    <p>Was it fixed, or did you just get lucky?</p>
+  </div>
+</section>
+
+<section class="sec dark" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="how-title">How it works</h2>
+      <p>Your test binary boots inside Linux compiled to WebAssembly. Inside, time is virtual and a seed decides where every preemption lands.</p>
+    </div>
+    <div class="body">
+      <ol class="flow">
+        <li>
+          <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><rect x="3" y="4" width="26" height="3" rx="1"/><rect x="3" y="10" width="8" height="3" rx="1"/><rect x="21" y="10" width="8" height="3" rx="1"/><rect x="3" y="16" width="6" height="3" rx="1"/><rect x="23" y="16" width="6" height="3" rx="1"/><rect x="3" y="25" width="26" height="3" rx="1"/></g><circle cx="16" cy="15" r="4.2" fill="#FF7A80"/></svg>
+          <h3>Find the seed.</h3>
+          <p><code>exhumo flaky -- go test ./...</code> runs your test binary as PID 1 in Linux compiled to WebAssembly. The clock is virtual and a seed decides where every preemption lands. Exhumo searches seeds until the test fails the way it failed in CI.</p>
+        </li>
+        <li>
+          <svg class="ico" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 10h17"/><path d="M19 6l4 4-4 4"/><path d="M26 22H9"/><path d="M13 18l-4 4 4 4"/></svg>
+          <h3>Replay it, anywhere.</h3>
+          <p>Same seed, same binary: same run, same output hash, on Linux, macOS, Windows or in a browser tab. <code>exhumo explain</code> shrinks the run to the few preemptions the failure needs and names the goroutine and file:line.</p>
+        </li>
+        <li>
+          <svg class="ico" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 15.5l3.5 3.5L21 12" stroke="#8EC0EE"/></svg>
+          <h3>Prove the fix.</h3>
+          <p><code>exhumo certify</code> runs the failing seeds plus fresh ones on the fixed build and writes a certificate with a statistical bound on the remaining failure rate. Anyone re-runs it with <code>exhumo check-cert certificate.json --all</code>.</p>
+        </li>
+      </ol>
+
+      <div class="diagram" role="img" aria-label="Diagram: a seed and a static linux/arm64 test binary go in. On your machine, Node.js runs Linux 7.3 compiled to WebAssembly, with loopback only and no real disk. Inside it the test binary runs as PID 1 and sees only a virtual clock and seeded randomness. Out comes the same run: the same output and the same hash for the same seed and binary.">
+        <div class="io"><b>In</b><span>a seed, <code class="cr">--seed 138</code></span><span>a static linux/arm64 test binary, built reproducibly by <code>exhumo build</code></span></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="box host">
+          <p class="lbl"><b>Your machine</b><span>Node.js 24 on Linux, macOS or Windows</span></p>
+          <div class="box kern">
+            <p class="lbl"><b>Linux 7.3, compiled to WebAssembly</b><span>loopback only, no real disk</span></p>
+            <div class="box pid1">
+              <p class="lbl"><b>grpc.test as PID 1</b></p>
+              <p>Sees only a virtual clock and seeded randomness. The seed decides where timer interrupts, and so preemptions, land.</p>
+            </div>
+          </div>
+        </div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="io out"><b>Out</b><span>the same run, every time</span><span>output hash <code class="cb">860a2ea8aa97</code></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="demos" aria-labelledby="demos-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="demos-title">A real production crash, replayed in this tab</h2>
+      <p>grpc-go #6854: <code>panic: send on closed channel</code> after <code>GracefulStop</code>. Seed 138 gives the issue's stack on v1.60.0. The same seed passes on v1.60.1. Check the hashes yourself.</p>
+      <figure class="dig" aria-labelledby="dig-cap">
+        <svg class="strata" viewBox="0 0 100 456" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="t2" x="2.4" y="0" width="88.5" height="1.6"/><rect class="t2" x="1.4" y="3" width="67.8" height="1.6"/><rect class="t2" x="1.6" y="6" width="98.2" height="1.6"/><rect class="t3" x="3.6" y="9" width="91.8" height="1.6"/><rect class="t3" x="3.6" y="12" width="87.7" height="1.6"/><rect class="t3" x="3.4" y="15" width="75.9" height="1.6"/><rect class="t3" x="0.5" y="18" width="75.3" height="1.6"/><rect class="t2" x="1.7" y="21" width="83.7" height="1.6"/><rect class="t2" x="0.0" y="24" width="99.5" height="1.6"/><rect class="t2" x="1.1" y="27" width="66.6" height="1.6"/><rect class="t2" x="0.1" y="30" width="67.9" height="1.6"/><rect class="t2" x="2.9" y="33" width="87.0" height="1.6"/><rect class="t2" x="0.9" y="36" width="92.8" height="1.6"/><rect class="t2" x="0.1" y="39" width="65.6" height="1.6"/><rect class="hit" x="0" y="42" width="100" height="2.2"/><rect class="t1" x="3.5" y="45" width="70.2" height="1.6"/><rect class="t1" x="3.2" y="48" width="62.9" height="1.6"/><rect class="t1" x="0.0" y="51" width="96.9" height="1.6"/><rect class="t1" x="0.8" y="54" width="65.9" height="1.6"/><rect class="t1" x="2.2" y="57" width="84.1" height="1.6"/><rect class="t2" x="1.6" y="60" width="88.1" height="1.6"/><rect class="t2" x="0.3" y="63" width="86.7" height="1.6"/><rect class="t2" x="0.7" y="66" width="74.2" height="1.6"/><rect class="t2" x="2.9" y="69" width="89.2" height="1.6"/><rect class="t3" x="3.9" y="72" width="88.1" height="1.6"/><rect class="t3" x="0.7" y="75" width="90.1" height="1.6"/><rect class="t3" x="3.2" y="78" width="76.6" height="1.6"/><rect class="t3" x="3.9" y="81" width="90.5" height="1.6"/><rect class="t3" x="3.3" y="84" width="85.6" height="1.6"/><rect class="t3" x="0.1" y="87" width="92.1" height="1.6"/><rect class="t3" x="0.6" y="90" width="68.0" height="1.6"/><rect class="t3" x="0.5" y="93" width="69.8" height="1.6"/><rect class="t3" x="1.0" y="96" width="82.6" height="1.6"/><rect class="t2" x="3.4" y="99" width="74.3" height="1.6"/><rect class="t2" x="1.8" y="102" width="78.1" height="1.6"/><rect class="t2" x="3.2" y="105" width="90.6" height="1.6"/><rect class="t2" x="1.1" y="108" width="86.1" height="1.6"/><rect class="t2" x="2.6" y="111" width="73.1" height="1.6"/><rect class="t2" x="0.8" y="114" width="68.5" height="1.6"/><rect class="t2" x="0.3" y="117" width="76.2" height="1.6"/><rect class="t2" x="0.3" y="120" width="80.0" height="1.6"/><rect class="t1" x="3.9" y="123" width="95.2" height="1.6"/><rect class="t1" x="1.5" y="126" width="61.8" height="1.6"/><rect class="t1" x="0.3" y="129" width="68.4" height="1.6"/><rect class="t1" x="0.6" y="132" width="90.6" height="1.6"/><rect class="t1" x="1.2" y="135" width="95.8" height="1.6"/><rect class="t1" x="3.9" y="138" width="69.7" height="1.6"/><rect class="t1" x="0.5" y="141" width="65.2" height="1.6"/><rect class="t1" x="1.6" y="144" width="85.7" height="1.6"/><rect class="t1" x="2.3" y="147" width="81.6" height="1.6"/><rect class="t1" x="0.8" y="150" width="90.1" height="1.6"/><rect class="t1" x="1.4" y="153" width="86.5" height="1.6"/><rect class="t2" x="1.1" y="156" width="62.2" height="1.6"/><rect class="t2" x="0.6" y="159" width="78.8" height="1.6"/><rect class="t2" x="1.3" y="162" width="64.7" height="1.6"/><rect class="t2" x="1.3" y="165" width="88.0" height="1.6"/><rect class="t3" x="3.1" y="168" width="84.5" height="1.6"/><rect class="t3" x="3.1" y="171" width="84.4" height="1.6"/><rect class="t3" x="2.9" y="174" width="79.3" height="1.6"/><rect class="t3" x="3.4" y="177" width="62.1" height="1.6"/><rect class="t3" x="2.4" y="180" width="87.4" height="1.6"/><rect class="t3" x="0.3" y="183" width="69.2" height="1.6"/><rect class="t3" x="1.7" y="186" width="68.6" height="1.6"/><rect class="t2" x="2.1" y="189" width="75.1" height="1.6"/><rect class="t2" x="2.2" y="192" width="89.9" height="1.6"/><rect class="t2" x="0.4" y="195" width="89.2" height="1.6"/><rect class="t2" x="2.1" y="198" width="81.9" height="1.6"/><rect class="t2" x="4.0" y="201" width="60.3" height="1.6"/><rect class="t2" x="2.2" y="204" width="96.5" height="1.6"/><rect class="t2" x="3.2" y="207" width="80.6" height="1.6"/><rect class="t2" x="2.4" y="210" width="70.1" height="1.6"/><rect class="t1" x="3.0" y="213" width="77.2" height="1.6"/><rect class="t1" x="1.6" y="216" width="93.8" height="1.6"/><rect class="t1" x="3.7" y="219" width="90.3" height="1.6"/><rect class="t1" x="0.1" y="222" width="95.6" height="1.6"/><rect class="t1" x="2.0" y="225" width="70.0" height="1.6"/><rect class="t1" x="0.4" y="228" width="97.6" height="1.6"/><rect class="t1" x="2.3" y="231" width="83.1" height="1.6"/><rect class="t1" x="0.0" y="234" width="78.3" height="1.6"/><rect class="t1" x="0.9" y="237" width="93.1" height="1.6"/><rect class="t1" x="0.4" y="240" width="83.5" height="1.6"/><rect class="t1" x="3.0" y="243" width="63.6" height="1.6"/><rect class="t2" x="0.7" y="246" width="79.6" height="1.6"/><rect class="t2" x="2.2" y="249" width="66.6" height="1.6"/><rect class="t2" x="2.4" y="252" width="72.4" height="1.6"/><rect class="t2" x="2.5" y="255" width="72.7" height="1.6"/><rect class="t2" x="3.1" y="258" width="69.6" height="1.6"/><rect class="t2" x="0.0" y="261" width="81.1" height="1.6"/><rect class="t2" x="0.5" y="264" width="79.1" height="1.6"/><rect class="t2" x="3.9" y="267" width="71.8" height="1.6"/><rect class="t2" x="2.5" y="270" width="92.2" height="1.6"/><rect class="t2" x="3.3" y="273" width="76.7" height="1.6"/><rect class="t3" x="2.3" y="276" width="95.5" height="1.6"/><rect class="t3" x="0.6" y="279" width="86.0" height="1.6"/><rect class="t3" x="0.1" y="282" width="67.0" height="1.6"/><rect class="t3" x="3.6" y="285" width="87.2" height="1.6"/><rect class="t3" x="3.4" y="288" width="87.2" height="1.6"/><rect class="t3" x="2.7" y="291" width="65.8" height="1.6"/><rect class="t3" x="2.6" y="294" width="85.8" height="1.6"/><rect class="t2" x="3.6" y="297" width="88.6" height="1.6"/><rect class="t2" x="3.7" y="300" width="85.5" height="1.6"/><rect class="t2" x="1.6" y="303" width="71.5" height="1.6"/><rect class="t2" x="2.4" y="306" width="87.1" height="1.6"/><rect class="t2" x="1.7" y="309" width="95.2" height="1.6"/><rect class="t2" x="3.7" y="312" width="72.0" height="1.6"/><rect class="t2" x="1.8" y="315" width="95.6" height="1.6"/><rect class="t1" x="2.6" y="318" width="71.4" height="1.6"/><rect class="t1" x="3.9" y="321" width="88.9" height="1.6"/><rect class="t1" x="0.3" y="324" width="86.8" height="1.6"/><rect class="t1" x="1.7" y="327" width="78.8" height="1.6"/><rect class="t2" x="3.9" y="330" width="78.1" height="1.6"/><rect class="t2" x="2.3" y="333" width="79.7" height="1.6"/><rect class="t2" x="3.5" y="336" width="73.9" height="1.6"/><rect class="t2" x="0.0" y="339" width="63.0" height="1.6"/><rect class="t2" x="3.2" y="342" width="66.2" height="1.6"/><rect class="t3" x="3.5" y="345" width="86.2" height="1.6"/><rect class="t3" x="0.9" y="348" width="86.8" height="1.6"/><rect class="t3" x="2.4" y="351" width="76.3" height="1.6"/><rect class="t3" x="3.3" y="354" width="83.4" height="1.6"/><rect class="t3" x="0.5" y="357" width="62.3" height="1.6"/><rect class="t3" x="0.9" y="360" width="89.2" height="1.6"/><rect class="t3" x="2.6" y="363" width="64.3" height="1.6"/><rect class="t3" x="4.0" y="366" width="88.9" height="1.6"/><rect class="t3" x="1.7" y="369" width="81.1" height="1.6"/><rect class="t2" x="2.0" y="372" width="90.4" height="1.6"/><rect class="t2" x="3.1" y="375" width="67.9" height="1.6"/><rect class="t2" x="2.6" y="378" width="96.1" height="1.6"/><rect class="t2" x="2.0" y="381" width="87.2" height="1.6"/><rect class="t2" x="3.7" y="384" width="60.8" height="1.6"/><rect class="t2" x="1.5" y="387" width="84.1" height="1.6"/><rect class="t2" x="3.8" y="390" width="76.4" height="1.6"/><rect class="t1" x="3.5" y="393" width="73.6" height="1.6"/><rect class="t1" x="0.7" y="396" width="81.4" height="1.6"/><rect class="t1" x="1.0" y="399" width="90.7" height="1.6"/><rect class="t1" x="2.9" y="402" width="67.9" height="1.6"/><rect class="t1" x="2.0" y="405" width="62.5" height="1.6"/><rect class="t2" x="2.0" y="408" width="80.4" height="1.6"/><rect class="t2" x="0.4" y="411" width="75.4" height="1.6"/><rect class="t2" x="0.2" y="414" width="67.3" height="1.6"/><rect class="t2" x="0.3" y="417" width="83.5" height="1.6"/><rect class="t3" x="3.9" y="420" width="59.7" height="1.6"/><rect class="t3" x="0.1" y="423" width="90.0" height="1.6"/><rect class="t3" x="2.4" y="426" width="91.0" height="1.6"/><rect class="t3" x="4.0" y="429" width="66.8" height="1.6"/><rect class="t2" x="1.1" y="432" width="76.8" height="1.6"/><rect class="t2" x="3.3" y="435" width="66.1" height="1.6"/><rect class="t2" x="0.3" y="438" width="88.6" height="1.6"/><rect class="t2" x="2.9" y="441" width="65.3" height="1.6"/><rect class="t2" x="1.1" y="444" width="89.0" height="1.6"/><rect class="t2" x="1.6" y="447" width="70.7" height="1.6"/><rect class="t2" x="2.6" y="450" width="91.5" height="1.6"/><rect class="t2" x="1.6" y="453" width="66.6" height="1.6"/></svg>
+        <div class="find">
+          <span class="lead" aria-hidden="true"></span>
+          <div class="seed">seed 138</div>
+          <div class="hash">860a2ea8aa97</div>
+          <ul class="same" aria-label="Seed 138 gives the same hash on every host">
+            <li><span>Linux</span><span>860a2ea8aa97</span></li>
+            <li><span>macOS</span><span>860a2ea8aa97</span></li>
+            <li><span>Windows</span><span>860a2ea8aa97</span></li>
+            <li><span>Browser</span><span>860a2ea8aa97</span></li>
+          </ul>
+        </div>
+        <figcaption id="dig-cap">Each line is one seed of v1.60.0, newest on top. Of 152 seeds, one gives the exact reported stack. On v1.60.1, 0 of 101 fail.</figcaption>
+      </figure>
+    </div>
+    <div class="body exhibits">
+      <article class="ex" aria-labelledby="ex1">
+        <div class="ex-top">
+          <h3 id="ex1"><a href="https://github.com/grpc/grpc-go/issues/6854">grpc-go #6854</a></h3>
+          <p>The page boots Linux in a worker, runs seed 138 and compares the output with the reporter's, byte for byte. Chrome or Edge 137 and later replay it; other browsers show the recording.</p>
+        </div>
+        <div class="fp-wrap" tabindex="0" role="region" aria-label="Fingerprints">
+        <table class="fp">
+          <thead><tr><th scope="col">build</th><th scope="col">seed</th><th scope="col">result</th><th scope="col">output hash</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">grpc-go v1.60.0 (buggy)</th><td data-l="seed">138</td><td data-l="result" class="f">FAIL: send on closed channel</td><td data-l="output hash"><code class="h-bug">860a2ea8aa97</code></td></tr>
+            <tr><th scope="row">grpc-go v1.60.1 (fixed)</th><td data-l="seed">138</td><td data-l="result" class="ok">ok</td><td data-l="output hash"><code class="h-fix">200ebbec5256</code></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="ex-act">
+          <button class="btn main" type="button" data-stage="stage-grpc" aria-controls="stage-grpc" aria-expanded="false">Replay it in the browser</button>
+          <p class="or">or run: <code>exhumo gallery replay grpc-go-6854</code></p>
+          <p class="note">The replay downloads about 12 MiB (the engine and the program) and runs in this tab. <a href="demo/grpc-go-6854/">Open it on its own page</a>.</p>
+        </div>
+        <div class="stage" id="stage-grpc" hidden data-src="demo/grpc-go-6854/"></div>
+      </article>
+
+      <article class="ex" aria-labelledby="ex2">
+        <div class="ex-top">
+          <h3 id="ex2"><a href="https://github.com/etcd-io/etcd/issues/20271">etcd #20271</a>, a data-loss bug in one file</h3>
+          <p>A 3-member embedded cluster, a partitioned follower, a leader snapshot, then back-to-back defragments on the follower, written from the fix PR's own reproducer. In 25 of 120 seeds the follower keeps writing to a database file that was already unlinked, and after a restart its HashKV no longer matches the other members.</p>
+        </div>
+        <div class="fp-wrap" tabindex="0" role="region" aria-label="etcd #20271 results">
+        <table class="fp">
+          <thead><tr><th scope="col">build</th><th scope="col">seeds</th><th scope="col">result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">etcd 5e49144 (buggy)</th><td data-l="seeds">120</td><td data-l="result" class="f">114 fail</td></tr>
+            <tr><th scope="row">etcd 92897f2 (fixed)</th><td data-l="seeds">120</td><td data-l="result" class="ok">0 fail</td></tr>
+            <tr><th scope="row">capsule</th><td data-l="seeds">4</td><td data-l="result">hash <code>b75c049f4b4c</code>, the same on Linux and Windows</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="ex-act">
+          <a class="btn main" href="https://github.com/Exhumo/exhumo/releases/download/v0.5.0-rc.6/etcd-20271-seed4.capsule">Download the capsule</a>
+          <p class="or">then run: <code>npx exhumo capsule verify etcd-20271-seed4.capsule</code></p>
+          <p class="note">About 17 MiB. Each seed of this cluster takes 10 to 60 seconds. <a href="demo/etcd-20271/">About this demo</a>.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="quickstart" aria-labelledby="qs-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="qs-title">Quickstart</h2>
+      <p>From install to your own flaky test. The report prints the next commands with your seed filled in.</p>
+    </div>
+    <div class="body">
+      <ol class="steps">
+        <li><div>
+          <h3>Install</h3>
+          <p>About 10 seconds. <code>exhumo doctor</code> checks Node.js and says how to get Go.</p>
+<pre class="term"><span class="p">$ </span>npm install -g exhumo
+<span class="p">$ </span>exhumo doctor</pre>
+        </div></li>
+        <li><div>
+          <h3>Replay a real production crash</h3>
+          <p>grpc-go #6854, about 3 seconds. No Go needed for this step.</p>
+<pre class="term"><span class="p">$ </span>exhumo gallery replay grpc-go-6854
+<span class="p">$ </span>exhumo gallery replay grpc-go-6854 --fixed</pre>
+        </div></li>
+        <li><div>
+          <h3>Find a flaky test</h3>
+          <p>A small demo module ships with the package. About 10 seconds the first time, for the Go build.</p>
+<pre class="term"><span class="p">$ </span>cp -r "$(npm root -g)/exhumo/examples/flaky-demo" . &amp;&amp; cd flaky-demo
+<span class="p">$ </span>exhumo flaky --seeds 1..10 -- go test ./...
+<span class="c">  | example.com/flaky-demo/registry | TestGetDialsOnce | </span><span class="f">flaky</span><span class="c"> | 2, 4 | 2/10 | registry_test.go:21: ... dialed 2 times, want 1 |</span></pre>
+        </div></li>
+        <li><div>
+          <h3>Run it on your own module</h3>
+          <p>Every flaky test gets a seed and the exact command that replays it.</p>
+<pre class="term"><span class="p">$ </span>cd ~/src/my-go-module
+<span class="p">$ </span>exhumo flaky -- go test ./...</pre>
+          <p class="note">Next come <code>exhumo replay</code> (same output and hash, every time), <code>exhumo explain</code>, <code>exhumo verify-fix</code> and <code>exhumo certify</code>. Every command and option: <a href="https://github.com/Exhumo/exhumo/blob/main/docs/reference.md">docs/reference.md</a>.</p>
+        </div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="numbers" aria-labelledby="num-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="num-title">What it catches, measured on our own sets</h2>
+      <p>Real Go CI flakes from public issues, each run with the project's own test and command, no harness written for the bug, with the product as shipped (default schedule rotation, every catch replayed 3 times, fixed-build controls).</p>
+    </div>
+    <div class="body">
+      <div class="ledger-wrap" tabindex="0" role="region" aria-label="Measured results">
+      <table class="ledger">
+        <thead><tr><th scope="col">set</th><th scope="col">what was measured</th><th scope="col">result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fresh set: 22 real Go CI flakes registered before we looked (21 countable)</th><td>caught within 100 / 1,000 seeds</td><td class="m"><b>6 / 8 of 21</b><span>the honest rate on bugs it has never seen: roughly 1 in 4 to 1 in 3</span></td></tr>
+          <tr><th scope="row">All fresh flakes measured so far</th><td>caught within 100 / 1,000 seeds</td><td class="m"><b>7 / 10 of 26</b><span>27% and 38%; 95% interval for 10 of 26: 22% to 57%</span></td></tr>
+          <tr><th scope="row">The original 13 CI flakes (the schedules were developed on them)</th><td>found within 100 / 1,000 seeds</td><td class="m"><b>6 / 8 of 13</b><span>3 to 4, then 4 to 5, confirmed against a fixed build</span></td></tr>
+          <tr><th scope="row">Fixed builds</th><td>runs showing the bug's symptom</td><td class="m"><b>0</b><span>no symptom match on any fixed build</span></td></tr>
+          <tr><th scope="row">Every catch, replayed</th><td>same output hash</td><td class="m"><b>3 of 3</b><span>and 0 hash differences in 18,233 runs made on both a Windows PC and a Mac</span></td></tr>
+          <tr><th scope="row">Python and Node.js</th><td>real bugs caught</td><td class="m"><b>not proven</b><span>Python is beta; Node.js runs, but we have not shown that it catches real Node.js flakes</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ul class="foot-notes">
+        <li>We chose these sets from public issues of etcd, Prometheus, Kubernetes, go-ethereum, grpc-go and others. Your flakes may differ.</li>
+        <li>n is small, and one fresh flake cannot be counted: its fixed build also fails in our guest.</li>
+        <li>A seed search that finds nothing proves nothing about your code.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="agents" aria-labelledby="ag-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="ag-title">Works with your coding agent</h2>
+    </div>
+    <div class="body">
+      <p class="big">JSON output, an MCP server and a GitHub Action. An agent can hunt the seed, write the fix and attach the certificate to the pull request. The reviewer does not have to trust the agent: <code>exhumo check-cert --all</code> re-runs every seed in the certificate.</p>
+<pre class="term short"><span class="p">$ </span>exhumo init --agents</pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec limits" id="limits" aria-labelledby="lim-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="lim-title">What it does not do</h2>
+    </div>
+    <div class="body">
+      <ul class="nots">
+        <li><b>Go first.</b> Static linux/arm64 binaries (<code>CGO_ENABLED=0</code>; cgo only for <code>-race</code>). Python is beta; Node.js runs but is not proven on real flakes.</li>
+        <li><b>Loopback only.</b> No real network, disk or external database in the guest. Stub them or ship fixtures.</li>
+        <li><b>Seeds belong to one binary.</b> Changing code, Go version or flags changes what a seed does.</li>
+        <li><b>Slower than native.</b> About 0.3 to 2 CPU-seconds per run for a small Go test.</li>
+        <li><b>It misses some flakes,</b> mostly timing bugs of overloaded CI machines and rare real races.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="licence" aria-labelledby="lic-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="lic-title">Open source, local, free</h2>
+    </div>
+    <div class="body">
+      <div class="lic">
+        <div>
+          <h3>Apache-2.0</h3>
+          <p>Exhumo's own code. The engine is a frozen fork of <a href="https://github.com/pithings/unkernel">unkernel</a> that embeds the Linux kernel and BusyBox (GPL-2.0) and the kwemu emulator (GPL-2.0-or-later), unmodified. Its complete corresponding source is a release asset next to every <a href="https://github.com/Exhumo/exhumo/releases">release</a>; see <a href="https://github.com/Exhumo/exhumo/blob/main/engine/gpl/GPL-SOURCE.md">GPL-SOURCE.md</a>.</p>
+        </div>
+        <div>
+          <h3>Nothing leaves your machine</h3>
+          <p>No account, no telemetry, no service. Exhumo makes no network request unless you ask it to: downloading Node.js or Go, or sending a result with <code>--send</code>.</p>
+        </div>
+        <div>
+          <h3>Fully unlocked</h3>
+          <p>There is no paid tier hiding features. The source is at <a href="https://github.com/Exhumo/exhumo">github.com/Exhumo/exhumo</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="faq-title">Questions</h2>
+    </div>
+    <div class="body">
+      <dl class="faq">
+        <dt>Why not just run <code>go test -count=1000</code> or <code>-race</code>?</dt>
+        <dd>Both are good, and <code>-race</code> runs inside Exhumo too. <code>-count</code> gives you "it failed once", not a way to make it fail again. Exhumo gives you the seed, so the failure is reproducible on demand and a fix can be checked against it.</dd>
+        <dt>How is this different from rr or a record-and-replay debugger?</dt>
+        <dd>A recorder captures one execution you already had. Exhumo searches schedules to find a failing one, then replays it on any OS, including in a browser, and checks fixes against it.</dd>
+        <dt>Isn't WebAssembly Linux slow?</dt>
+        <dd>Yes, slower than native: about 0.3 to 2 CPU-seconds per run for a small Go test. The trade is that the run is fully deterministic and portable.</dd>
+        <dt>6 of 13 is not very much.</dt>
+        <dd>It is not, and we say so. It is measured on real CI flakes with their own tests, no harness written for the bug, and with 0 false positives on fixed builds. When it catches a flake, the replay and the proof are exact.</dd>
+        <dt>What does the certificate actually prove?</dt>
+        <dd>That the buggy build fails on the recorded seeds and enough fixed runs pass to bound its failure rate below the buggy one (Clopper-Pearson, 95%). It lists every seed and hash. Use <code>check-cert --all</code>: the default mode re-runs a sample.</dd>
+        <dt>Does my code leave my machine?</dt>
+        <dd>No. Exhumo makes no network request unless you ask (download Node.js or Go, or send a result with <code>--send</code>). Note: a capsule you share contains your compiled test binary.</dd>
+        <dt>Why is it installed with npm if it is a Go tool?</dt>
+        <dd>The engine runs on Node.js. You need Node.js 24; with an older one, Exhumo offers to fetch the official build, checked against nodejs.org's checksums.</dd>
+        <dt>What about the GPL?</dt>
+        <dd>Exhumo is Apache-2.0. The engine embeds Linux and BusyBox (GPL-2.0), unmodified, with the complete corresponding source published on every release.</dd>
+        <dt>Will it stay free?</dt>
+        <dd>The open-source tool is complete and stays open source. A hosted offering may come later; nothing in the tool is held back for it.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="close-title">
+  <div class="wrap">
+    <h2 id="close-title">Have a flake it misses? That is the report we want most.</h2>
+    <p>Open an issue with the CI log and the <code>summary.json</code> of the hunt. No code needed.</p>
+    <div class="ctas">
+      <a class="btn main inv" href="https://github.com/Exhumo/exhumo/issues/new?labels=capture-report">Open a capture report</a>
+      <a class="gh inv" href="https://github.com/Exhumo/exhumo"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Star on GitHub</a>
+    </div>
+    <div class="cmd"><code id="c-close">npm install -g exhumo &amp;&amp; exhumo gallery replay grpc-go-6854</code><button class="copy" type="button" data-copy="c-close" aria-label="Copy the install and replay command">Copy</button></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Exhumo, home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="#10131A"><rect x="2" y="2" width="28" height="4" rx="1.4"/><rect x="2" y="10" width="8" height="4" rx="1.4"/><rect x="22" y="10" width="8" height="4" rx="1.4"/><rect x="2" y="18" width="6" height="4" rx="1.4"/><rect x="24" y="18" width="6" height="4" rx="1.4"/></g><rect x="2" y="26" width="28" height="4" rx="1.4" fill="#0B4F8A"/><circle cx="16" cy="16" r="5" fill="#C1121F"/></svg><span>exhumo</span></a>
+    <nav aria-label="Footer">
+      <a href="https://github.com/Exhumo/exhumo">GitHub</a>
+      <a href="https://github.com/Exhumo/exhumo/tree/main/docs">Docs</a>
+      <a href="https://github.com/Exhumo/exhumo/blob/main/docs/licensing.md">Licensing (GPL source)</a>
+      <a href="https://github.com/Exhumo/exhumo/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="https://www.npmjs.com/package/exhumo">npm</a>
+    </nav>
+    <p>Exhumo is Apache-2.0; its engine is GPL-2.0, with the complete source on every <a href="https://github.com/Exhumo/exhumo/releases">release</a>. This site sets no cookies and loads nothing from other hosts.</p>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

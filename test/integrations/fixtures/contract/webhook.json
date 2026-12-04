@@ -1,0 +1,17 @@
+{
+ "recorded": "from the vendor's public documentation examples, 2026-12; no request was sent to the vendor",
+ "contract": "Exhumo generic webhook: POST exhumo.notification/1 JSON, X-Exhumo-Signature: sha256=<HMAC-SHA256 hex of the raw body>",
+ "docs": "docs/integrations.md",
+ "url": "^https://",
+ "required": [
+  "schema",
+  "status",
+  "headline",
+  "incident"
+ ],
+ "response": {
+  "status": 204,
+  "contentType": "text/plain",
+  "body": ""
+ }
+}

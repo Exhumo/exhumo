@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.exhumo.invalid/v1/certificate.schema.json",
+  "title": "certificate.json (exhumo-cert/1)",
+  "description": "A fix certificate written by exhumo certify and re-checked by exhumo check-cert (docs/certificates.md): images, engine, clock configuration, every buggy and fixed seed with its output hash, and the Clopper-Pearson claim. id is the SHA-256 of the canonical JSON of every other field except signature.",
+  "type": "object",
+  "required": ["schema", "kind", "created", "subject", "args", "images", "engine", "schedule", "failure", "buggy", "fixed", "claim", "id"],
+  "properties": {
+    "schema": { "const": "exhumo-cert/1" },
+    "kind": { "const": "fix-certificate" },
+    "created": { "type": "string" },
+    "tool": { "type": "string" },
+    "subject": { "type": "object", "properties": { "repo": { "type": ["string", "null"] }, "buggy": { "type": "object" }, "fixed": { "type": "object" }, "test": { "type": ["string", "null"] }, "issue": { "type": ["string", "null"] }, "pr": { "type": ["string", "null"] }, "title": { "type": ["string", "null"] } } },
+    "args": { "type": "array", "items": { "type": "string" } },
+    "images": { "type": "object", "required": ["buggy", "fixed"], "properties": { "buggy": { "$ref": "#/$defs/image" }, "fixed": { "$ref": "#/$defs/image" } } },
+    "engine": { "type": "object", "required": ["exhumo", "unkernel", "unkernelWasm"], "properties": { "exhumo": { "type": "string" }, "unkernel": { "type": "string" }, "unkernelWasm": { "$ref": "common.schema.json#/$defs/sha256" }, "model": { "type": ["string", "null"] }, "jit": { "type": ["boolean", "null"] }, "jitDet": { "type": ["boolean", "null"] } } },
+    "schedule": { "type": "object", "required": ["params"], "properties": { "params": { "$ref": "common.schema.json#/$defs/params" },
+      "probe": { "type": "object", "description": "present when certify probed other schedules on the buggy image before any fixed run (the default schedule failed too rarely to prove a fix within the plan); its seeds are not part of the claim", "required": ["seeds", "baseline", "tried", "chosen"],
+        "properties": { "why": { "type": "string" }, "seeds": { "type": "string" }, "rule": { "type": "string" }, "baseline": { "type": "object" }, "tried": { "type": "array", "items": { "type": "object", "required": ["flags", "runs", "failing"] } }, "chosen": { "type": ["string", "null"] }, "after": { "type": "object" } } } } },
+    "issued": { "type": "object", "properties": { "plan": { "enum": ["free", "team"] }, "visibility": { "enum": ["public", "private", "local"] } } },
+    "failure": { "type": "object", "properties": { "definition": { "enum": ["any", "oracle"] }, "oracle": { "type": ["array", "null"], "items": { "type": "string" } }, "match": { "type": ["string", "null"] } } },
+    "buggy": { "$ref": "#/$defs/side" },
+    "fixed": { "$ref": "#/$defs/side" },
+    "claim": { "type": "object", "required": ["level", "confidence", "buggyFail", "buggyRuns", "fixedFail", "fixedRuns", "buggyRateLower", "fixedRateUpper", "statement"],
+      "properties": { "level": { "enum": ["fixed", "passes", "reduced", "not-fixed"] }, "proven": { "type": "boolean" }, "confidence": { "enum": [0.95, 0.99, 0.999] }, "method": { "const": "clopper-pearson-one-sided" },
+        "buggyFail": { "type": "integer" }, "buggyRuns": { "type": "integer" }, "fixedFail": { "type": "integer" }, "fixedRuns": { "type": "integer" }, "buggyRate": { "type": ["number", "null"] }, "fixedRate": { "type": ["number", "null"] },
+        "buggyRateLower": { "type": "number" }, "fixedRateUpper": { "type": "number" }, "runsNeeded": { "type": ["integer", "null"] }, "statement": { "type": "string" } } },
+    "limits": { "type": "array", "items": { "type": "string" } },
+    "capsules": { "description": "The capsules of this certificate (exhumo.capsule/2, docs/capsule.md): the buggy image with its failing seeds and the fixed image with its seeds, by file (relative to the certificate), SHA-256 of the file and run id. check-cert re-runs from them when the images are not there. Absent or null in certificates made with --no-capsules or by exhumo 0.4.0-dev.2.", "oneOf": [{ "type": "null" }, { "type": "object", "required": ["format", "buggy", "fixed"], "properties": { "format": { "const": "exhumo.capsule/2" }, "buggy": { "type": "object", "required": ["file", "sha256", "id", "seed", "image"], "properties": { "file": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "bytes": { "type": "integer" }, "id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }, "seed": { "type": "integer" }, "seeds": { "type": "string" }, "image": { "type": "string", "pattern": "^[0-9a-f]{64}$" } } }, "fixed": { "type": "object", "required": ["file", "sha256", "id", "seed", "image"], "properties": { "file": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "bytes": { "type": "integer" }, "id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }, "seed": { "type": "integer" }, "seeds": { "type": "string" }, "image": { "type": "string", "pattern": "^[0-9a-f]{64}$" } } } } }] },
+    "id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "signature": { "type": "object", "required": ["alg", "keyId", "publicKey", "signed", "sig"], "properties": { "alg": { "const": "ed25519" }, "keyId": { "type": "string", "pattern": "^ed25519:[0-9a-f]{16}$" }, "publicKey": { "type": "string" }, "signed": { "type": "string" }, "sig": { "type": "string" } } }
+  },
+  "$defs": {
+    "image": { "type": "object", "required": ["sha256", "file"], "properties": { "file": { "type": "string" }, "path": { "type": "string" }, "sha256": { "$ref": "common.schema.json#/$defs/sha256" }, "bytes": { "type": "integer" }, "goVersion": { "type": ["string", "null"] },
+      "build": { "type": ["object", "null"], "properties": { "kind": { "enum": ["go", "note"] }, "commit": { "type": ["string", "null"] }, "pkg": { "type": "string" }, "tags": { "type": ["string", "null"] }, "race": { "type": "boolean" }, "go": { "type": ["string", "null"] }, "node": { "type": "string" } } } } },
+    "side": { "type": "object", "required": ["planned", "results"], "properties": { "planned": { "type": "string" }, "fresh": { "type": ["string", "null"] },
+      "results": { "type": "array", "items": { "type": "object", "required": ["seed", "status", "hash"], "properties": { "seed": { "type": "integer" }, "status": { "$ref": "common.schema.json#/$defs/status" }, "hash": { "$ref": "common.schema.json#/$defs/hash12" }, "match": { "type": "boolean" }, "sig": { "type": "string" } } } } } }
+  }
+}

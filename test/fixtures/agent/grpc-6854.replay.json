@@ -1,0 +1,36 @@
+{
+ "schema": "exhumo.replay/1",
+ "exhumo": "0.2.1",
+ "ok": false,
+ "command": "replay",
+ "exitCode": 1,
+ "seed": 26,
+ "status": "FAIL",
+ "match": true,
+ "hash": "bc10e4ccfb5d",
+ "expected": "bc10e4ccfb5d",
+ "hashMatches": true,
+ "reps": 2,
+ "repsIdentical": true,
+ "tests": [],
+ "sig": "panic: send on closed channel",
+ "exit": 512,
+ "output": "init: lo up\r\nstart 1 1 4\r\nround 0 load start\r\nround 0 gracefulstop after 1.003256988s ok=80\r\ngraceful deadline passed: calling Stop()\r\npanic: send on closed channel\r\n\r\ngoroutine 25 [running]:\r\ngoogle.golang.org/grpc.(*Server).serveStreams.func2(0x400025c360)\r\n\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1021 +0x118\r\ngoogle.golang.org/grpc/internal/transport.(*http2Server).operateHeaders(0x40000daea0, {0x5baf38, 0x4000129170}, 0x4000258450, 0x40001291a0)\r\n\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:603 +0x20e4\r\ngoogle.golang.org/grpc/internal/transport.(*http2Server).HandleStreams(0x40000daea0, {0x5baf38, 0x4000129170}, 0x40001291a0)\r\n\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/internal/transport/http2_server.go:648 +0x2b8\r\ngoogle.golang.org/grpc.(*Server).serveStreams(0x40000fe1e0, {0x5baf00?, 0x955be0?}, {0x5be8a0, 0x40000daea0}, {0x5be258?, 0x400002e420?})\r\n\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:1012 +0x2f4\r\ngoogle.golang.org/grpc.(*Server).handleRawConn.func1()\r\n\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:939 +0x5c\r\ncreated by google.golang.org/grpc.(*Server).handleRawConn in goroutine 22\r\n\t/go/pkg/mod/google.golang.org/grpc@v1.60.0/server.go:938 +0x168\r\n\r\nKA_DONE status=512\r\n[   11.374209] reboot: Power down\r\n",
+ "outputFile": "/work/grpc/jobs/replay-20261202191300-6814e1/run/out/seed-26.txt",
+ "params": {
+  "mode": "boot",
+  "at": null,
+  "chaos": 0.05,
+  "jump": 4,
+  "step": 0.02,
+  "jitter": 1,
+  "mem": 256,
+  "kenv": ""
+ },
+ "args": [
+  "1",
+  "1",
+  "4",
+  "1000"
+ ]
+}

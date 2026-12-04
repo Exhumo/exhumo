@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>etcd #20271, replayed: Exhumo</title>
+<meta name="description" content="etcd #20271 data-loss bug packed as one Exhumo capsule you can verify locally.">
+<meta name="theme-color" content="#F3F5F6">
+<link rel="canonical" href="https://exhumo.github.io/exhumo/demo/etcd-20271/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Exhumo">
+<meta property="og:title" content="Exhumo: your agent fixes, Exhumo proves">
+<meta property="og:description" content="A flaky Go test becomes a seed that replays the failure bit for bit, on any machine. Then the fix is checked and certified.">
+<meta property="og:url" content="https://exhumo.github.io/exhumo/">
+<meta property="og:image" content="https://exhumo.github.io/exhumo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Exhumo: your agent fixes, Exhumo proves. grpc-go #6854, seed 138: hash 860a2ea8aa97 FAIL on v1.60.0, hash 200ebbec5256 ok on v1.60.1.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exhumo: your agent fixes, Exhumo proves">
+<meta name="twitter:description" content="A flaky Go test becomes a seed that replays the failure bit for bit, on any machine. Then the fix is checked and certified.">
+<meta name="twitter:image" content="https://exhumo.github.io/exhumo/og-image.png">
+<meta name="twitter:image:alt" content="grpc-go #6854, seed 138: 860a2ea8aa97 FAIL on v1.60.0, 200ebbec5256 ok on v1.60.1.">
+<link rel="preload" href="../../assets/fonts/geistmono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="../../#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Exhumo, home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="#10131A"><rect x="2" y="2" width="28" height="4" rx="1.4"/><rect x="2" y="10" width="8" height="4" rx="1.4"/><rect x="22" y="10" width="8" height="4" rx="1.4"/><rect x="2" y="18" width="6" height="4" rx="1.4"/><rect x="24" y="18" width="6" height="4" rx="1.4"/></g><rect x="2" y="26" width="28" height="4" rx="1.4" fill="#0B4F8A"/><circle cx="16" cy="16" r="5" fill="#C1121F"/></svg><span>exhumo</span></a>
+    <nav aria-label="Main">
+      <a href="../../#how">How it works</a>
+      <a href="../../#demos">Demo</a>
+      <a href="../../#quickstart">Quickstart</a>
+      <a href="../../#numbers">Numbers</a>
+      <a href="https://github.com/Exhumo/exhumo">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="sec plain" aria-labelledby="et-title"><div class="wrap"><div class="head">
+<h2 id="et-title">etcd #20271: a data-loss bug in one file</h2>
+<p>A 3-member embedded cluster, a partitioned follower, a leader snapshot, then back-to-back defragments on the follower, written from the fix PR's own reproducer. In 25 of 120 seeds the follower keeps writing to a database file that was already unlinked, and after a restart its HashKV no longer matches the other members.</p>
+</div><div class="body">
+<div class="fp-wrap ex" tabindex="0" role="region" aria-label="etcd #20271 results"><table class="fp">
+<thead><tr><th scope="col">build</th><th scope="col">seeds</th><th scope="col">result</th></tr></thead>
+<tbody><tr><th scope="row">etcd 5e49144 (buggy)</th><td data-l="seeds">120</td><td data-l="result" class="f">114 fail</td></tr>
+<tr><th scope="row">etcd 92897f2 (fixed)</th><td data-l="seeds">120</td><td data-l="result" class="ok">0 fail</td></tr>
+<tr><th scope="row">capsule</th><td data-l="seeds">4</td><td data-l="result">hash <code>b75c049f4b4c</code>, the same on Linux and Windows</td></tr></tbody></table></div>
+<h3 style="margin:32px 0 10px">Verify it on your machine</h3>
+<p>The capsule holds the image of the buggy commit with the driver, seed 4 and the expected hash. Each seed of this cluster takes 10 to 60 seconds.</p>
+<pre class="term"><span class="p">$ </span>npx exhumo capsule verify etcd-20271-seed4.capsule</pre>
+<div class="ctas" style="margin-top:18px"><a class="btn main" href="https://github.com/Exhumo/exhumo/releases/download/v0.5.0-rc.6/etcd-20271-seed4.capsule">Download the capsule</a><a class="gh" href="https://github.com/etcd-io/etcd/issues/20271">Read the issue</a></div>
+</div></div></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Exhumo, home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="#10131A"><rect x="2" y="2" width="28" height="4" rx="1.4"/><rect x="2" y="10" width="8" height="4" rx="1.4"/><rect x="22" y="10" width="8" height="4" rx="1.4"/><rect x="2" y="18" width="6" height="4" rx="1.4"/><rect x="24" y="18" width="6" height="4" rx="1.4"/></g><rect x="2" y="26" width="28" height="4" rx="1.4" fill="#0B4F8A"/><circle cx="16" cy="16" r="5" fill="#C1121F"/></svg><span>exhumo</span></a>
+    <nav aria-label="Footer">
+      <a href="https://github.com/Exhumo/exhumo">GitHub</a>
+      <a href="https://github.com/Exhumo/exhumo/tree/main/docs">Docs</a>
+      <a href="https://github.com/Exhumo/exhumo/blob/main/docs/licensing.md">Licensing (GPL source)</a>
+      <a href="https://github.com/Exhumo/exhumo/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="https://www.npmjs.com/package/exhumo">npm</a>
+    </nav>
+    <p>Exhumo is Apache-2.0; its engine is GPL-2.0, with the complete source on every <a href="https://github.com/Exhumo/exhumo/releases">release</a>. This site sets no cookies and loads nothing from other hosts.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
