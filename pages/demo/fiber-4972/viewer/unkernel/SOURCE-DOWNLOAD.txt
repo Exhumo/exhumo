@@ -1,0 +1,21 @@
+CORRESPONDING SOURCE OF unkernel.wasm (GNU General Public License version 2, section 3)
+
+This product contains the file unkernel.wasm (sha256
+041e9575851adc93bd7f3b99a7e5fb00cc94db88326bff521371262de22270e9), unmodified, from unkernel
+0.3.0-261129-61519ce. It includes the Linux kernel 7.3.4 with unkernel's patches and BusyBox 1.37.0
+(GPL-2.0-only) and the kwemu emulator (GPL-2.0-or-later).
+
+Its complete corresponding source is published next to the Exhumo releases that ship it, at the same place as
+the releases themselves, as the file
+
+  unkernel-0.3.0-261129-61519ce-corresponding-source.tar
+  sha256 199a1c4a6116bc58692138b213d66d02af80a87a6b233fb0aee19101b777d86c (171909120 bytes)
+
+Download:
+  https://github.com/Exhumo/exhumo/releases/download/v0.5.0-rc.6/unkernel-0.3.0-261129-61519ce-corresponding-source.tar
+
+Every later Exhumo release that ships this same unkernel.wasm attaches the same archive (same name, same sha256) to
+its own release page: https://github.com/Exhumo/exhumo/releases/tag/v<version>. The list of every file inside the
+archive is corresponding-source.SHA256SUMS in Exhumo's engine/gpl/; the archive can also be rebuilt byte for byte
+from pinned upstream sources with engine/gpl/assemble-corresponding-source.sh. The source is available at no
+charge, for as long as the releases that contain unkernel.wasm are distributed; no written offer is made or needed.

@@ -1,0 +1,1 @@
+gofiber/fiber #4972: Shutdown during startup returns nil, the app keeps serving: watch it crash in your browser, verified bit for bit (seed 3, hash 9991ec09df8b) https://exhumo.github.io/exhumo/demo/fiber-4972/

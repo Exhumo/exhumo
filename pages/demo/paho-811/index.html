@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-L5hy3y9xnFTbLUDVnchQxYIXnyy/OW28wp2amPknDs4=' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>paho.mqtt.golang #811: a second Disconnect leaks a goroutine on a nil channel · Exhumo</title>
+<meta name="description" content="A bug report you can watch: the real program crashes in your browser, verified bit for bit.">
+<meta property="og:title" content="paho.mqtt.golang #811: a second Disconnect leaks a goroutine on a nil channel">
+<meta property="og:description" content="Watch this crash happen again in your browser, verified bit for bit against the original run.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://exhumo.github.io/exhumo/demo/paho-811/">
+<meta property="og:image" content="https://exhumo.github.io/exhumo/demo/paho-811/preview.png">
+<meta name="twitter:image" content="https://exhumo.github.io/exhumo/demo/paho-811/preview.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%2310131A'%3E%3Crect x='2' y='2' width='28' height='4' rx='1.4'/%3E%3Crect x='2' y='10' width='8' height='4' rx='1.4'/%3E%3Crect x='22' y='10' width='8' height='4' rx='1.4'/%3E%3Crect x='2' y='18' width='6' height='4' rx='1.4'/%3E%3Crect x='24' y='18' width='6' height='4' rx='1.4'/%3E%3C/g%3E%3Crect x='2' y='26' width='28' height='4' rx='1.4' fill='%230B4F8A'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23C1121F'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Literata;font-weight:200 900;font-display:swap;src:url(../../assets/fonts/literata.woff2) format("woff2")}@font-face{font-family:"Geist Mono";font-weight:400 600;font-display:swap;src:url(../../assets/fonts/geistmono.woff2) format("woff2")}</style>
+<style>
+/* VOICE  a field report from a dig: calm words, exact evidence, nothing louder than the crash itself
+   IDEA   the stratigraphy section of the Exhumo mark: time runs left to right as one bedrock line, the crash is the carmine find
+   PICTURE the program's own screen (dark console) above its timeline; the playhead scrubs through the run, marks show the crash and the moments that caused it
+   COLOUR white paper, ink #10131A; carmine #C1121F only for the crash; prussian #0B4F8A only for "verified" and causes; console #0F1217
+   TYPE   Literata for words, Geist Mono for what the machine printed (system fallbacks: this page loads nothing from elsewhere)
+   LAYOUT laptop: title row, then console + timeline (2/3) beside the check and controls (1/3); phone: title, console, timeline, controls, check */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0B0E13);--ink:light-dark(#10131A,#E8EAEE);--ink2:light-dark(#2B303B,#C9CED7);--mut:light-dark(#4B5262,#9AA1AD);--sur:light-dark(#F5F6F8,#151922);--line:light-dark(#DADDE3,#2A303B);--red:light-dark(#C1121F,#FF7A80);--redt:light-dark(#FBEBEC,#2A1316);--blu:light-dark(#0B4F8A,#7CB4E8);--blut:light-dark(#E8F0F8,#102233);--term:#0F1217;--tink:#E8EAEE;--tmut:#8B919D;--trule:#262B35;--thot:#FF7A80;--tblu:#7CB4E8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,"Times New Roman",serif;overflow-x:clip}
+a{color:var(--blu)}
+code,.mono,pre{font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.band{padding-block:clamp(16px,2vw,28px);padding-inline:clamp(16px,4vw,40px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:6px clamp(16px,4vw,40px)}.top a.nv{color:var(--ink2);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}.top a.nv:hover{color:var(--ink);text-decoration:underline}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:700;font-size:21px;letter-spacing:-.03em;margin-right:auto;min-height:44px}
+.brand .g{fill:var(--ink)}.brand .b{fill:var(--blu)}.brand .r{fill:var(--red)}
+.tag{font-size:14px;color:var(--mut)}
+h1{font-size:clamp(24px,2.5vw,34px);line-height:1.12;letter-spacing:-.025em;font-weight:600;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.lead{font-size:16px;color:var(--ink2);margin:6px 0 0;max-width:60em}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px;font-size:14px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:start}
+.panel{background:var(--term);color:var(--tink);border-radius:14px;padding:clamp(12px,1.6vw,20px)}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;font-size:14px;color:#A9B0BD;margin-bottom:10px}
+.ph b{color:var(--tink);font-weight:600}
+.term{font:13px/1.55 "Geist Mono",ui-monospace,Menlo,monospace;height:clamp(200px,calc(100vh - 494px),600px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#C9CED7;border-top:1px solid var(--trule);padding-top:10px}
+.term .k{color:var(--tmut)}.term .pan{background:#C1121F;color:#fff;font-weight:600}.term .hit{color:var(--thot)}.term .ok{color:var(--tblu)}.term .idle{color:#A9B0BD;font-family:Literata,Georgia,serif;font-size:15px}
+.tl{margin-top:8px}
+.track{position:relative;height:56px;margin:0 12px}
+.axis{margin-inline:12px}
+.mm{display:flex;flex-wrap:wrap;align-items:center;column-gap:2px;font-size:14px;color:var(--mut)}
+#ntab td:last-child{white-space:nowrap;text-align:right;padding-left:12px}
+.track .rail{position:absolute;left:0;right:0;top:30px;height:4px;border-radius:2px;background:#2F3541}
+.track .done{position:absolute;left:0;top:30px;height:4px;border-radius:2px;background:#8B919D;width:0}
+.track .tick{position:absolute;top:22px;width:1px;height:20px;background:#5A6170}
+.track .cause{position:absolute;top:18px;width:3px;height:28px;margin-left:-1px;background:var(--tblu);border-radius:2px}
+.track .crash{position:absolute;top:22px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#C1121F;box-shadow:0 0 0 3px var(--term),0 0 0 4.5px #FF7A80}
+.track .clab{position:absolute;top:0;font-size:13px;color:#FF7A80;transform:translateX(-100%);white-space:nowrap;padding-right:6px}
+.track .head{position:absolute;top:12px;width:2px;height:40px;margin-left:-1px;background:#fff}
+.track input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.track:focus-within .head{box-shadow:0 0 0 3px var(--tblu)}
+.axis{display:flex;justify-content:space-between;font:13px "Geist Mono",ui-monospace,monospace;color:var(--tmut);margin-top:2px;font-variant-numeric:tabular-nums}
+.now{font:600 15px "Geist Mono",ui-monospace,monospace;color:var(--tink);font-variant-numeric:tabular-nums}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+button{font:600 15px Literata,Georgia,serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #5A6170;background:transparent;color:var(--tink);cursor:pointer}
+button:hover:not(:disabled){background:#1C212B}
+button:disabled{opacity:.45;cursor:default}
+button.main{background:#fff;color:#10131A;border-color:#fff}
+button.main:hover:not(:disabled){background:#E8EAEE}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--tblu);outline-offset:2px}
+.side{display:flex;flex-direction:column;gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.card h2{font-size:18px;line-height:1.25;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+.card p{margin:0 0 6px;color:var(--ink2);font-size:15px;line-height:1.5}
+.v{border-width:1.5px}
+.v.ok{background:var(--blut);border-color:var(--blu)}.v.ok h2{color:var(--blu)}
+.v.bad{background:var(--redt);border-color:var(--red)}.v.bad h2{color:var(--red)}
+.fp{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;font-size:14px;margin-top:10px}
+.fp dt{color:var(--mut)}.fp dd{margin:0;font:14px "Geist Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.steps{list-style:none;margin:10px 0 0;padding:0;font-size:15px}
+.steps li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;padding:1px 0;color:var(--mut)}
+.steps li::before{content:"";width:12px;height:12px;margin-top:6px;border-radius:50%;border:2px solid var(--line)}
+.steps li.now{color:var(--ink)}.steps li.now::before{border-color:var(--ink);border-right-color:transparent;animation:spin 1s linear infinite}
+.steps li.done{color:var(--ink)}.steps li.done::before{background:var(--blu);border-color:var(--blu)}
+.steps li.fail{color:var(--red)}.steps li.fail::before{background:var(--red);border-color:var(--red)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+.small{font-size:14px;color:var(--mut)}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px)}
+.why h2{font-size:clamp(24px,2.4vw,32px);line-height:1.1;margin:0 0 12px;font-weight:600;letter-spacing:-.02em}
+.story{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.story li{position:relative;padding:4px 0 14px 20px}
+.story li::before{content:"";position:absolute;left:-7px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.story li.c::before{background:var(--red);border-color:var(--red)}.story li.p::before{background:var(--blu);border-color:var(--blu)}
+.story b{display:block;font-weight:600}
+.story code{font-size:14px;overflow-wrap:anywhere}
+.story button{color:var(--blu);border:0;padding:0 4px;min-height:44px;min-width:44px;font:500 14px "Geist Mono",ui-monospace,monospace;background:none;text-decoration:underline}
+details{margin-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+pre{overflow-x:auto;background:var(--term);color:#C9CED7;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.6;margin:0;white-space:pre}
+.cmd{display:flex;flex-direction:column;gap:8px}
+.cmd pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.cmd button{align-self:flex-start;color:var(--ink);border-color:var(--line)}
+.cmd button:hover:not(:disabled){background:var(--sur)}
+table{border-collapse:collapse;width:100%;font-size:14px}td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{color:var(--mut);padding-right:14px;white-space:nowrap}td:last-child{font-family:"Geist Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.foot{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:6px 24px}
+.drop{outline:3px dashed var(--blu);outline-offset:-8px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){.steps li.now::before{animation:none}.bar i{transition:none}}
+@media (max-width:900px){.grid,.why{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.tag{display:none}body{font-size:16px}.lead{font-size:15px}.term{height:300px;font-size:12.5px}.ctl button{flex:1 1 auto}.track .clab{display:none}}
+
+/* site chrome, scoped to the shared header and footer */
+.hd{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd nav{position:relative;display:flex;align-items:center;gap:8px 26px;min-height:64px;padding-inline:clamp(16px,4vw,40px)}
+.hd .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;margin-right:auto;min-height:44px}
+.hd .brand svg{width:28px;height:28px}.hd .brand span{font-weight:700;font-size:23px;letter-spacing:-.03em}
+.hd .nl{color:var(--ink2);text-decoration:none;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+.hd .nl:hover{color:var(--ink);text-decoration:underline}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font:600 15px Literata,Georgia,serif;white-space:nowrap}
+.hbtn:hover{opacity:.88}
+.hd .mbtn{display:none;align-items:center;gap:8px;padding:0 14px;border-color:var(--ink);color:var(--ink);font-size:16px}
+.hd .mbtn:hover:not(:disabled){background:var(--sur)}
+.hd .mbtn svg{width:18px;height:18px}
+.mpanel{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:4px clamp(16px,4vw,40px) 16px;box-shadow:0 12px 24px rgba(16,19,26,.12)}
+.mpanel[hidden]{display:none}
+.mpanel a:not(.hbtn){display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:18px}
+.mpanel .hbtn{margin-top:14px;width:100%;min-height:48px}
+@media (max-width:1000px){.hd .nl,.hd .hcta{display:none}.hd .mbtn{display:inline-flex}}
+@media (min-width:1001px){.mpanel{display:none!important}}
+.ft{border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+.ft .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:18px clamp(16px,4vw,40px)}
+.ft b{font-size:20px;color:var(--ink);letter-spacing:-.03em}
+.ft .lic{margin-right:auto;flex:1 1 360px;line-height:1.5}
+.ft nav{display:flex;flex-wrap:wrap;gap:0 20px}.ft nav a{min-height:44px;display:inline-flex;align-items:center}
+/* demo ergonomics */
+.upst{margin:10px 0 0;max-width:60em;font-size:15px;line-height:1.5;color:var(--ink2);border-left:3px solid var(--ink);padding:2px 0 2px 12px}.upst b{color:var(--ink);font-weight:600}
+.lgd{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:-20px 80px 0;font-size:13px;color:var(--tmut);pointer-events:none}@media (max-width:900px){.lgd{margin:6px 12px 0;justify-content:flex-start}}
+.lgd span{display:inline-flex;align-items:center;gap:6px}
+.lgd i{display:inline-block}
+.lgd .lt{width:1px;height:12px;background:#5A6170}.lgd .lc{width:3px;height:14px;border-radius:2px;background:var(--tblu)}
+.lgd .lx{width:11px;height:11px;border-radius:50%;background:#C1121F;box-shadow:0 0 0 1.5px #FF7A80}.lgd .lh{width:2px;height:14px;background:#fff}
+.ctl{align-items:center}.hint{flex:1 1 240px;margin:0;align-self:center;font-size:13.5px;line-height:1.4;color:#A9B0BD}.hint b{color:var(--tink);font-weight:600}
+.term.few::after{content:"Nothing more printed by this instant. Drag right, or press Play, to see the rest.";display:block;margin-top:14px;color:var(--tmut);font:italic 14px Literata,Georgia,serif}
+.own .ocmd{display:flex;align-items:stretch;background:var(--term);color:var(--tink);border-radius:10px;overflow:hidden;margin-top:4px}
+.own .ocmd code{flex:1;min-width:0;padding:10px 12px;font-size:13.5px;white-space:nowrap;overflow-x:auto}
+.own .ocmd code::before{content:"$ ";color:#8B919D}
+.own .ocopy{border:0;border-left:1px solid var(--trule);border-radius:0;min-height:40px;padding:0 14px;font:500 13px "Geist Mono",ui-monospace,monospace;color:var(--tink)}
+.own .ocopy[data-done]{color:var(--tblu)}
+.own .opre{margin:8px 0;padding:10px 12px;font-size:13px;white-space:pre-wrap}
+.own .opre::before{content:"$ ";color:#8B919D}
+</style>
+</head>
+<body>
+<header class="hd">
+<nav class="wrap" aria-label="Main">
+<a class="brand" href="../../" aria-label="Exhumo, home"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><g class="g"><rect x="2" y="2" width="28" height="4" rx="1.4"/><rect x="2" y="10" width="8" height="4" rx="1.4"/><rect x="22" y="10" width="8" height="4" rx="1.4"/><rect x="2" y="18" width="6" height="4" rx="1.4"/><rect x="24" y="18" width="6" height="4" rx="1.4"/></g><rect class="b" x="2" y="26" width="28" height="4" rx="1.4"/><circle class="r" cx="16" cy="16" r="5"/></svg><span>exhumo</span></a>
+<a class="nl" href="../../#proof">Proof</a>
+<a class="nl" href="../../#how">How it works</a>
+<a class="nl" href="../../findings/">Findings</a>
+<a class="nl" href="../../changelog/">Changelog</a>
+<a class="nl" href="../../#security">Security</a>
+<a class="nl" href="https://github.com/Exhumo/exhumo">GitHub</a>
+<a class="hbtn hcta" href="https://github.com/Exhumo/exhumo#try-it-in-30-seconds">Install</a>
+<button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4H16M2 9H16M2 14H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Menu</button>
+<div id="mpanel" class="mpanel" hidden><a href="../../#proof">Proof</a><a href="../../#how">How it works</a><a href="../../findings/">Findings</a><a href="../../changelog/">Changelog</a><a href="../../#security">Security</a><a href="https://github.com/Exhumo/exhumo">GitHub</a><a class="hbtn" href="https://github.com/Exhumo/exhumo#try-it-in-30-seconds">Install</a></div>
+</nav>
+</header>
+
+<main>
+<section class="band"><div class="wrap">
+  <h1 id="title">Loading the bug report</h1>
+  <p class="lead" id="lead">This page runs the real program in your browser and shows it crash exactly as it did for the person who reported it.</p>
+  <div class="meta" id="meta"></div>
+  <p class="upst" id="upstream"><b>Found by Exhumo, reported upstream:</b> <a href="https://github.com/eclipse-paho/paho.mqtt.golang/issues/811">eclipse-paho/paho.mqtt.golang #811</a>. A second Disconnect racing an in-flight Connect leaves a goroutine blocked forever on a nil channel. In this run the leak check at the end finds them parked in connectionStatus.Disconnecting, chan receive (nil chan).</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid">
+  <div class="panel" id="player">
+    <div class="ph"><span id="screen">The program's screen</span><span class="now" id="now">0.000 s</span></div>
+    <div class="term" id="term" role="log" aria-live="off"><span class="idle" id="idle">Getting a small computer ready in this tab.</span></div>
+    <div class="tl">
+      <div class="track" id="track"><div class="rail"></div><div class="done" id="done"></div><div id="marks"></div><div class="head" id="head"></div>
+        <input type="range" id="scrub" min="0" max="1000" step="1" value="0" aria-label="Time inside the program" disabled></div>
+      <div class="axis"><span>0 s</span><span id="axend"></span></div>
+      <div class="lgd" aria-hidden="true"><span><i class="lt"></i>the program printed a line</span><span><i class="lx"></i>the failure</span><span><i class="lh"></i>you are here</span></div>
+    </div>
+    <div class="ctl">
+      <button class="main" id="play" disabled>Play</button>
+      <button id="tocrash" disabled>Go to the crash</button>
+      <button id="rerun" disabled>Re-run up to here</button>
+      <p class="hint">Drag the timeline, then <b>Re-run up to here</b>: your browser re-runs the program to that instant and checks its screen matches the reporter's, byte for byte.</p>
+    </div>
+  </div>
+  <aside class="side">
+    <div class="card v" id="vcard" aria-live="polite">
+      <h2 id="vt">Preparing</h2>
+      <p id="vs">Downloading Linux for the browser and the program from the report.</p>
+      <div class="bar" id="bar"><i id="bari"></i></div>
+      <ul class="steps" id="steps">
+        <li id="s1">Download the engine and the program</li>
+        <li id="s2">Start Linux in this tab</li>
+        <li id="s3">Run the program with the reporter's timing</li>
+        <li id="s4">Compare the result with the reporter's</li>
+      </ul>
+      <dl class="fp" id="fp"></dl>
+    </div>
+    <div class="card own" id="own"><h2>Do this on your own flaky test</h2>
+      <div class="ocmd"><code id="c-own">npm install -g exhumo</code><button class="ocopy" type="button" data-copy="c-own" aria-label="Copy the install command">Copy</button></div>
+      <pre class="opre">exhumo flaky -- go test ./...</pre>
+      <p class="small">Every flaky test gets a seed and the command that replays it. <a href="https://github.com/Exhumo/exhumo#find-and-prove-your-own-flake">Quickstart</a>, or browse <a href="../../findings/">20 bugs Exhumo has reproduced</a>.</p>
+    </div>
+    <div class="card" id="numbers"><h2>Measured here</h2><table id="ntab"><tbody></tbody></table></div>
+  </aside>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap why">
+  <div>
+    <h2 id="wt">Why it crashed</h2>
+    <ol class="story" id="story"></ol>
+  </div>
+  <div>
+    <h2 id="rt">Run it yourself</h2>
+    <div class="cmd"><pre id="cmd"></pre><button id="copy">Copy the command</button></div>
+    <details id="agent"><summary id="at">Full report (agent format)</summary><pre id="agentt"></pre></details>
+    <details><summary id="ct">About this capsule</summary><table id="ctab"><tbody></tbody></table></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="ft"><div class="wrap">
+<b>exhumo</b>
+<span class="lic"><span id="ft">Deterministic replay: the same timing recipe gives the same run, on any machine.</span> <span id="tier"></span> Open source, Apache-2.0, free. The engine embeds Linux and BusyBox (GPL-2.0), unmodified; its <a href="https://github.com/Exhumo/exhumo/releases/tag/v0.5.0-rc.6">corresponding source</a> ships with the v0.5.0-rc.6 release.</span>
+<nav aria-label="Footer"><a href="../../demo/grpc-go-6854/">Replay demo</a><a href="../../findings/">Findings</a><a href="../../changelog/">Changelog</a><a href="https://github.com/Exhumo/exhumo/tree/main/docs">Docs</a><a href="https://www.npmjs.com/package/exhumo">npm</a><a href="https://github.com/Exhumo/exhumo">GitHub</a></nav>
+</div></footer>
+<script>if (location.protocol === "file:") { var fr = document.documentElement.lang === "fr"; document.getElementById("vt").textContent = fr ? "Ouvrez cette page via un serveur web" : "Open this page through a web server"; document.getElementById("vs").innerHTML = fr ? "Un navigateur ne laisse pas une page ouverte depuis un fichier charger la capsule. Dans ce dossier : <code>python3 -m http.server</code>, puis ouvrez <a href=\"http://localhost:8000/\">localhost:8000</a>. Ou hébergez le dossier (GitHub Pages, un bucket)." : "A browser does not let a page opened from a file load the capsule. In this folder run <code>python3 -m http.server</code>, then open <a href=\"http://localhost:8000/\">localhost:8000</a>. Or host the folder (GitHub Pages, a bucket)."; }</script>
+<script type="module" src="viewer/viewer.js"></script>
+<script src="../../assets/v2.js" defer></script>
+<script src="ux.js" defer></script>
+</body>
+</html>

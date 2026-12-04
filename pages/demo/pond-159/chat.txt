@@ -1,0 +1,1 @@
+alitto/pond #159: a subpool drops a task, StopAndWait never returns: watch it crash in your browser, verified bit for bit (seed 4, hash 278369f38cc1) https://exhumo.github.io/exhumo/demo/pond-159/

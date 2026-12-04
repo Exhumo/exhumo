@@ -1,0 +1,5 @@
+*Clickable bug report:* [Watch this crash happen in your browser|https://exhumo.github.io/exhumo/demo/paho-811/]
+||failure|{{FAIL}}|
+||seed|203 (exhumo-clock-1, chaos 0.05, jump 4)|
+||output hash|{{cb6ba01caaae}}|
+{code:bash}exhumo capsule verify <capsule file>{code}

@@ -1,0 +1,5 @@
+*Clickable bug report:* [Watch this crash happen in your browser|https://exhumo.github.io/exhumo/demo/fiber-4972/]
+||failure|{{FAIL}}|
+||seed|3 (exhumo-clock-1, chaos 0.05, jump 4)|
+||output hash|{{9991ec09df8b}}|
+{code:bash}exhumo capsule verify <capsule file>{code}

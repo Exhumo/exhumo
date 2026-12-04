@@ -1,0 +1,1 @@
+paho.mqtt.golang #811: a second Disconnect leaks a goroutine on a nil channel: watch it crash in your browser, verified bit for bit (seed 203, hash cb6ba01caaae) https://exhumo.github.io/exhumo/demo/paho-811/

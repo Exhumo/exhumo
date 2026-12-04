@@ -1,0 +1,5 @@
+*Clickable bug report:* [Watch this crash happen in your browser|https://exhumo.github.io/exhumo/demo/pond-159/]
+||failure|{{FAIL}}|
+||seed|4 (exhumo-clock-1, chaos 0.05, jump 4)|
+||output hash|{{278369f38cc1}}|
+{code:bash}exhumo capsule verify <capsule file>{code}
