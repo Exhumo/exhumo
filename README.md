@@ -114,6 +114,9 @@ replays it). The grpc-go case is in the gallery:
   ask it to (download Node.js or Go, send a result to your CI or chat with `--send`).
 - **A miss proves nothing.** If no seed fails, your code is not shown to be correct: the schedule search did not
   reach the bug. The flakes it misses most are timing bugs of overloaded CI machines and rare real races.
+- **A certificate needs a frequent enough failure.** With its default plan (seeds 1 to 30 plus a short probe per
+  schedule), `certify` proves fixes for flakes that fail on roughly 1 seed in 10 or more. For rarer flakes it answers
+  "not proven" instead of guessing; raise the seed count to go further.
 - **Seeds belong to one binary.** Changing code, Go version, build flags or test arguments changes what a seed does.
 - **Slower than native.** About 0.3 to 2 CPU-seconds per run for a small Go test; a 3-member etcd cluster takes 10 to
   60 s per seed.
