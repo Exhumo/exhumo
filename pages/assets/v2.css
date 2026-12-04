@@ -254,7 +254,7 @@ code{font-size:.86em}
 .chipset button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .shown{margin-left:auto;font-size:15px;color:var(--mut)}
 .reg{border-top:2px solid var(--ink)}
-.reg-h,.rg{display:grid;grid-template-columns:170px minmax(0,1.5fr) minmax(0,1fr) 120px;gap:6px 22px}
+.reg-h,.rg{display:grid;grid-template-columns:170px minmax(0,1.5fr) minmax(0,1fr) 150px;gap:6px 22px}
 .reg-h{padding:9px 0;color:var(--mut);font-weight:500;font-size:15px;border-bottom:1px solid var(--ink)}
 .reg-h span:last-child,.rg-play{text-align:right}
 .rg{padding:14px 0;border-bottom:1px solid var(--line);align-items:start;font-size:15px;line-height:1.45}
@@ -264,7 +264,7 @@ code{font-size:.86em}
 .rg-bug .sym{display:block;font:13px/1.5 var(--mono);color:var(--redt);overflow-wrap:anywhere;margin-top:4px}
 .rg-bug .tag{margin-right:8px;vertical-align:1px}
 .rg-fp{font:13px/1.7 var(--mono)}
-.rg-fp div{white-space:nowrap}
+.rg-fp div{overflow-wrap:anywhere}
 .rg-fp .k{color:var(--mut)}
 .rg-fp .bh{color:var(--redt)}.rg-fp .fh{color:var(--blue)}
 .rg-fp .nt{font-family:var(--serif);font-size:13.5px;line-height:1.45;color:var(--mut);white-space:normal}

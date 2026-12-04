@@ -1,1 +1,208 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Bugs reproduced · Exhumo</title><meta http-equiv="refresh" content="0; url=https://github.com/Exhumo/exhumo/blob/main/docs/gallery.md"><link rel="canonical" href="https://github.com/Exhumo/exhumo/blob/main/docs/gallery.md"></head><body><p><a href="https://github.com/Exhumo/exhumo/blob/main/docs/gallery.md">Bugs reproduced</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bugs Exhumo has reproduced: Exhumo</title>
+<meta name="description" content="20 real bugs from 11 open-source projects, each from a public issue and each replayable from a seed with the same hash.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://exhumo.github.io/exhumo/findings/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Exhumo">
+<meta property="og:title" content="Bugs Exhumo has reproduced">
+<meta property="og:description" content="20 real bugs from 11 open-source projects, each from a public issue and each replayable from a seed with the same hash.">
+<meta property="og:url" content="https://exhumo.github.io/exhumo/findings/">
+<meta property="og:image" content="https://exhumo.github.io/exhumo/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Exhumo: your agent fixes, Exhumo proves. grpc-go #6854, seed 138: hash 860a2ea8aa97 FAIL on v1.60.0, hash 200ebbec5256 ok on v1.60.1.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bugs Exhumo has reproduced">
+<meta name="twitter:description" content="20 real bugs from 11 open-source projects, each from a public issue and each replayable from a seed with the same hash.">
+<meta name="twitter:image" content="https://exhumo.github.io/exhumo/og-image.png">
+<meta name="twitter:image:alt" content="Exhumo: your agent fixes, Exhumo proves. grpc-go #6854, seed 138: hash 860a2ea8aa97 FAIL on v1.60.0, hash 200ebbec5256 ok on v1.60.1.">
+<link rel="preload" href="../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geistmono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/v2.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd">
+<nav class="wrap" aria-label="Main">
+<a class="brand" href="../" aria-label="Exhumo, home"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="#10131A"><rect x="2" y="2" width="28" height="4" rx="1.4"/><rect x="2" y="10" width="8" height="4" rx="1.4"/><rect x="22" y="10" width="8" height="4" rx="1.4"/><rect x="2" y="18" width="6" height="4" rx="1.4"/><rect x="24" y="18" width="6" height="4" rx="1.4"/></g><rect x="2" y="26" width="28" height="4" rx="1.4" fill="#0B4F8A"/><circle cx="16" cy="16" r="5" fill="#C1121F"/></svg><span>exhumo</span></a>
+<a class="nl" href="../#proof">Proof</a>
+<a class="nl" href="../#how">How it works</a>
+<a class="nl" href="../findings/" aria-current="page">Findings</a>
+<a class="nl" href="../changelog/">Changelog</a>
+<a class="nl" href="../#security">Security</a>
+<a class="nl" href="https://github.com/Exhumo/exhumo">GitHub</a>
+<a class="btn sm hcta" href="../demo/grpc-go-6854/">Replay it in your browser</a>
+<button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4H16M2 9H16M2 14H16" stroke="#10131A" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Menu</button>
+<div id="mpanel" class="mpanel" hidden><a href="../#proof">Proof</a><a href="../#how">How it works</a><a href="../findings/" aria-current="page">Findings</a><a href="../changelog/">Changelog</a><a href="../#security">Security</a><a href="https://github.com/Exhumo/exhumo">GitHub</a><a class="btn" href="../demo/grpc-go-6854/">Replay it in your browser</a></div>
+</nav>
+</header>
+<main id="main">
+<section class="page-h"><div class="wrap">
+<h1 class="h1">Bugs Exhumo has reproduced for open-source projects</h1>
+<p class="sub">Each one comes from a public upstream issue, and its failing seed replays with the same hash every time. New findings are listed only after maintainers are notified; security issues follow responsible disclosure.</p>
+<div class="count">
+<div class="stat"><div class="n">20</div><div class="l">bugs exhumed</div></div>
+<div class="stat"><div class="n">11</div><div class="l">projects, in Go and Python</div></div>
+<div class="stat"><div class="n">19</div><div class="l">with the fix checked on the fixed build</div></div>
+</div>
+</div></section>
+<section style="padding-bottom:clamp(40px,5vw,64px)"><div class="wrap">
+<div class="filters" role="group" aria-label="Filter the register">
+<label for="fp">Project</label><select id="fp"><option value="">All projects</option><option value="caddy">caddy</option><option value="etcd">etcd</option><option value="fasthttp">fasthttp</option><option value="go-ethereum">go-ethereum</option><option value="grpc-go">grpc-go</option><option value="langgraph">langgraph</option><option value="mochi-mqtt/server">mochi-mqtt/server</option><option value="nats.go">nats.go</option><option value="nsq">nsq</option><option value="quic-go">quic-go</option><option value="sarama">sarama</option></select>
+<div class="chipset" aria-label="Bug class"><button type="button" data-c="" aria-pressed="true">all</button><button type="button" data-c="panic" aria-pressed="false">panic 10</button><button type="button" data-c="ordering" aria-pressed="false">ordering 5</button><button type="button" data-c="deadlock / hang" aria-pressed="false">deadlock / hang 2</button><button type="button" data-c="data race" aria-pressed="false">data race 1</button><button type="button" data-c="data loss" aria-pressed="false">data loss 1</button><button type="button" data-c="timeout" aria-pressed="false">timeout 1</button></div>
+<span class="shown" id="shown" aria-live="polite">20 shown</span>
+</div>
+<div class="cap" style="margin-top:14px">Table 2. Register of reproduced bugs: issue, bug, fingerprint, replay</div>
+<div class="reg" id="reg">
+<div class="reg-h" aria-hidden="true"><span>Issue</span><span>Bug and symptom</span><span>Seed and hash</span><span>Replay</span></div>
+<div class="rg" id="grpc-go-6854" data-p="grpc-go" data-c="panic">
+<div class="rg-id"><a href="https://github.com/grpc/grpc-go/issues/6854">grpc-go #6854</a><span class="lang">Go</span></div>
+<div class="rg-bug"><span class="tag chg">panic</span>The server panics when GracefulStop runs under traffic<span class="sym">panic: send on closed channel</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 138 <span class="bh">860a2ea8aa97</span> <span class="k">on v1.60.0</span></div><div><span class="k">fixed</span> <span class="fh">200ebbec5256</span></div><div class="nt">Fixed in v1.60.1: 0 of 101 seeds fail</div></div>
+<div class="rg-play"><a href="../demo/grpc-go-6854/">Replay in browser</a></div>
+</div>
+<div class="rg" id="quic-go-4705" data-p="quic-go" data-c="panic">
+<div class="rg-id"><a href="https://github.com/quic-go/quic-go/issues/4705">quic-go #4705</a><span class="lang">Go</span></div>
+<div class="rg-bug"><span class="tag chg">panic</span>The HTTP/3 server closes a channel twice on graceful shutdown<span class="sym">panic: close of closed channel</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 1 <span class="bh">8fa3f07d3a86</span> <span class="k">on v0.48.0</span></div><div><span class="k">fixed</span> <span class="fh">887df5007b35</span></div><div class="nt">Fixed in v0.48.1: 0 of 50 seeds fail</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="nats-go-1882" data-p="nats.go" data-c="panic">
+<div class="rg-id"><a href="https://github.com/nats-io/nats.go/issues/1882">nats.go #1882</a><span class="lang">Go</span></div>
+<div class="rg-bug"><span class="tag chg">panic</span>Shutdown with a concurrent Drain sends on a closed channel<span class="sym">panic: send on closed channel</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 1 <span class="bh">67fc5407d141</span> <span class="k">on v1.43.0</span></div><div><span class="k">fixed</span> <span class="fh">fca0a53287b2</span></div><div class="nt">Fixed in v1.45.0: 0 of 50 seeds fail</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="fasthttp-1205" data-p="fasthttp" data-c="panic">
+<div class="rg-id"><a href="https://github.com/valyala/fasthttp/issues/1205">fasthttp #1205</a><span class="lang">Go</span></div>
+<div class="rg-bug"><span class="tag chg">panic</span>A derived request context hits a nil pointer in RequestCtx.Done<span class="sym">panic: runtime error: invalid memory address or nil pointer dereference</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 1 <span class="bh">c47ec216e1ce</span> <span class="k">on v1.33.0</span></div><div><span class="k">fixed</span> <span class="fh">c41c6b7657a8</span></div><div class="nt">Fixed in v1.34.0: 0 of 50 seeds fail</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="etcd-20271" data-p="etcd" data-c="data loss">
+<div class="rg-id"><a href="https://github.com/etcd-io/etcd/issues/20271">etcd #20271</a><span class="lang">Go</span></div>
+<div class="rg-bug"><span class="tag chg">data loss</span>After a snapshot and back-to-back defragments, a follower writes to an unlinked database file<span class="sym">HashKV differs from the other members after a restart</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 4 <span class="bh">b75c049f4b4c</span> <span class="k">on 5e49144</span></div><div class="nt">Fixed in 92897f2: 0 of 120 seeds fail</div></div>
+<div class="rg-play"><a href="https://github.com/Exhumo/exhumo/releases/download/v0.5.0-rc.6/etcd-20271-seed4.capsule">Download the capsule</a></div>
+</div>
+<div class="rg" id="go-ethereum-34108" data-p="go-ethereum" data-c="ordering">
+<div class="rg-id"><a href="https://github.com/ethereum/go-ethereum/issues/34108">go-ethereum #34108</a><span class="lang">Go</span></div>
+<div class="rg-bug"><span class="tag chg">ordering</span>Flaky TestUDPv5_findnodeHandling: table revalidation pings a node inserted during FINDNODE<span class="sym">1 unmatched UDP packets in queue</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 53 <span class="bh">6917bc980c97</span> <span class="k">on 01e33d14be26</span></div><div class="nt">Fixed in e1fe4a1a: 0 of 24 seeds fail</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="go-ethereum-33630" data-p="go-ethereum" data-c="ordering">
+<div class="rg-id"><a href="https://github.com/ethereum/go-ethereum/issues/33630">go-ethereum #33630</a><span class="lang">Go</span></div>
+<div class="rg-bug"><span class="tag chg">ordering</span>Flaky TestHooks_OnCodeChangeV2: code-change hooks fire in map iteration order<span class="sym">statedb_hooked_test.go: error event 2</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 12 <span class="bh">7a6766ee2715</span> <span class="k">on 46d804776b4e</span></div><div class="nt">Fixed in 2eb1ccc6: 0 of 34 seeds fail</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="etcd-22266" data-p="etcd" data-c="timeout">
+<div class="rg-id"><a href="https://github.com/etcd-io/etcd/issues/22266">etcd #22266</a><span class="lang">Go</span></div>
+<div class="rg-bug"><span class="tag chg">timeout</span>Flaky TestWatchVictims: the WatchStream loop&#x27;s fixed 10 s budget runs out<span class="sym">watchable_store_test.go:944: time out</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 10 <span class="bh">2f86dfd0f207</span> <span class="k">on 341f70b7fa93</span></div><div class="nt">issue open, no fix yet</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="quic-go-5857" data-p="quic-go" data-c="panic">
+<div class="rg-id"><a href="https://github.com/quic-go/quic-go/issues/5857">quic-go #5857</a><span class="lang">Go</span></div>
+<div class="rg-bug"><span class="tag chg">panic</span>A connection closed right after the handshake overruns a slice in encryptPacket<span class="sym">panic: runtime error: slice bounds out of range</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 2 <span class="bh">098688389ca3</span> <span class="k">on v0.62.0</span></div><div class="nt">Fixed in v0.63.0: 0 of 14 seeds fail</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="nsq-1326" data-p="nsq" data-c="panic">
+<div class="rg-id"><a href="https://github.com/nsqio/nsq/issues/1326">nsq #1326</a><span class="lang">Go</span></div>
+<div class="rg-bug"><span class="tag chg">panic</span>nsqd runs Exit() twice on SIGTERM<span class="sym">panic: close of closed channel</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 7 <span class="bh">1171e4767492</span> <span class="k">on c164c77</span></div><div class="nt">Fixed in bc798c6: 0 of 10 seeds fail</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="mochi-mqtt-server-290" data-p="mochi-mqtt/server" data-c="deadlock / hang">
+<div class="rg-id"><a href="https://github.com/mochi-mqtt/server/issues/290">mochi-mqtt/server #290</a><span class="lang">Go</span></div>
+<div class="rg-bug"><span class="tag chg">deadlock / hang</span>A QoS 2 publish denied by OnACLCheck gets no reply: the client hangs<span class="sym">no PUBREC and no disconnect: client hangs, connection open</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 7 <span class="bh">f9ef355b3c7d</span> <span class="k">on 1574443</span></div><div class="nt">Fixed in 58f9fed: 0 of 10 seeds fail</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="caddy-7079" data-p="caddy" data-c="panic">
+<div class="rg-id"><a href="https://github.com/caddyserver/caddy/issues/7079">caddy #7079</a><span class="lang">Go</span></div>
+<div class="rg-bug"><span class="tag chg">panic</span>After a failed config change rolls back, admin /metrics panics<span class="sym">panic: runtime error: invalid memory address or nil pointer dereference</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 7 <span class="bh">ed178b46aacb</span> <span class="k">on v2.10.0</span></div><div class="nt">Fixed in fix back-ported to v2.10.0: 0 of 10 seeds fail</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="caddy-6813" data-p="caddy" data-c="panic">
+<div class="rg-id"><a href="https://github.com/caddyserver/caddy/issues/6813">caddy #6813</a><span class="lang">Go</span></div>
+<div class="rg-bug"><span class="tag chg">panic</span>A second reverse_proxy registers the upstream-health collector again at startup<span class="sym">panic: duplicate metrics collector registration attempted</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 7 <span class="bh">a4f6acdafc8e</span> <span class="k">on 9996d6a</span></div><div class="nt">Fixed in 50b5e28: 0 of 10 seeds fail</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="fasthttp-2090" data-p="fasthttp" data-c="panic">
+<div class="rg-id"><a href="https://github.com/valyala/fasthttp/issues/2090">fasthttp #2090</a><span class="lang">Go</span></div>
+<div class="rg-bug"><span class="tag chg">panic</span>httpProxyDial dereferences nil when the proxy answers with an error status<span class="sym">panic: runtime error: invalid memory address or nil pointer dereference</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 1 <span class="bh">0dabee6d1117</span> <span class="k">on v1.67.0</span></div><div class="nt">Fixed in v1.68.0: 0 of 200 seeds fail</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="fasthttp-1987" data-p="fasthttp" data-c="panic">
+<div class="rg-id"><a href="https://github.com/valyala/fasthttp/issues/1987">fasthttp #1987</a><span class="lang">Go</span></div>
+<div class="rg-bug"><span class="tag chg">panic</span>perIPConn.Close runs twice during Server.Shutdown<span class="sym">panic: runtime error: invalid memory address or nil pointer dereference</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 3 <span class="bh">b076b0b53d16</span> <span class="k">on v1.60.0</span></div><div class="nt">Fixed in 48f3a2f: 0 of 400 seeds fail</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="sarama-2422" data-p="sarama" data-c="data race">
+<div class="rg-id"><a href="https://github.com/IBM/sarama/issues/2422">sarama #2422</a><span class="lang">Go</span></div>
+<div class="rg-bug"><span class="tag chg">data race</span>Consumer groups sharing BalanceStrategySticky write one map concurrently<span class="sym">fatal error: concurrent map writes</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 90 <span class="bh">4bf6c5a37d03</span> <span class="k">on v1.37.2</span></div><div class="nt">Fixed in v1.40.0, one strategy per group: 0 of 245 seeds fail</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="langgraph-9270" data-p="langgraph" data-c="deadlock / hang">
+<div class="rg-id"><a href="https://github.com/langchain-ai/langgraph/issues/9270">langgraph #9270</a><span class="lang">Python</span></div>
+<div class="rg-bug"><span class="tag chg">deadlock / hang</span>DeltaChannel checkpoint writes deadlock the BackgroundExecutor pool<span class="sym">invoke hung (checkpoint pool deadlock)</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 2 <span class="bh">962377dc233a</span> <span class="k">on 1.2.14</span></div><div class="nt">Fixed in 1.2.16: 0 of 20 seeds fail</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="langgraph-8579" data-p="langgraph" data-c="ordering">
+<div class="rg-id"><a href="https://github.com/langchain-ai/langgraph/issues/8579">langgraph #8579</a><span class="lang">Python</span></div>
+<div class="rg-bug"><span class="tag chg">ordering</span>A scalar resume is accepted for multiple interrupts in one subgraph task<span class="sym">scalar resume accepted with 2 pending interrupts</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 1 <span class="bh">436680398700</span> <span class="k">on 1.2.12</span></div><div class="nt">Fixed in 1.2.13: 0 of 20 seeds fail</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="langgraph-8608" data-p="langgraph" data-c="ordering">
+<div class="rg-id"><a href="https://github.com/langchain-ai/langgraph/issues/8608">langgraph #8608</a><span class="lang">Python</span></div>
+<div class="rg-bug"><span class="tag chg">ordering</span>error_handler runs, but the original exception is still raised<span class="sym">handled error re-raised</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 1 <span class="bh">11bbf8ed0a4c</span> <span class="k">on 1.2.17</span></div><div class="nt">Fixed in 1.2.19: 0 of 20 seeds fail</div></div>
+<div class="rg-play"></div>
+</div>
+<div class="rg" id="langgraph-9276" data-p="langgraph" data-c="ordering">
+<div class="rg-id"><a href="https://github.com/langchain-ai/langgraph/issues/9276">langgraph #9276</a><span class="lang">Python</span></div>
+<div class="rg-bug"><span class="tag chg">ordering</span>Resuming a compiled subgraph re-runs a node that already completed<span class="sym">completed node re-ran on resume</span></div>
+<div class="rg-fp"><div><span class="k">seed</span> 1 <span class="bh">c6ac3c3c0190</span> <span class="k">on 1.2.15</span></div><div class="nt">Fixed in 1.2.17: 0 of 20 nested cases fail</div></div>
+<div class="rg-play"></div>
+</div>
+<p class="empty" id="empty" hidden>No bug matches these filters. <button type="button" class="btn out sm" id="reset">Show all</button></p>
+</div>
+<p class="disc">Sources: the gallery (<a href="https://github.com/Exhumo/exhumo/blob/main/docs/refs.json">docs/refs.json</a>), the public Crash Atlas (<a href="https://github.com/Exhumo/exhumo/tree/main/atlas/public">atlas/public</a>) and <a href="https://github.com/Exhumo/exhumo/tree/main/examples/real-bugs">examples/real-bugs</a>. A fixed-build hash is shown where one is published. Found one Exhumo misses? <a href="https://github.com/Exhumo/exhumo/issues/new/choose">Open an issue</a>.</p>
+</div></section>
+</main>
+<script src="../assets/v2-findings.js" defer></script>
+<footer class="ft">
+<div class="wrap">
+<b>exhumo</b>
+<span class="lic">Open source, Apache-2.0, free. The engine embeds Linux and BusyBox (GPL-2.0), unmodified; its <a href="https://github.com/Exhumo/exhumo/releases/tag/v0.5.0-rc.6">corresponding source</a> ships with the v0.5.0-rc.6 release.</span>
+<nav aria-label="Footer">
+<a href="../demo/grpc-go-6854/">Replay demo</a>
+<a href="../findings/">Findings</a>
+<a href="../changelog/">Changelog</a>
+<a href="https://github.com/Exhumo/exhumo/tree/main/docs">Docs</a>
+<a href="https://www.npmjs.com/package/exhumo">npm</a>
+<a href="https://github.com/Exhumo/exhumo">GitHub</a>
+</nav>
+</div>
+</footer>
+<script src="../assets/v2.js" defer></script>
+</body>
+</html>
