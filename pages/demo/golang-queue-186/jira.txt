@@ -1,0 +1,5 @@
+*Bug report with a replayable capsule* (attached; exhumo capsule verify re-runs it bit for bit)
+||failure|{{FAIL}}|
+||seed|11 (explore, chaos 0, jump 4, --pp p=0.1,qmax=5000)|
+||output hash|{{1d8e9768c08f}}|
+{code:bash}exhumo capsule verify <capsule file>{code}

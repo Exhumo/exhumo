@@ -1,0 +1,14 @@
+{
+ "format": "exhumo.viewer/1",
+ "capsule": "exhumo.capsule",
+ "kernel": {
+  "file": "viewer/unkernel/unkernel.wasm.gz",
+  "enc": null,
+  "gzip": true,
+  "size": 13481795,
+  "sha256": "041e9575851adc93bd7f3b99a7e5fb00cc94db88326bff521371262de22270e9",
+  "gzSize": 5217889
+ },
+ "sdk": "viewer/unkernel/web.mjs",
+ "lang": null
+}

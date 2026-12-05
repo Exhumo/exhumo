@@ -1,0 +1,1 @@
+golang-queue/queue #186: a replayable capsule (seed 11, hash 1d8e9768c08f) is attached; exhumo capsule verify re-runs it bit for bit
